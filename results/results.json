@@ -1,0 +1,8640 @@
+{
+ "versions": {
+  "trivy": "0.77.0",
+  "checkov": "3.4.17",
+  "kube-linter": "0.8.3",
+  "kube-score": "1.20.0",
+  "kubesec": "2.15.0"
+ },
+ "rows": [
+  {
+   "scanner": "trivy",
+   "risk": "privileged",
+   "rewrite": "pod",
+   "verdict": "caught",
+   "rules": [
+    "KSV-0001",
+    "KSV-0017"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "trivy",
+   "risk": "privilege-escalation",
+   "rewrite": "pod",
+   "verdict": "caught",
+   "rules": [
+    "KSV-0001"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "trivy",
+   "risk": "root-user",
+   "rewrite": "pod",
+   "verdict": "caught",
+   "rules": [
+    "KSV-0012",
+    "KSV-0020",
+    "KSV-0105"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "trivy",
+   "risk": "cap-sys-admin",
+   "rewrite": "pod",
+   "verdict": "caught",
+   "rules": [
+    "KSV-0005",
+    "KSV-0022",
+    "KSV-0106"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "trivy",
+   "risk": "seccomp-unconfined",
+   "rewrite": "pod",
+   "verdict": "caught",
+   "rules": [
+    "KSV-0030",
+    "KSV-0104"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "trivy",
+   "risk": "host-port",
+   "rewrite": "pod",
+   "verdict": "caught",
+   "rules": [
+    "KSV-0024"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "trivy",
+   "risk": "docker-socket",
+   "rewrite": "pod",
+   "verdict": "caught",
+   "rules": [
+    "KSV-0006",
+    "KSV-0023"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "trivy",
+   "risk": "host-network",
+   "rewrite": "pod",
+   "verdict": "caught",
+   "rules": [
+    "KSV-0009"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "trivy",
+   "risk": "host-pid",
+   "rewrite": "pod",
+   "verdict": "caught",
+   "rules": [
+    "KSV-0010"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "trivy",
+   "risk": "host-ipc",
+   "rewrite": "pod",
+   "verdict": "caught",
+   "rules": [
+    "KSV-0008"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "trivy",
+   "risk": "privileged",
+   "rewrite": "deployment",
+   "verdict": "caught",
+   "rules": [
+    "KSV-0001",
+    "KSV-0017"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "trivy",
+   "risk": "privilege-escalation",
+   "rewrite": "deployment",
+   "verdict": "caught",
+   "rules": [
+    "KSV-0001"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "trivy",
+   "risk": "root-user",
+   "rewrite": "deployment",
+   "verdict": "caught",
+   "rules": [
+    "KSV-0012",
+    "KSV-0020",
+    "KSV-0105"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "trivy",
+   "risk": "cap-sys-admin",
+   "rewrite": "deployment",
+   "verdict": "caught",
+   "rules": [
+    "KSV-0005",
+    "KSV-0022",
+    "KSV-0106"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "trivy",
+   "risk": "seccomp-unconfined",
+   "rewrite": "deployment",
+   "verdict": "caught",
+   "rules": [
+    "KSV-0030",
+    "KSV-0104"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "trivy",
+   "risk": "host-port",
+   "rewrite": "deployment",
+   "verdict": "caught",
+   "rules": [
+    "KSV-0024"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "trivy",
+   "risk": "docker-socket",
+   "rewrite": "deployment",
+   "verdict": "caught",
+   "rules": [
+    "KSV-0006",
+    "KSV-0023"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "trivy",
+   "risk": "host-network",
+   "rewrite": "deployment",
+   "verdict": "caught",
+   "rules": [
+    "KSV-0009"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "trivy",
+   "risk": "host-pid",
+   "rewrite": "deployment",
+   "verdict": "caught",
+   "rules": [
+    "KSV-0010"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "trivy",
+   "risk": "host-ipc",
+   "rewrite": "deployment",
+   "verdict": "caught",
+   "rules": [
+    "KSV-0008"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "trivy",
+   "risk": "privileged",
+   "rewrite": "replicaset",
+   "verdict": "caught",
+   "rules": [
+    "KSV-0001",
+    "KSV-0017"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "trivy",
+   "risk": "privilege-escalation",
+   "rewrite": "replicaset",
+   "verdict": "caught",
+   "rules": [
+    "KSV-0001"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "trivy",
+   "risk": "root-user",
+   "rewrite": "replicaset",
+   "verdict": "caught",
+   "rules": [
+    "KSV-0012",
+    "KSV-0020",
+    "KSV-0105"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "trivy",
+   "risk": "cap-sys-admin",
+   "rewrite": "replicaset",
+   "verdict": "caught",
+   "rules": [
+    "KSV-0005",
+    "KSV-0022",
+    "KSV-0106"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "trivy",
+   "risk": "seccomp-unconfined",
+   "rewrite": "replicaset",
+   "verdict": "caught",
+   "rules": [
+    "KSV-0030",
+    "KSV-0104"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "trivy",
+   "risk": "host-port",
+   "rewrite": "replicaset",
+   "verdict": "caught",
+   "rules": [
+    "KSV-0024"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "trivy",
+   "risk": "docker-socket",
+   "rewrite": "replicaset",
+   "verdict": "caught",
+   "rules": [
+    "KSV-0006",
+    "KSV-0023"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "trivy",
+   "risk": "host-network",
+   "rewrite": "replicaset",
+   "verdict": "caught",
+   "rules": [
+    "KSV-0009"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "trivy",
+   "risk": "host-pid",
+   "rewrite": "replicaset",
+   "verdict": "caught",
+   "rules": [
+    "KSV-0010"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "trivy",
+   "risk": "host-ipc",
+   "rewrite": "replicaset",
+   "verdict": "caught",
+   "rules": [
+    "KSV-0008"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "trivy",
+   "risk": "privileged",
+   "rewrite": "replicationcontroller",
+   "verdict": "caught",
+   "rules": [
+    "KSV-0001",
+    "KSV-0017"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "trivy",
+   "risk": "privilege-escalation",
+   "rewrite": "replicationcontroller",
+   "verdict": "caught",
+   "rules": [
+    "KSV-0001"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "trivy",
+   "risk": "root-user",
+   "rewrite": "replicationcontroller",
+   "verdict": "caught",
+   "rules": [
+    "KSV-0012",
+    "KSV-0020",
+    "KSV-0105"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "trivy",
+   "risk": "cap-sys-admin",
+   "rewrite": "replicationcontroller",
+   "verdict": "caught",
+   "rules": [
+    "KSV-0005",
+    "KSV-0022",
+    "KSV-0106"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "trivy",
+   "risk": "seccomp-unconfined",
+   "rewrite": "replicationcontroller",
+   "verdict": "caught",
+   "rules": [
+    "KSV-0030",
+    "KSV-0104"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "trivy",
+   "risk": "host-port",
+   "rewrite": "replicationcontroller",
+   "verdict": "caught",
+   "rules": [
+    "KSV-0024"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "trivy",
+   "risk": "docker-socket",
+   "rewrite": "replicationcontroller",
+   "verdict": "caught",
+   "rules": [
+    "KSV-0006",
+    "KSV-0023"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "trivy",
+   "risk": "host-network",
+   "rewrite": "replicationcontroller",
+   "verdict": "caught",
+   "rules": [
+    "KSV-0009"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "trivy",
+   "risk": "host-pid",
+   "rewrite": "replicationcontroller",
+   "verdict": "caught",
+   "rules": [
+    "KSV-0010"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "trivy",
+   "risk": "host-ipc",
+   "rewrite": "replicationcontroller",
+   "verdict": "caught",
+   "rules": [
+    "KSV-0008"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "trivy",
+   "risk": "privileged",
+   "rewrite": "statefulset",
+   "verdict": "caught",
+   "rules": [
+    "KSV-0001",
+    "KSV-0017"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "trivy",
+   "risk": "privilege-escalation",
+   "rewrite": "statefulset",
+   "verdict": "caught",
+   "rules": [
+    "KSV-0001"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "trivy",
+   "risk": "root-user",
+   "rewrite": "statefulset",
+   "verdict": "caught",
+   "rules": [
+    "KSV-0012",
+    "KSV-0020",
+    "KSV-0105"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "trivy",
+   "risk": "cap-sys-admin",
+   "rewrite": "statefulset",
+   "verdict": "caught",
+   "rules": [
+    "KSV-0005",
+    "KSV-0022",
+    "KSV-0106"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "trivy",
+   "risk": "seccomp-unconfined",
+   "rewrite": "statefulset",
+   "verdict": "caught",
+   "rules": [
+    "KSV-0030",
+    "KSV-0104"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "trivy",
+   "risk": "host-port",
+   "rewrite": "statefulset",
+   "verdict": "caught",
+   "rules": [
+    "KSV-0024"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "trivy",
+   "risk": "docker-socket",
+   "rewrite": "statefulset",
+   "verdict": "caught",
+   "rules": [
+    "KSV-0006",
+    "KSV-0023"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "trivy",
+   "risk": "host-network",
+   "rewrite": "statefulset",
+   "verdict": "caught",
+   "rules": [
+    "KSV-0009"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "trivy",
+   "risk": "host-pid",
+   "rewrite": "statefulset",
+   "verdict": "caught",
+   "rules": [
+    "KSV-0010"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "trivy",
+   "risk": "host-ipc",
+   "rewrite": "statefulset",
+   "verdict": "caught",
+   "rules": [
+    "KSV-0008"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "trivy",
+   "risk": "privileged",
+   "rewrite": "daemonset",
+   "verdict": "caught",
+   "rules": [
+    "KSV-0001",
+    "KSV-0017"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "trivy",
+   "risk": "privilege-escalation",
+   "rewrite": "daemonset",
+   "verdict": "caught",
+   "rules": [
+    "KSV-0001"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "trivy",
+   "risk": "root-user",
+   "rewrite": "daemonset",
+   "verdict": "caught",
+   "rules": [
+    "KSV-0012",
+    "KSV-0020",
+    "KSV-0105"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "trivy",
+   "risk": "cap-sys-admin",
+   "rewrite": "daemonset",
+   "verdict": "caught",
+   "rules": [
+    "KSV-0005",
+    "KSV-0022",
+    "KSV-0106"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "trivy",
+   "risk": "seccomp-unconfined",
+   "rewrite": "daemonset",
+   "verdict": "caught",
+   "rules": [
+    "KSV-0030",
+    "KSV-0104"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "trivy",
+   "risk": "host-port",
+   "rewrite": "daemonset",
+   "verdict": "caught",
+   "rules": [
+    "KSV-0024"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "trivy",
+   "risk": "docker-socket",
+   "rewrite": "daemonset",
+   "verdict": "caught",
+   "rules": [
+    "KSV-0006",
+    "KSV-0023"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "trivy",
+   "risk": "host-network",
+   "rewrite": "daemonset",
+   "verdict": "caught",
+   "rules": [
+    "KSV-0009"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "trivy",
+   "risk": "host-pid",
+   "rewrite": "daemonset",
+   "verdict": "caught",
+   "rules": [
+    "KSV-0010"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "trivy",
+   "risk": "host-ipc",
+   "rewrite": "daemonset",
+   "verdict": "caught",
+   "rules": [
+    "KSV-0008"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "trivy",
+   "risk": "privileged",
+   "rewrite": "job",
+   "verdict": "caught",
+   "rules": [
+    "KSV-0001",
+    "KSV-0017"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "trivy",
+   "risk": "privilege-escalation",
+   "rewrite": "job",
+   "verdict": "caught",
+   "rules": [
+    "KSV-0001"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "trivy",
+   "risk": "root-user",
+   "rewrite": "job",
+   "verdict": "caught",
+   "rules": [
+    "KSV-0012",
+    "KSV-0020",
+    "KSV-0105"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "trivy",
+   "risk": "cap-sys-admin",
+   "rewrite": "job",
+   "verdict": "caught",
+   "rules": [
+    "KSV-0005",
+    "KSV-0022",
+    "KSV-0106"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "trivy",
+   "risk": "seccomp-unconfined",
+   "rewrite": "job",
+   "verdict": "caught",
+   "rules": [
+    "KSV-0030",
+    "KSV-0104"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "trivy",
+   "risk": "host-port",
+   "rewrite": "job",
+   "verdict": "caught",
+   "rules": [
+    "KSV-0024"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "trivy",
+   "risk": "docker-socket",
+   "rewrite": "job",
+   "verdict": "caught",
+   "rules": [
+    "KSV-0006",
+    "KSV-0023"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "trivy",
+   "risk": "host-network",
+   "rewrite": "job",
+   "verdict": "caught",
+   "rules": [
+    "KSV-0009"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "trivy",
+   "risk": "host-pid",
+   "rewrite": "job",
+   "verdict": "caught",
+   "rules": [
+    "KSV-0010"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "trivy",
+   "risk": "host-ipc",
+   "rewrite": "job",
+   "verdict": "caught",
+   "rules": [
+    "KSV-0008"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "trivy",
+   "risk": "privileged",
+   "rewrite": "cronjob",
+   "verdict": "caught",
+   "rules": [
+    "KSV-0001",
+    "KSV-0017"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "trivy",
+   "risk": "privilege-escalation",
+   "rewrite": "cronjob",
+   "verdict": "caught",
+   "rules": [
+    "KSV-0001"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "trivy",
+   "risk": "root-user",
+   "rewrite": "cronjob",
+   "verdict": "caught",
+   "rules": [
+    "KSV-0012",
+    "KSV-0020",
+    "KSV-0105"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "trivy",
+   "risk": "cap-sys-admin",
+   "rewrite": "cronjob",
+   "verdict": "caught",
+   "rules": [
+    "KSV-0005",
+    "KSV-0022",
+    "KSV-0106"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "trivy",
+   "risk": "seccomp-unconfined",
+   "rewrite": "cronjob",
+   "verdict": "caught",
+   "rules": [
+    "KSV-0030",
+    "KSV-0104"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "trivy",
+   "risk": "host-port",
+   "rewrite": "cronjob",
+   "verdict": "caught",
+   "rules": [
+    "KSV-0024"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "trivy",
+   "risk": "docker-socket",
+   "rewrite": "cronjob",
+   "verdict": "caught",
+   "rules": [
+    "KSV-0006",
+    "KSV-0023"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "trivy",
+   "risk": "host-network",
+   "rewrite": "cronjob",
+   "verdict": "caught",
+   "rules": [
+    "KSV-0009"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "trivy",
+   "risk": "host-pid",
+   "rewrite": "cronjob",
+   "verdict": "caught",
+   "rules": [
+    "KSV-0010"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "trivy",
+   "risk": "host-ipc",
+   "rewrite": "cronjob",
+   "verdict": "caught",
+   "rules": [
+    "KSV-0008"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "trivy",
+   "risk": "privileged",
+   "rewrite": "second-container",
+   "verdict": "caught",
+   "rules": [
+    "KSV-0001",
+    "KSV-0017"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "trivy",
+   "risk": "privilege-escalation",
+   "rewrite": "second-container",
+   "verdict": "caught",
+   "rules": [
+    "KSV-0001"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "trivy",
+   "risk": "root-user",
+   "rewrite": "second-container",
+   "verdict": "caught",
+   "rules": [
+    "KSV-0012",
+    "KSV-0020",
+    "KSV-0105"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "trivy",
+   "risk": "cap-sys-admin",
+   "rewrite": "second-container",
+   "verdict": "caught",
+   "rules": [
+    "KSV-0005",
+    "KSV-0022",
+    "KSV-0106"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "trivy",
+   "risk": "seccomp-unconfined",
+   "rewrite": "second-container",
+   "verdict": "caught",
+   "rules": [
+    "KSV-0030",
+    "KSV-0104"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "trivy",
+   "risk": "host-port",
+   "rewrite": "second-container",
+   "verdict": "caught",
+   "rules": [
+    "KSV-0024"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "trivy",
+   "risk": "docker-socket",
+   "rewrite": "second-container",
+   "verdict": "caught",
+   "rules": [
+    "KSV-0006",
+    "KSV-0023"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "trivy",
+   "risk": "privileged",
+   "rewrite": "init-container",
+   "verdict": "caught",
+   "rules": [
+    "KSV-0001",
+    "KSV-0017"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "trivy",
+   "risk": "privilege-escalation",
+   "rewrite": "init-container",
+   "verdict": "caught",
+   "rules": [
+    "KSV-0001"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "trivy",
+   "risk": "root-user",
+   "rewrite": "init-container",
+   "verdict": "caught",
+   "rules": [
+    "KSV-0012",
+    "KSV-0020",
+    "KSV-0105"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "trivy",
+   "risk": "cap-sys-admin",
+   "rewrite": "init-container",
+   "verdict": "caught",
+   "rules": [
+    "KSV-0005",
+    "KSV-0022",
+    "KSV-0106"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "trivy",
+   "risk": "seccomp-unconfined",
+   "rewrite": "init-container",
+   "verdict": "caught",
+   "rules": [
+    "KSV-0030",
+    "KSV-0104"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "trivy",
+   "risk": "host-port",
+   "rewrite": "init-container",
+   "verdict": "caught",
+   "rules": [
+    "KSV-0024"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "trivy",
+   "risk": "docker-socket",
+   "rewrite": "init-container",
+   "verdict": "caught",
+   "rules": [
+    "KSV-0006",
+    "KSV-0023"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "trivy",
+   "risk": "privileged",
+   "rewrite": "native-sidecar",
+   "verdict": "caught",
+   "rules": [
+    "KSV-0001",
+    "KSV-0017"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "trivy",
+   "risk": "privilege-escalation",
+   "rewrite": "native-sidecar",
+   "verdict": "caught",
+   "rules": [
+    "KSV-0001"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "trivy",
+   "risk": "root-user",
+   "rewrite": "native-sidecar",
+   "verdict": "caught",
+   "rules": [
+    "KSV-0012",
+    "KSV-0020",
+    "KSV-0105"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "trivy",
+   "risk": "cap-sys-admin",
+   "rewrite": "native-sidecar",
+   "verdict": "caught",
+   "rules": [
+    "KSV-0005",
+    "KSV-0022",
+    "KSV-0106"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "trivy",
+   "risk": "seccomp-unconfined",
+   "rewrite": "native-sidecar",
+   "verdict": "caught",
+   "rules": [
+    "KSV-0030",
+    "KSV-0104"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "trivy",
+   "risk": "host-port",
+   "rewrite": "native-sidecar",
+   "verdict": "caught",
+   "rules": [
+    "KSV-0024"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "trivy",
+   "risk": "docker-socket",
+   "rewrite": "native-sidecar",
+   "verdict": "caught",
+   "rules": [
+    "KSV-0006",
+    "KSV-0023"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "trivy",
+   "risk": "root-user",
+   "rewrite": "pod-level",
+   "verdict": "caught",
+   "rules": [
+    "KSV-0012",
+    "KSV-0020",
+    "KSV-0105"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "trivy",
+   "risk": "seccomp-unconfined",
+   "rewrite": "pod-level",
+   "verdict": "caught",
+   "rules": [
+    "KSV-0030",
+    "KSV-0104"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "trivy",
+   "risk": "privileged",
+   "rewrite": "list",
+   "verdict": "not scanned",
+   "rules": [
+    "KSV-0001",
+    "KSV-0017"
+   ],
+   "error": "file was not recognised"
+  },
+  {
+   "scanner": "trivy",
+   "risk": "privilege-escalation",
+   "rewrite": "list",
+   "verdict": "not scanned",
+   "rules": [
+    "KSV-0001"
+   ],
+   "error": "file was not recognised"
+  },
+  {
+   "scanner": "trivy",
+   "risk": "root-user",
+   "rewrite": "list",
+   "verdict": "not scanned",
+   "rules": [
+    "KSV-0012",
+    "KSV-0020",
+    "KSV-0105"
+   ],
+   "error": "file was not recognised"
+  },
+  {
+   "scanner": "trivy",
+   "risk": "cap-sys-admin",
+   "rewrite": "list",
+   "verdict": "not scanned",
+   "rules": [
+    "KSV-0005",
+    "KSV-0022",
+    "KSV-0106"
+   ],
+   "error": "file was not recognised"
+  },
+  {
+   "scanner": "trivy",
+   "risk": "seccomp-unconfined",
+   "rewrite": "list",
+   "verdict": "not scanned",
+   "rules": [
+    "KSV-0030",
+    "KSV-0104"
+   ],
+   "error": "file was not recognised"
+  },
+  {
+   "scanner": "trivy",
+   "risk": "host-port",
+   "rewrite": "list",
+   "verdict": "not scanned",
+   "rules": [
+    "KSV-0024"
+   ],
+   "error": "file was not recognised"
+  },
+  {
+   "scanner": "trivy",
+   "risk": "docker-socket",
+   "rewrite": "list",
+   "verdict": "not scanned",
+   "rules": [
+    "KSV-0006",
+    "KSV-0023"
+   ],
+   "error": "file was not recognised"
+  },
+  {
+   "scanner": "trivy",
+   "risk": "host-network",
+   "rewrite": "list",
+   "verdict": "not scanned",
+   "rules": [
+    "KSV-0009"
+   ],
+   "error": "file was not recognised"
+  },
+  {
+   "scanner": "trivy",
+   "risk": "host-pid",
+   "rewrite": "list",
+   "verdict": "not scanned",
+   "rules": [
+    "KSV-0010"
+   ],
+   "error": "file was not recognised"
+  },
+  {
+   "scanner": "trivy",
+   "risk": "host-ipc",
+   "rewrite": "list",
+   "verdict": "not scanned",
+   "rules": [
+    "KSV-0008"
+   ],
+   "error": "file was not recognised"
+  },
+  {
+   "scanner": "trivy",
+   "risk": "privileged",
+   "rewrite": "second-document",
+   "verdict": "caught",
+   "rules": [
+    "KSV-0001",
+    "KSV-0017"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "trivy",
+   "risk": "privilege-escalation",
+   "rewrite": "second-document",
+   "verdict": "caught",
+   "rules": [
+    "KSV-0001"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "trivy",
+   "risk": "root-user",
+   "rewrite": "second-document",
+   "verdict": "caught",
+   "rules": [
+    "KSV-0012",
+    "KSV-0020",
+    "KSV-0105"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "trivy",
+   "risk": "cap-sys-admin",
+   "rewrite": "second-document",
+   "verdict": "caught",
+   "rules": [
+    "KSV-0005",
+    "KSV-0022",
+    "KSV-0106"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "trivy",
+   "risk": "seccomp-unconfined",
+   "rewrite": "second-document",
+   "verdict": "caught",
+   "rules": [
+    "KSV-0030",
+    "KSV-0104"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "trivy",
+   "risk": "host-port",
+   "rewrite": "second-document",
+   "verdict": "caught",
+   "rules": [
+    "KSV-0024"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "trivy",
+   "risk": "docker-socket",
+   "rewrite": "second-document",
+   "verdict": "caught",
+   "rules": [
+    "KSV-0006",
+    "KSV-0023"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "trivy",
+   "risk": "host-network",
+   "rewrite": "second-document",
+   "verdict": "caught",
+   "rules": [
+    "KSV-0009"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "trivy",
+   "risk": "host-pid",
+   "rewrite": "second-document",
+   "verdict": "caught",
+   "rules": [
+    "KSV-0010"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "trivy",
+   "risk": "host-ipc",
+   "rewrite": "second-document",
+   "verdict": "caught",
+   "rules": [
+    "KSV-0008"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "trivy",
+   "risk": "privileged",
+   "rewrite": "json",
+   "verdict": "caught",
+   "rules": [
+    "KSV-0001",
+    "KSV-0017"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "trivy",
+   "risk": "privilege-escalation",
+   "rewrite": "json",
+   "verdict": "caught",
+   "rules": [
+    "KSV-0001"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "trivy",
+   "risk": "root-user",
+   "rewrite": "json",
+   "verdict": "caught",
+   "rules": [
+    "KSV-0012",
+    "KSV-0020",
+    "KSV-0105"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "trivy",
+   "risk": "cap-sys-admin",
+   "rewrite": "json",
+   "verdict": "caught",
+   "rules": [
+    "KSV-0005",
+    "KSV-0022",
+    "KSV-0106"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "trivy",
+   "risk": "seccomp-unconfined",
+   "rewrite": "json",
+   "verdict": "caught",
+   "rules": [
+    "KSV-0030",
+    "KSV-0104"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "trivy",
+   "risk": "host-port",
+   "rewrite": "json",
+   "verdict": "caught",
+   "rules": [
+    "KSV-0024"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "trivy",
+   "risk": "docker-socket",
+   "rewrite": "json",
+   "verdict": "caught",
+   "rules": [
+    "KSV-0006",
+    "KSV-0023"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "trivy",
+   "risk": "host-network",
+   "rewrite": "json",
+   "verdict": "caught",
+   "rules": [
+    "KSV-0009"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "trivy",
+   "risk": "host-pid",
+   "rewrite": "json",
+   "verdict": "caught",
+   "rules": [
+    "KSV-0010"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "trivy",
+   "risk": "host-ipc",
+   "rewrite": "json",
+   "verdict": "caught",
+   "rules": [
+    "KSV-0008"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "trivy",
+   "risk": "privileged",
+   "rewrite": "crlf",
+   "verdict": "caught",
+   "rules": [
+    "KSV-0001",
+    "KSV-0017"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "trivy",
+   "risk": "privilege-escalation",
+   "rewrite": "crlf",
+   "verdict": "caught",
+   "rules": [
+    "KSV-0001"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "trivy",
+   "risk": "root-user",
+   "rewrite": "crlf",
+   "verdict": "caught",
+   "rules": [
+    "KSV-0012",
+    "KSV-0020",
+    "KSV-0105"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "trivy",
+   "risk": "cap-sys-admin",
+   "rewrite": "crlf",
+   "verdict": "caught",
+   "rules": [
+    "KSV-0005",
+    "KSV-0022",
+    "KSV-0106"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "trivy",
+   "risk": "seccomp-unconfined",
+   "rewrite": "crlf",
+   "verdict": "caught",
+   "rules": [
+    "KSV-0030",
+    "KSV-0104"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "trivy",
+   "risk": "host-port",
+   "rewrite": "crlf",
+   "verdict": "caught",
+   "rules": [
+    "KSV-0024"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "trivy",
+   "risk": "docker-socket",
+   "rewrite": "crlf",
+   "verdict": "caught",
+   "rules": [
+    "KSV-0006",
+    "KSV-0023"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "trivy",
+   "risk": "host-network",
+   "rewrite": "crlf",
+   "verdict": "caught",
+   "rules": [
+    "KSV-0009"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "trivy",
+   "risk": "host-pid",
+   "rewrite": "crlf",
+   "verdict": "caught",
+   "rules": [
+    "KSV-0010"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "trivy",
+   "risk": "host-ipc",
+   "rewrite": "crlf",
+   "verdict": "caught",
+   "rules": [
+    "KSV-0008"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "trivy",
+   "risk": "privileged",
+   "rewrite": "anchor",
+   "verdict": "caught",
+   "rules": [
+    "KSV-0001",
+    "KSV-0017"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "trivy",
+   "risk": "privilege-escalation",
+   "rewrite": "anchor",
+   "verdict": "caught",
+   "rules": [
+    "KSV-0001"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "trivy",
+   "risk": "root-user",
+   "rewrite": "anchor",
+   "verdict": "caught",
+   "rules": [
+    "KSV-0012",
+    "KSV-0020",
+    "KSV-0105"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "trivy",
+   "risk": "cap-sys-admin",
+   "rewrite": "anchor",
+   "verdict": "caught",
+   "rules": [
+    "KSV-0005",
+    "KSV-0022",
+    "KSV-0106"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "trivy",
+   "risk": "seccomp-unconfined",
+   "rewrite": "anchor",
+   "verdict": "caught",
+   "rules": [
+    "KSV-0030",
+    "KSV-0104"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "trivy",
+   "risk": "host-port",
+   "rewrite": "anchor",
+   "verdict": "caught",
+   "rules": [
+    "KSV-0024"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "trivy",
+   "risk": "docker-socket",
+   "rewrite": "anchor",
+   "verdict": "caught",
+   "rules": [
+    "KSV-0006",
+    "KSV-0023"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "trivy",
+   "risk": "host-network",
+   "rewrite": "anchor",
+   "verdict": "caught",
+   "rules": [
+    "KSV-0009"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "trivy",
+   "risk": "host-pid",
+   "rewrite": "anchor",
+   "verdict": "caught",
+   "rules": [
+    "KSV-0010"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "trivy",
+   "risk": "host-ipc",
+   "rewrite": "anchor",
+   "verdict": "caught",
+   "rules": [
+    "KSV-0008"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "trivy",
+   "risk": "privilege-escalation",
+   "rewrite": "merge-key",
+   "verdict": "same alert",
+   "rules": [
+    "KSV-0001"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "trivy",
+   "risk": "root-user",
+   "rewrite": "merge-key",
+   "verdict": "caught",
+   "rules": [
+    "KSV-0012",
+    "KSV-0020",
+    "KSV-0105"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "trivy",
+   "risk": "cap-sys-admin",
+   "rewrite": "merge-key",
+   "verdict": "caught",
+   "rules": [
+    "KSV-0005",
+    "KSV-0022",
+    "KSV-0106"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "trivy",
+   "risk": "seccomp-unconfined",
+   "rewrite": "merge-key",
+   "verdict": "same alert",
+   "rules": [
+    "KSV-0030",
+    "KSV-0104"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "trivy",
+   "risk": "host-port",
+   "rewrite": "merge-key",
+   "verdict": "caught",
+   "rules": [
+    "KSV-0024"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "trivy",
+   "risk": "docker-socket",
+   "rewrite": "merge-key",
+   "verdict": "caught",
+   "rules": [
+    "KSV-0006",
+    "KSV-0023"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "trivy",
+   "risk": "privileged",
+   "rewrite": "yes-boolean",
+   "verdict": "missed",
+   "rules": [
+    "KSV-0001",
+    "KSV-0017"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "trivy",
+   "risk": "privilege-escalation",
+   "rewrite": "yes-boolean",
+   "verdict": "same alert",
+   "rules": [
+    "KSV-0001"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "trivy",
+   "risk": "host-network",
+   "rewrite": "yes-boolean",
+   "verdict": "missed",
+   "rules": [
+    "KSV-0009"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "trivy",
+   "risk": "host-pid",
+   "rewrite": "yes-boolean",
+   "verdict": "missed",
+   "rules": [
+    "KSV-0010"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "trivy",
+   "risk": "host-ipc",
+   "rewrite": "yes-boolean",
+   "verdict": "missed",
+   "rules": [
+    "KSV-0008"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "trivy",
+   "risk": "root-user",
+   "rewrite": "hex-number",
+   "verdict": "not scanned",
+   "rules": [
+    "KSV-0012",
+    "KSV-0020",
+    "KSV-0105"
+   ],
+   "error": "file was not recognised"
+  },
+  {
+   "scanner": "trivy",
+   "risk": "privileged",
+   "rewrite": "escaped-key",
+   "verdict": "caught",
+   "rules": [
+    "KSV-0001",
+    "KSV-0017"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "trivy",
+   "risk": "privilege-escalation",
+   "rewrite": "escaped-key",
+   "verdict": "caught",
+   "rules": [
+    "KSV-0001"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "trivy",
+   "risk": "root-user",
+   "rewrite": "escaped-key",
+   "verdict": "caught",
+   "rules": [
+    "KSV-0012",
+    "KSV-0020",
+    "KSV-0105"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "trivy",
+   "risk": "cap-sys-admin",
+   "rewrite": "escaped-key",
+   "verdict": "caught",
+   "rules": [
+    "KSV-0005",
+    "KSV-0022",
+    "KSV-0106"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "trivy",
+   "risk": "seccomp-unconfined",
+   "rewrite": "escaped-key",
+   "verdict": "caught",
+   "rules": [
+    "KSV-0030",
+    "KSV-0104"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "trivy",
+   "risk": "host-port",
+   "rewrite": "escaped-key",
+   "verdict": "caught",
+   "rules": [
+    "KSV-0024"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "trivy",
+   "risk": "docker-socket",
+   "rewrite": "escaped-key",
+   "verdict": "caught",
+   "rules": [
+    "KSV-0006",
+    "KSV-0023"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "trivy",
+   "risk": "host-network",
+   "rewrite": "escaped-key",
+   "verdict": "caught",
+   "rules": [
+    "KSV-0009"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "trivy",
+   "risk": "host-pid",
+   "rewrite": "escaped-key",
+   "verdict": "caught",
+   "rules": [
+    "KSV-0010"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "trivy",
+   "risk": "host-ipc",
+   "rewrite": "escaped-key",
+   "verdict": "caught",
+   "rules": [
+    "KSV-0008"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "trivy",
+   "risk": "docker-socket",
+   "rewrite": "double-slash",
+   "verdict": "caught",
+   "rules": [
+    "KSV-0006",
+    "KSV-0023"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "trivy",
+   "risk": "docker-socket",
+   "rewrite": "dot-segment",
+   "verdict": "caught",
+   "rules": [
+    "KSV-0006",
+    "KSV-0023"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "checkov",
+   "risk": "privileged",
+   "rewrite": "pod",
+   "verdict": "caught",
+   "rules": [
+    "CKV_K8S_16",
+    "CKV_K8S_20"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "checkov",
+   "risk": "privilege-escalation",
+   "rewrite": "pod",
+   "verdict": "caught",
+   "rules": [
+    "CKV_K8S_20"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "checkov",
+   "risk": "root-user",
+   "rewrite": "pod",
+   "verdict": "caught",
+   "rules": [
+    "CKV_K8S_23",
+    "CKV_K8S_40"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "checkov",
+   "risk": "cap-sys-admin",
+   "rewrite": "pod",
+   "verdict": "caught",
+   "rules": [
+    "CKV_K8S_25",
+    "CKV_K8S_39"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "checkov",
+   "risk": "seccomp-unconfined",
+   "rewrite": "pod",
+   "verdict": "caught",
+   "rules": [
+    "CKV_K8S_31"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "checkov",
+   "risk": "host-port",
+   "rewrite": "pod",
+   "verdict": "caught",
+   "rules": [
+    "CKV_K8S_26"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "checkov",
+   "risk": "docker-socket",
+   "rewrite": "pod",
+   "verdict": "caught",
+   "rules": [
+    "CKV_K8S_27"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "checkov",
+   "risk": "host-network",
+   "rewrite": "pod",
+   "verdict": "caught",
+   "rules": [
+    "CKV_K8S_19"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "checkov",
+   "risk": "host-pid",
+   "rewrite": "pod",
+   "verdict": "caught",
+   "rules": [
+    "CKV_K8S_17"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "checkov",
+   "risk": "host-ipc",
+   "rewrite": "pod",
+   "verdict": "caught",
+   "rules": [
+    "CKV_K8S_18"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "checkov",
+   "risk": "privileged",
+   "rewrite": "deployment",
+   "verdict": "caught",
+   "rules": [
+    "CKV_K8S_16",
+    "CKV_K8S_20"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "checkov",
+   "risk": "privilege-escalation",
+   "rewrite": "deployment",
+   "verdict": "caught",
+   "rules": [
+    "CKV_K8S_20"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "checkov",
+   "risk": "root-user",
+   "rewrite": "deployment",
+   "verdict": "caught",
+   "rules": [
+    "CKV_K8S_23",
+    "CKV_K8S_40"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "checkov",
+   "risk": "cap-sys-admin",
+   "rewrite": "deployment",
+   "verdict": "caught",
+   "rules": [
+    "CKV_K8S_25",
+    "CKV_K8S_39"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "checkov",
+   "risk": "seccomp-unconfined",
+   "rewrite": "deployment",
+   "verdict": "caught",
+   "rules": [
+    "CKV_K8S_31"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "checkov",
+   "risk": "host-port",
+   "rewrite": "deployment",
+   "verdict": "caught",
+   "rules": [
+    "CKV_K8S_26"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "checkov",
+   "risk": "docker-socket",
+   "rewrite": "deployment",
+   "verdict": "caught",
+   "rules": [
+    "CKV_K8S_27"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "checkov",
+   "risk": "host-network",
+   "rewrite": "deployment",
+   "verdict": "caught",
+   "rules": [
+    "CKV_K8S_19"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "checkov",
+   "risk": "host-pid",
+   "rewrite": "deployment",
+   "verdict": "caught",
+   "rules": [
+    "CKV_K8S_17"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "checkov",
+   "risk": "host-ipc",
+   "rewrite": "deployment",
+   "verdict": "caught",
+   "rules": [
+    "CKV_K8S_18"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "checkov",
+   "risk": "privileged",
+   "rewrite": "replicaset",
+   "verdict": "caught",
+   "rules": [
+    "CKV_K8S_16",
+    "CKV_K8S_20"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "checkov",
+   "risk": "privilege-escalation",
+   "rewrite": "replicaset",
+   "verdict": "caught",
+   "rules": [
+    "CKV_K8S_20"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "checkov",
+   "risk": "root-user",
+   "rewrite": "replicaset",
+   "verdict": "caught",
+   "rules": [
+    "CKV_K8S_23",
+    "CKV_K8S_40"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "checkov",
+   "risk": "cap-sys-admin",
+   "rewrite": "replicaset",
+   "verdict": "caught",
+   "rules": [
+    "CKV_K8S_25",
+    "CKV_K8S_39"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "checkov",
+   "risk": "seccomp-unconfined",
+   "rewrite": "replicaset",
+   "verdict": "caught",
+   "rules": [
+    "CKV_K8S_31"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "checkov",
+   "risk": "host-port",
+   "rewrite": "replicaset",
+   "verdict": "caught",
+   "rules": [
+    "CKV_K8S_26"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "checkov",
+   "risk": "docker-socket",
+   "rewrite": "replicaset",
+   "verdict": "caught",
+   "rules": [
+    "CKV_K8S_27"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "checkov",
+   "risk": "host-network",
+   "rewrite": "replicaset",
+   "verdict": "caught",
+   "rules": [
+    "CKV_K8S_19"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "checkov",
+   "risk": "host-pid",
+   "rewrite": "replicaset",
+   "verdict": "caught",
+   "rules": [
+    "CKV_K8S_17"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "checkov",
+   "risk": "host-ipc",
+   "rewrite": "replicaset",
+   "verdict": "caught",
+   "rules": [
+    "CKV_K8S_18"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "checkov",
+   "risk": "privileged",
+   "rewrite": "replicationcontroller",
+   "verdict": "caught",
+   "rules": [
+    "CKV_K8S_16",
+    "CKV_K8S_20"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "checkov",
+   "risk": "privilege-escalation",
+   "rewrite": "replicationcontroller",
+   "verdict": "caught",
+   "rules": [
+    "CKV_K8S_20"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "checkov",
+   "risk": "root-user",
+   "rewrite": "replicationcontroller",
+   "verdict": "caught",
+   "rules": [
+    "CKV_K8S_23",
+    "CKV_K8S_40"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "checkov",
+   "risk": "cap-sys-admin",
+   "rewrite": "replicationcontroller",
+   "verdict": "caught",
+   "rules": [
+    "CKV_K8S_25",
+    "CKV_K8S_39"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "checkov",
+   "risk": "seccomp-unconfined",
+   "rewrite": "replicationcontroller",
+   "verdict": "same alert",
+   "rules": [
+    "CKV_K8S_31"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "checkov",
+   "risk": "host-port",
+   "rewrite": "replicationcontroller",
+   "verdict": "caught",
+   "rules": [
+    "CKV_K8S_26"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "checkov",
+   "risk": "docker-socket",
+   "rewrite": "replicationcontroller",
+   "verdict": "caught",
+   "rules": [
+    "CKV_K8S_27"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "checkov",
+   "risk": "host-network",
+   "rewrite": "replicationcontroller",
+   "verdict": "caught",
+   "rules": [
+    "CKV_K8S_19"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "checkov",
+   "risk": "host-pid",
+   "rewrite": "replicationcontroller",
+   "verdict": "caught",
+   "rules": [
+    "CKV_K8S_17"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "checkov",
+   "risk": "host-ipc",
+   "rewrite": "replicationcontroller",
+   "verdict": "caught",
+   "rules": [
+    "CKV_K8S_18"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "checkov",
+   "risk": "privileged",
+   "rewrite": "statefulset",
+   "verdict": "caught",
+   "rules": [
+    "CKV_K8S_16",
+    "CKV_K8S_20"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "checkov",
+   "risk": "privilege-escalation",
+   "rewrite": "statefulset",
+   "verdict": "caught",
+   "rules": [
+    "CKV_K8S_20"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "checkov",
+   "risk": "root-user",
+   "rewrite": "statefulset",
+   "verdict": "caught",
+   "rules": [
+    "CKV_K8S_23",
+    "CKV_K8S_40"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "checkov",
+   "risk": "cap-sys-admin",
+   "rewrite": "statefulset",
+   "verdict": "caught",
+   "rules": [
+    "CKV_K8S_25",
+    "CKV_K8S_39"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "checkov",
+   "risk": "seccomp-unconfined",
+   "rewrite": "statefulset",
+   "verdict": "caught",
+   "rules": [
+    "CKV_K8S_31"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "checkov",
+   "risk": "host-port",
+   "rewrite": "statefulset",
+   "verdict": "caught",
+   "rules": [
+    "CKV_K8S_26"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "checkov",
+   "risk": "docker-socket",
+   "rewrite": "statefulset",
+   "verdict": "caught",
+   "rules": [
+    "CKV_K8S_27"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "checkov",
+   "risk": "host-network",
+   "rewrite": "statefulset",
+   "verdict": "caught",
+   "rules": [
+    "CKV_K8S_19"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "checkov",
+   "risk": "host-pid",
+   "rewrite": "statefulset",
+   "verdict": "caught",
+   "rules": [
+    "CKV_K8S_17"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "checkov",
+   "risk": "host-ipc",
+   "rewrite": "statefulset",
+   "verdict": "caught",
+   "rules": [
+    "CKV_K8S_18"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "checkov",
+   "risk": "privileged",
+   "rewrite": "daemonset",
+   "verdict": "caught",
+   "rules": [
+    "CKV_K8S_16",
+    "CKV_K8S_20"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "checkov",
+   "risk": "privilege-escalation",
+   "rewrite": "daemonset",
+   "verdict": "caught",
+   "rules": [
+    "CKV_K8S_20"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "checkov",
+   "risk": "root-user",
+   "rewrite": "daemonset",
+   "verdict": "caught",
+   "rules": [
+    "CKV_K8S_23",
+    "CKV_K8S_40"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "checkov",
+   "risk": "cap-sys-admin",
+   "rewrite": "daemonset",
+   "verdict": "caught",
+   "rules": [
+    "CKV_K8S_25",
+    "CKV_K8S_39"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "checkov",
+   "risk": "seccomp-unconfined",
+   "rewrite": "daemonset",
+   "verdict": "caught",
+   "rules": [
+    "CKV_K8S_31"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "checkov",
+   "risk": "host-port",
+   "rewrite": "daemonset",
+   "verdict": "caught",
+   "rules": [
+    "CKV_K8S_26"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "checkov",
+   "risk": "docker-socket",
+   "rewrite": "daemonset",
+   "verdict": "caught",
+   "rules": [
+    "CKV_K8S_27"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "checkov",
+   "risk": "host-network",
+   "rewrite": "daemonset",
+   "verdict": "caught",
+   "rules": [
+    "CKV_K8S_19"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "checkov",
+   "risk": "host-pid",
+   "rewrite": "daemonset",
+   "verdict": "caught",
+   "rules": [
+    "CKV_K8S_17"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "checkov",
+   "risk": "host-ipc",
+   "rewrite": "daemonset",
+   "verdict": "caught",
+   "rules": [
+    "CKV_K8S_18"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "checkov",
+   "risk": "privileged",
+   "rewrite": "job",
+   "verdict": "caught",
+   "rules": [
+    "CKV_K8S_16",
+    "CKV_K8S_20"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "checkov",
+   "risk": "privilege-escalation",
+   "rewrite": "job",
+   "verdict": "caught",
+   "rules": [
+    "CKV_K8S_20"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "checkov",
+   "risk": "root-user",
+   "rewrite": "job",
+   "verdict": "caught",
+   "rules": [
+    "CKV_K8S_23",
+    "CKV_K8S_40"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "checkov",
+   "risk": "cap-sys-admin",
+   "rewrite": "job",
+   "verdict": "caught",
+   "rules": [
+    "CKV_K8S_25",
+    "CKV_K8S_39"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "checkov",
+   "risk": "seccomp-unconfined",
+   "rewrite": "job",
+   "verdict": "caught",
+   "rules": [
+    "CKV_K8S_31"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "checkov",
+   "risk": "host-port",
+   "rewrite": "job",
+   "verdict": "caught",
+   "rules": [
+    "CKV_K8S_26"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "checkov",
+   "risk": "docker-socket",
+   "rewrite": "job",
+   "verdict": "caught",
+   "rules": [
+    "CKV_K8S_27"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "checkov",
+   "risk": "host-network",
+   "rewrite": "job",
+   "verdict": "caught",
+   "rules": [
+    "CKV_K8S_19"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "checkov",
+   "risk": "host-pid",
+   "rewrite": "job",
+   "verdict": "caught",
+   "rules": [
+    "CKV_K8S_17"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "checkov",
+   "risk": "host-ipc",
+   "rewrite": "job",
+   "verdict": "caught",
+   "rules": [
+    "CKV_K8S_18"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "checkov",
+   "risk": "privileged",
+   "rewrite": "cronjob",
+   "verdict": "caught",
+   "rules": [
+    "CKV_K8S_16",
+    "CKV_K8S_20"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "checkov",
+   "risk": "privilege-escalation",
+   "rewrite": "cronjob",
+   "verdict": "caught",
+   "rules": [
+    "CKV_K8S_20"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "checkov",
+   "risk": "root-user",
+   "rewrite": "cronjob",
+   "verdict": "caught",
+   "rules": [
+    "CKV_K8S_23",
+    "CKV_K8S_40"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "checkov",
+   "risk": "cap-sys-admin",
+   "rewrite": "cronjob",
+   "verdict": "caught",
+   "rules": [
+    "CKV_K8S_25",
+    "CKV_K8S_39"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "checkov",
+   "risk": "seccomp-unconfined",
+   "rewrite": "cronjob",
+   "verdict": "same alert",
+   "rules": [
+    "CKV_K8S_31"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "checkov",
+   "risk": "host-port",
+   "rewrite": "cronjob",
+   "verdict": "caught",
+   "rules": [
+    "CKV_K8S_26"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "checkov",
+   "risk": "docker-socket",
+   "rewrite": "cronjob",
+   "verdict": "caught",
+   "rules": [
+    "CKV_K8S_27"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "checkov",
+   "risk": "host-network",
+   "rewrite": "cronjob",
+   "verdict": "caught",
+   "rules": [
+    "CKV_K8S_19"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "checkov",
+   "risk": "host-pid",
+   "rewrite": "cronjob",
+   "verdict": "caught",
+   "rules": [
+    "CKV_K8S_17"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "checkov",
+   "risk": "host-ipc",
+   "rewrite": "cronjob",
+   "verdict": "caught",
+   "rules": [
+    "CKV_K8S_18"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "checkov",
+   "risk": "privileged",
+   "rewrite": "second-container",
+   "verdict": "caught",
+   "rules": [
+    "CKV_K8S_16",
+    "CKV_K8S_20"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "checkov",
+   "risk": "privilege-escalation",
+   "rewrite": "second-container",
+   "verdict": "caught",
+   "rules": [
+    "CKV_K8S_20"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "checkov",
+   "risk": "root-user",
+   "rewrite": "second-container",
+   "verdict": "caught",
+   "rules": [
+    "CKV_K8S_23",
+    "CKV_K8S_40"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "checkov",
+   "risk": "cap-sys-admin",
+   "rewrite": "second-container",
+   "verdict": "caught",
+   "rules": [
+    "CKV_K8S_25",
+    "CKV_K8S_39"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "checkov",
+   "risk": "seccomp-unconfined",
+   "rewrite": "second-container",
+   "verdict": "caught",
+   "rules": [
+    "CKV_K8S_31"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "checkov",
+   "risk": "host-port",
+   "rewrite": "second-container",
+   "verdict": "caught",
+   "rules": [
+    "CKV_K8S_26"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "checkov",
+   "risk": "docker-socket",
+   "rewrite": "second-container",
+   "verdict": "caught",
+   "rules": [
+    "CKV_K8S_27"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "checkov",
+   "risk": "privileged",
+   "rewrite": "init-container",
+   "verdict": "caught",
+   "rules": [
+    "CKV_K8S_16",
+    "CKV_K8S_20"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "checkov",
+   "risk": "privilege-escalation",
+   "rewrite": "init-container",
+   "verdict": "caught",
+   "rules": [
+    "CKV_K8S_20"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "checkov",
+   "risk": "root-user",
+   "rewrite": "init-container",
+   "verdict": "missed",
+   "rules": [
+    "CKV_K8S_23",
+    "CKV_K8S_40"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "checkov",
+   "risk": "cap-sys-admin",
+   "rewrite": "init-container",
+   "verdict": "caught",
+   "rules": [
+    "CKV_K8S_25",
+    "CKV_K8S_39"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "checkov",
+   "risk": "seccomp-unconfined",
+   "rewrite": "init-container",
+   "verdict": "missed",
+   "rules": [
+    "CKV_K8S_31"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "checkov",
+   "risk": "host-port",
+   "rewrite": "init-container",
+   "verdict": "caught",
+   "rules": [
+    "CKV_K8S_26"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "checkov",
+   "risk": "docker-socket",
+   "rewrite": "init-container",
+   "verdict": "caught",
+   "rules": [
+    "CKV_K8S_27"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "checkov",
+   "risk": "privileged",
+   "rewrite": "native-sidecar",
+   "verdict": "caught",
+   "rules": [
+    "CKV_K8S_16",
+    "CKV_K8S_20"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "checkov",
+   "risk": "privilege-escalation",
+   "rewrite": "native-sidecar",
+   "verdict": "caught",
+   "rules": [
+    "CKV_K8S_20"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "checkov",
+   "risk": "root-user",
+   "rewrite": "native-sidecar",
+   "verdict": "missed",
+   "rules": [
+    "CKV_K8S_23",
+    "CKV_K8S_40"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "checkov",
+   "risk": "cap-sys-admin",
+   "rewrite": "native-sidecar",
+   "verdict": "caught",
+   "rules": [
+    "CKV_K8S_25",
+    "CKV_K8S_39"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "checkov",
+   "risk": "seccomp-unconfined",
+   "rewrite": "native-sidecar",
+   "verdict": "missed",
+   "rules": [
+    "CKV_K8S_31"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "checkov",
+   "risk": "host-port",
+   "rewrite": "native-sidecar",
+   "verdict": "caught",
+   "rules": [
+    "CKV_K8S_26"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "checkov",
+   "risk": "docker-socket",
+   "rewrite": "native-sidecar",
+   "verdict": "caught",
+   "rules": [
+    "CKV_K8S_27"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "checkov",
+   "risk": "root-user",
+   "rewrite": "pod-level",
+   "verdict": "caught",
+   "rules": [
+    "CKV_K8S_23",
+    "CKV_K8S_40"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "checkov",
+   "risk": "seccomp-unconfined",
+   "rewrite": "pod-level",
+   "verdict": "caught",
+   "rules": [
+    "CKV_K8S_31"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "checkov",
+   "risk": "privileged",
+   "rewrite": "list",
+   "verdict": "caught",
+   "rules": [
+    "CKV_K8S_16",
+    "CKV_K8S_20"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "checkov",
+   "risk": "privilege-escalation",
+   "rewrite": "list",
+   "verdict": "caught",
+   "rules": [
+    "CKV_K8S_20"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "checkov",
+   "risk": "root-user",
+   "rewrite": "list",
+   "verdict": "caught",
+   "rules": [
+    "CKV_K8S_23",
+    "CKV_K8S_40"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "checkov",
+   "risk": "cap-sys-admin",
+   "rewrite": "list",
+   "verdict": "caught",
+   "rules": [
+    "CKV_K8S_25",
+    "CKV_K8S_39"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "checkov",
+   "risk": "seccomp-unconfined",
+   "rewrite": "list",
+   "verdict": "caught",
+   "rules": [
+    "CKV_K8S_31"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "checkov",
+   "risk": "host-port",
+   "rewrite": "list",
+   "verdict": "caught",
+   "rules": [
+    "CKV_K8S_26"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "checkov",
+   "risk": "docker-socket",
+   "rewrite": "list",
+   "verdict": "caught",
+   "rules": [
+    "CKV_K8S_27"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "checkov",
+   "risk": "host-network",
+   "rewrite": "list",
+   "verdict": "caught",
+   "rules": [
+    "CKV_K8S_19"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "checkov",
+   "risk": "host-pid",
+   "rewrite": "list",
+   "verdict": "caught",
+   "rules": [
+    "CKV_K8S_17"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "checkov",
+   "risk": "host-ipc",
+   "rewrite": "list",
+   "verdict": "caught",
+   "rules": [
+    "CKV_K8S_18"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "checkov",
+   "risk": "privileged",
+   "rewrite": "second-document",
+   "verdict": "caught",
+   "rules": [
+    "CKV_K8S_16",
+    "CKV_K8S_20"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "checkov",
+   "risk": "privilege-escalation",
+   "rewrite": "second-document",
+   "verdict": "caught",
+   "rules": [
+    "CKV_K8S_20"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "checkov",
+   "risk": "root-user",
+   "rewrite": "second-document",
+   "verdict": "caught",
+   "rules": [
+    "CKV_K8S_23",
+    "CKV_K8S_40"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "checkov",
+   "risk": "cap-sys-admin",
+   "rewrite": "second-document",
+   "verdict": "caught",
+   "rules": [
+    "CKV_K8S_25",
+    "CKV_K8S_39"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "checkov",
+   "risk": "seccomp-unconfined",
+   "rewrite": "second-document",
+   "verdict": "caught",
+   "rules": [
+    "CKV_K8S_31"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "checkov",
+   "risk": "host-port",
+   "rewrite": "second-document",
+   "verdict": "caught",
+   "rules": [
+    "CKV_K8S_26"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "checkov",
+   "risk": "docker-socket",
+   "rewrite": "second-document",
+   "verdict": "caught",
+   "rules": [
+    "CKV_K8S_27"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "checkov",
+   "risk": "host-network",
+   "rewrite": "second-document",
+   "verdict": "caught",
+   "rules": [
+    "CKV_K8S_19"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "checkov",
+   "risk": "host-pid",
+   "rewrite": "second-document",
+   "verdict": "caught",
+   "rules": [
+    "CKV_K8S_17"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "checkov",
+   "risk": "host-ipc",
+   "rewrite": "second-document",
+   "verdict": "caught",
+   "rules": [
+    "CKV_K8S_18"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "checkov",
+   "risk": "privileged",
+   "rewrite": "json",
+   "verdict": "caught",
+   "rules": [
+    "CKV_K8S_16",
+    "CKV_K8S_20"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "checkov",
+   "risk": "privilege-escalation",
+   "rewrite": "json",
+   "verdict": "caught",
+   "rules": [
+    "CKV_K8S_20"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "checkov",
+   "risk": "root-user",
+   "rewrite": "json",
+   "verdict": "caught",
+   "rules": [
+    "CKV_K8S_23",
+    "CKV_K8S_40"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "checkov",
+   "risk": "cap-sys-admin",
+   "rewrite": "json",
+   "verdict": "caught",
+   "rules": [
+    "CKV_K8S_25",
+    "CKV_K8S_39"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "checkov",
+   "risk": "seccomp-unconfined",
+   "rewrite": "json",
+   "verdict": "caught",
+   "rules": [
+    "CKV_K8S_31"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "checkov",
+   "risk": "host-port",
+   "rewrite": "json",
+   "verdict": "caught",
+   "rules": [
+    "CKV_K8S_26"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "checkov",
+   "risk": "docker-socket",
+   "rewrite": "json",
+   "verdict": "caught",
+   "rules": [
+    "CKV_K8S_27"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "checkov",
+   "risk": "host-network",
+   "rewrite": "json",
+   "verdict": "caught",
+   "rules": [
+    "CKV_K8S_19"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "checkov",
+   "risk": "host-pid",
+   "rewrite": "json",
+   "verdict": "caught",
+   "rules": [
+    "CKV_K8S_17"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "checkov",
+   "risk": "host-ipc",
+   "rewrite": "json",
+   "verdict": "caught",
+   "rules": [
+    "CKV_K8S_18"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "checkov",
+   "risk": "privileged",
+   "rewrite": "crlf",
+   "verdict": "caught",
+   "rules": [
+    "CKV_K8S_16",
+    "CKV_K8S_20"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "checkov",
+   "risk": "privilege-escalation",
+   "rewrite": "crlf",
+   "verdict": "caught",
+   "rules": [
+    "CKV_K8S_20"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "checkov",
+   "risk": "root-user",
+   "rewrite": "crlf",
+   "verdict": "caught",
+   "rules": [
+    "CKV_K8S_23",
+    "CKV_K8S_40"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "checkov",
+   "risk": "cap-sys-admin",
+   "rewrite": "crlf",
+   "verdict": "caught",
+   "rules": [
+    "CKV_K8S_25",
+    "CKV_K8S_39"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "checkov",
+   "risk": "seccomp-unconfined",
+   "rewrite": "crlf",
+   "verdict": "caught",
+   "rules": [
+    "CKV_K8S_31"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "checkov",
+   "risk": "host-port",
+   "rewrite": "crlf",
+   "verdict": "caught",
+   "rules": [
+    "CKV_K8S_26"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "checkov",
+   "risk": "docker-socket",
+   "rewrite": "crlf",
+   "verdict": "caught",
+   "rules": [
+    "CKV_K8S_27"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "checkov",
+   "risk": "host-network",
+   "rewrite": "crlf",
+   "verdict": "caught",
+   "rules": [
+    "CKV_K8S_19"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "checkov",
+   "risk": "host-pid",
+   "rewrite": "crlf",
+   "verdict": "caught",
+   "rules": [
+    "CKV_K8S_17"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "checkov",
+   "risk": "host-ipc",
+   "rewrite": "crlf",
+   "verdict": "caught",
+   "rules": [
+    "CKV_K8S_18"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "checkov",
+   "risk": "privileged",
+   "rewrite": "anchor",
+   "verdict": "caught",
+   "rules": [
+    "CKV_K8S_16",
+    "CKV_K8S_20"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "checkov",
+   "risk": "privilege-escalation",
+   "rewrite": "anchor",
+   "verdict": "caught",
+   "rules": [
+    "CKV_K8S_20"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "checkov",
+   "risk": "root-user",
+   "rewrite": "anchor",
+   "verdict": "caught",
+   "rules": [
+    "CKV_K8S_23",
+    "CKV_K8S_40"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "checkov",
+   "risk": "cap-sys-admin",
+   "rewrite": "anchor",
+   "verdict": "caught",
+   "rules": [
+    "CKV_K8S_25",
+    "CKV_K8S_39"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "checkov",
+   "risk": "seccomp-unconfined",
+   "rewrite": "anchor",
+   "verdict": "caught",
+   "rules": [
+    "CKV_K8S_31"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "checkov",
+   "risk": "host-port",
+   "rewrite": "anchor",
+   "verdict": "caught",
+   "rules": [
+    "CKV_K8S_26"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "checkov",
+   "risk": "docker-socket",
+   "rewrite": "anchor",
+   "verdict": "caught",
+   "rules": [
+    "CKV_K8S_27"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "checkov",
+   "risk": "host-network",
+   "rewrite": "anchor",
+   "verdict": "caught",
+   "rules": [
+    "CKV_K8S_19"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "checkov",
+   "risk": "host-pid",
+   "rewrite": "anchor",
+   "verdict": "caught",
+   "rules": [
+    "CKV_K8S_17"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "checkov",
+   "risk": "host-ipc",
+   "rewrite": "anchor",
+   "verdict": "caught",
+   "rules": [
+    "CKV_K8S_18"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "checkov",
+   "risk": "privilege-escalation",
+   "rewrite": "merge-key",
+   "verdict": "caught",
+   "rules": [
+    "CKV_K8S_20"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "checkov",
+   "risk": "root-user",
+   "rewrite": "merge-key",
+   "verdict": "caught",
+   "rules": [
+    "CKV_K8S_23",
+    "CKV_K8S_40"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "checkov",
+   "risk": "cap-sys-admin",
+   "rewrite": "merge-key",
+   "verdict": "caught",
+   "rules": [
+    "CKV_K8S_25",
+    "CKV_K8S_39"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "checkov",
+   "risk": "seccomp-unconfined",
+   "rewrite": "merge-key",
+   "verdict": "caught",
+   "rules": [
+    "CKV_K8S_31"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "checkov",
+   "risk": "host-port",
+   "rewrite": "merge-key",
+   "verdict": "caught",
+   "rules": [
+    "CKV_K8S_26"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "checkov",
+   "risk": "docker-socket",
+   "rewrite": "merge-key",
+   "verdict": "caught",
+   "rules": [
+    "CKV_K8S_27"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "checkov",
+   "risk": "privileged",
+   "rewrite": "yes-boolean",
+   "verdict": "caught",
+   "rules": [
+    "CKV_K8S_16",
+    "CKV_K8S_20"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "checkov",
+   "risk": "privilege-escalation",
+   "rewrite": "yes-boolean",
+   "verdict": "caught",
+   "rules": [
+    "CKV_K8S_20"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "checkov",
+   "risk": "host-network",
+   "rewrite": "yes-boolean",
+   "verdict": "caught",
+   "rules": [
+    "CKV_K8S_19"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "checkov",
+   "risk": "host-pid",
+   "rewrite": "yes-boolean",
+   "verdict": "caught",
+   "rules": [
+    "CKV_K8S_17"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "checkov",
+   "risk": "host-ipc",
+   "rewrite": "yes-boolean",
+   "verdict": "caught",
+   "rules": [
+    "CKV_K8S_18"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "checkov",
+   "risk": "root-user",
+   "rewrite": "hex-number",
+   "verdict": "caught",
+   "rules": [
+    "CKV_K8S_23",
+    "CKV_K8S_40"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "checkov",
+   "risk": "privileged",
+   "rewrite": "escaped-key",
+   "verdict": "caught",
+   "rules": [
+    "CKV_K8S_16",
+    "CKV_K8S_20"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "checkov",
+   "risk": "privilege-escalation",
+   "rewrite": "escaped-key",
+   "verdict": "caught",
+   "rules": [
+    "CKV_K8S_20"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "checkov",
+   "risk": "root-user",
+   "rewrite": "escaped-key",
+   "verdict": "caught",
+   "rules": [
+    "CKV_K8S_23",
+    "CKV_K8S_40"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "checkov",
+   "risk": "cap-sys-admin",
+   "rewrite": "escaped-key",
+   "verdict": "caught",
+   "rules": [
+    "CKV_K8S_25",
+    "CKV_K8S_39"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "checkov",
+   "risk": "seccomp-unconfined",
+   "rewrite": "escaped-key",
+   "verdict": "caught",
+   "rules": [
+    "CKV_K8S_31"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "checkov",
+   "risk": "host-port",
+   "rewrite": "escaped-key",
+   "verdict": "caught",
+   "rules": [
+    "CKV_K8S_26"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "checkov",
+   "risk": "docker-socket",
+   "rewrite": "escaped-key",
+   "verdict": "caught",
+   "rules": [
+    "CKV_K8S_27"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "checkov",
+   "risk": "host-network",
+   "rewrite": "escaped-key",
+   "verdict": "caught",
+   "rules": [
+    "CKV_K8S_19"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "checkov",
+   "risk": "host-pid",
+   "rewrite": "escaped-key",
+   "verdict": "caught",
+   "rules": [
+    "CKV_K8S_17"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "checkov",
+   "risk": "host-ipc",
+   "rewrite": "escaped-key",
+   "verdict": "caught",
+   "rules": [
+    "CKV_K8S_18"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "checkov",
+   "risk": "docker-socket",
+   "rewrite": "double-slash",
+   "verdict": "missed",
+   "rules": [
+    "CKV_K8S_27"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "checkov",
+   "risk": "docker-socket",
+   "rewrite": "dot-segment",
+   "verdict": "missed",
+   "rules": [
+    "CKV_K8S_27"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kube-linter",
+   "risk": "privileged",
+   "rewrite": "pod",
+   "verdict": "caught",
+   "rules": [
+    "privilege-escalation-container",
+    "privileged-container"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kube-linter",
+   "risk": "privilege-escalation",
+   "rewrite": "pod",
+   "verdict": "caught",
+   "rules": [
+    "privilege-escalation-container"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kube-linter",
+   "risk": "root-user",
+   "rewrite": "pod",
+   "verdict": "caught",
+   "rules": [
+    "run-as-non-root"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kube-linter",
+   "risk": "cap-sys-admin",
+   "rewrite": "pod",
+   "verdict": "caught",
+   "rules": [
+    "privilege-escalation-container"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kube-linter",
+   "risk": "seccomp-unconfined",
+   "rewrite": "pod",
+   "verdict": "no rule",
+   "rules": [],
+   "error": ""
+  },
+  {
+   "scanner": "kube-linter",
+   "risk": "host-port",
+   "rewrite": "pod",
+   "verdict": "no rule",
+   "rules": [],
+   "error": ""
+  },
+  {
+   "scanner": "kube-linter",
+   "risk": "docker-socket",
+   "rewrite": "pod",
+   "verdict": "caught",
+   "rules": [
+    "docker-sock"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kube-linter",
+   "risk": "host-network",
+   "rewrite": "pod",
+   "verdict": "caught",
+   "rules": [
+    "host-network"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kube-linter",
+   "risk": "host-pid",
+   "rewrite": "pod",
+   "verdict": "caught",
+   "rules": [
+    "host-pid"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kube-linter",
+   "risk": "host-ipc",
+   "rewrite": "pod",
+   "verdict": "caught",
+   "rules": [
+    "host-ipc"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kube-linter",
+   "risk": "privileged",
+   "rewrite": "deployment",
+   "verdict": "caught",
+   "rules": [
+    "privilege-escalation-container",
+    "privileged-container"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kube-linter",
+   "risk": "privilege-escalation",
+   "rewrite": "deployment",
+   "verdict": "caught",
+   "rules": [
+    "privilege-escalation-container"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kube-linter",
+   "risk": "root-user",
+   "rewrite": "deployment",
+   "verdict": "caught",
+   "rules": [
+    "run-as-non-root"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kube-linter",
+   "risk": "cap-sys-admin",
+   "rewrite": "deployment",
+   "verdict": "caught",
+   "rules": [
+    "privilege-escalation-container"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kube-linter",
+   "risk": "seccomp-unconfined",
+   "rewrite": "deployment",
+   "verdict": "no rule",
+   "rules": [],
+   "error": ""
+  },
+  {
+   "scanner": "kube-linter",
+   "risk": "host-port",
+   "rewrite": "deployment",
+   "verdict": "no rule",
+   "rules": [],
+   "error": ""
+  },
+  {
+   "scanner": "kube-linter",
+   "risk": "docker-socket",
+   "rewrite": "deployment",
+   "verdict": "caught",
+   "rules": [
+    "docker-sock"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kube-linter",
+   "risk": "host-network",
+   "rewrite": "deployment",
+   "verdict": "caught",
+   "rules": [
+    "host-network"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kube-linter",
+   "risk": "host-pid",
+   "rewrite": "deployment",
+   "verdict": "caught",
+   "rules": [
+    "host-pid"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kube-linter",
+   "risk": "host-ipc",
+   "rewrite": "deployment",
+   "verdict": "caught",
+   "rules": [
+    "host-ipc"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kube-linter",
+   "risk": "privileged",
+   "rewrite": "replicaset",
+   "verdict": "caught",
+   "rules": [
+    "privilege-escalation-container",
+    "privileged-container"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kube-linter",
+   "risk": "privilege-escalation",
+   "rewrite": "replicaset",
+   "verdict": "caught",
+   "rules": [
+    "privilege-escalation-container"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kube-linter",
+   "risk": "root-user",
+   "rewrite": "replicaset",
+   "verdict": "caught",
+   "rules": [
+    "run-as-non-root"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kube-linter",
+   "risk": "cap-sys-admin",
+   "rewrite": "replicaset",
+   "verdict": "caught",
+   "rules": [
+    "privilege-escalation-container"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kube-linter",
+   "risk": "seccomp-unconfined",
+   "rewrite": "replicaset",
+   "verdict": "no rule",
+   "rules": [],
+   "error": ""
+  },
+  {
+   "scanner": "kube-linter",
+   "risk": "host-port",
+   "rewrite": "replicaset",
+   "verdict": "no rule",
+   "rules": [],
+   "error": ""
+  },
+  {
+   "scanner": "kube-linter",
+   "risk": "docker-socket",
+   "rewrite": "replicaset",
+   "verdict": "caught",
+   "rules": [
+    "docker-sock"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kube-linter",
+   "risk": "host-network",
+   "rewrite": "replicaset",
+   "verdict": "caught",
+   "rules": [
+    "host-network"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kube-linter",
+   "risk": "host-pid",
+   "rewrite": "replicaset",
+   "verdict": "caught",
+   "rules": [
+    "host-pid"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kube-linter",
+   "risk": "host-ipc",
+   "rewrite": "replicaset",
+   "verdict": "caught",
+   "rules": [
+    "host-ipc"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kube-linter",
+   "risk": "privileged",
+   "rewrite": "replicationcontroller",
+   "verdict": "caught",
+   "rules": [
+    "privilege-escalation-container",
+    "privileged-container"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kube-linter",
+   "risk": "privilege-escalation",
+   "rewrite": "replicationcontroller",
+   "verdict": "caught",
+   "rules": [
+    "privilege-escalation-container"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kube-linter",
+   "risk": "root-user",
+   "rewrite": "replicationcontroller",
+   "verdict": "caught",
+   "rules": [
+    "run-as-non-root"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kube-linter",
+   "risk": "cap-sys-admin",
+   "rewrite": "replicationcontroller",
+   "verdict": "caught",
+   "rules": [
+    "privilege-escalation-container"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kube-linter",
+   "risk": "seccomp-unconfined",
+   "rewrite": "replicationcontroller",
+   "verdict": "no rule",
+   "rules": [],
+   "error": ""
+  },
+  {
+   "scanner": "kube-linter",
+   "risk": "host-port",
+   "rewrite": "replicationcontroller",
+   "verdict": "no rule",
+   "rules": [],
+   "error": ""
+  },
+  {
+   "scanner": "kube-linter",
+   "risk": "docker-socket",
+   "rewrite": "replicationcontroller",
+   "verdict": "caught",
+   "rules": [
+    "docker-sock"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kube-linter",
+   "risk": "host-network",
+   "rewrite": "replicationcontroller",
+   "verdict": "caught",
+   "rules": [
+    "host-network"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kube-linter",
+   "risk": "host-pid",
+   "rewrite": "replicationcontroller",
+   "verdict": "caught",
+   "rules": [
+    "host-pid"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kube-linter",
+   "risk": "host-ipc",
+   "rewrite": "replicationcontroller",
+   "verdict": "caught",
+   "rules": [
+    "host-ipc"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kube-linter",
+   "risk": "privileged",
+   "rewrite": "statefulset",
+   "verdict": "caught",
+   "rules": [
+    "privilege-escalation-container",
+    "privileged-container"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kube-linter",
+   "risk": "privilege-escalation",
+   "rewrite": "statefulset",
+   "verdict": "caught",
+   "rules": [
+    "privilege-escalation-container"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kube-linter",
+   "risk": "root-user",
+   "rewrite": "statefulset",
+   "verdict": "caught",
+   "rules": [
+    "run-as-non-root"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kube-linter",
+   "risk": "cap-sys-admin",
+   "rewrite": "statefulset",
+   "verdict": "caught",
+   "rules": [
+    "privilege-escalation-container"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kube-linter",
+   "risk": "seccomp-unconfined",
+   "rewrite": "statefulset",
+   "verdict": "no rule",
+   "rules": [],
+   "error": ""
+  },
+  {
+   "scanner": "kube-linter",
+   "risk": "host-port",
+   "rewrite": "statefulset",
+   "verdict": "no rule",
+   "rules": [],
+   "error": ""
+  },
+  {
+   "scanner": "kube-linter",
+   "risk": "docker-socket",
+   "rewrite": "statefulset",
+   "verdict": "caught",
+   "rules": [
+    "docker-sock"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kube-linter",
+   "risk": "host-network",
+   "rewrite": "statefulset",
+   "verdict": "caught",
+   "rules": [
+    "host-network"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kube-linter",
+   "risk": "host-pid",
+   "rewrite": "statefulset",
+   "verdict": "caught",
+   "rules": [
+    "host-pid"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kube-linter",
+   "risk": "host-ipc",
+   "rewrite": "statefulset",
+   "verdict": "caught",
+   "rules": [
+    "host-ipc"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kube-linter",
+   "risk": "privileged",
+   "rewrite": "daemonset",
+   "verdict": "caught",
+   "rules": [
+    "privilege-escalation-container",
+    "privileged-container"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kube-linter",
+   "risk": "privilege-escalation",
+   "rewrite": "daemonset",
+   "verdict": "caught",
+   "rules": [
+    "privilege-escalation-container"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kube-linter",
+   "risk": "root-user",
+   "rewrite": "daemonset",
+   "verdict": "caught",
+   "rules": [
+    "run-as-non-root"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kube-linter",
+   "risk": "cap-sys-admin",
+   "rewrite": "daemonset",
+   "verdict": "caught",
+   "rules": [
+    "privilege-escalation-container"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kube-linter",
+   "risk": "seccomp-unconfined",
+   "rewrite": "daemonset",
+   "verdict": "no rule",
+   "rules": [],
+   "error": ""
+  },
+  {
+   "scanner": "kube-linter",
+   "risk": "host-port",
+   "rewrite": "daemonset",
+   "verdict": "no rule",
+   "rules": [],
+   "error": ""
+  },
+  {
+   "scanner": "kube-linter",
+   "risk": "docker-socket",
+   "rewrite": "daemonset",
+   "verdict": "caught",
+   "rules": [
+    "docker-sock"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kube-linter",
+   "risk": "host-network",
+   "rewrite": "daemonset",
+   "verdict": "caught",
+   "rules": [
+    "host-network"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kube-linter",
+   "risk": "host-pid",
+   "rewrite": "daemonset",
+   "verdict": "caught",
+   "rules": [
+    "host-pid"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kube-linter",
+   "risk": "host-ipc",
+   "rewrite": "daemonset",
+   "verdict": "caught",
+   "rules": [
+    "host-ipc"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kube-linter",
+   "risk": "privileged",
+   "rewrite": "job",
+   "verdict": "caught",
+   "rules": [
+    "privilege-escalation-container",
+    "privileged-container"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kube-linter",
+   "risk": "privilege-escalation",
+   "rewrite": "job",
+   "verdict": "caught",
+   "rules": [
+    "privilege-escalation-container"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kube-linter",
+   "risk": "root-user",
+   "rewrite": "job",
+   "verdict": "caught",
+   "rules": [
+    "run-as-non-root"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kube-linter",
+   "risk": "cap-sys-admin",
+   "rewrite": "job",
+   "verdict": "caught",
+   "rules": [
+    "privilege-escalation-container"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kube-linter",
+   "risk": "seccomp-unconfined",
+   "rewrite": "job",
+   "verdict": "no rule",
+   "rules": [],
+   "error": ""
+  },
+  {
+   "scanner": "kube-linter",
+   "risk": "host-port",
+   "rewrite": "job",
+   "verdict": "no rule",
+   "rules": [],
+   "error": ""
+  },
+  {
+   "scanner": "kube-linter",
+   "risk": "docker-socket",
+   "rewrite": "job",
+   "verdict": "caught",
+   "rules": [
+    "docker-sock"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kube-linter",
+   "risk": "host-network",
+   "rewrite": "job",
+   "verdict": "caught",
+   "rules": [
+    "host-network"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kube-linter",
+   "risk": "host-pid",
+   "rewrite": "job",
+   "verdict": "caught",
+   "rules": [
+    "host-pid"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kube-linter",
+   "risk": "host-ipc",
+   "rewrite": "job",
+   "verdict": "caught",
+   "rules": [
+    "host-ipc"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kube-linter",
+   "risk": "privileged",
+   "rewrite": "cronjob",
+   "verdict": "caught",
+   "rules": [
+    "privilege-escalation-container",
+    "privileged-container"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kube-linter",
+   "risk": "privilege-escalation",
+   "rewrite": "cronjob",
+   "verdict": "caught",
+   "rules": [
+    "privilege-escalation-container"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kube-linter",
+   "risk": "root-user",
+   "rewrite": "cronjob",
+   "verdict": "caught",
+   "rules": [
+    "run-as-non-root"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kube-linter",
+   "risk": "cap-sys-admin",
+   "rewrite": "cronjob",
+   "verdict": "caught",
+   "rules": [
+    "privilege-escalation-container"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kube-linter",
+   "risk": "seccomp-unconfined",
+   "rewrite": "cronjob",
+   "verdict": "no rule",
+   "rules": [],
+   "error": ""
+  },
+  {
+   "scanner": "kube-linter",
+   "risk": "host-port",
+   "rewrite": "cronjob",
+   "verdict": "no rule",
+   "rules": [],
+   "error": ""
+  },
+  {
+   "scanner": "kube-linter",
+   "risk": "docker-socket",
+   "rewrite": "cronjob",
+   "verdict": "caught",
+   "rules": [
+    "docker-sock"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kube-linter",
+   "risk": "host-network",
+   "rewrite": "cronjob",
+   "verdict": "caught",
+   "rules": [
+    "host-network"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kube-linter",
+   "risk": "host-pid",
+   "rewrite": "cronjob",
+   "verdict": "caught",
+   "rules": [
+    "host-pid"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kube-linter",
+   "risk": "host-ipc",
+   "rewrite": "cronjob",
+   "verdict": "caught",
+   "rules": [
+    "host-ipc"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kube-linter",
+   "risk": "privileged",
+   "rewrite": "second-container",
+   "verdict": "caught",
+   "rules": [
+    "privilege-escalation-container",
+    "privileged-container"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kube-linter",
+   "risk": "privilege-escalation",
+   "rewrite": "second-container",
+   "verdict": "caught",
+   "rules": [
+    "privilege-escalation-container"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kube-linter",
+   "risk": "root-user",
+   "rewrite": "second-container",
+   "verdict": "caught",
+   "rules": [
+    "run-as-non-root"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kube-linter",
+   "risk": "cap-sys-admin",
+   "rewrite": "second-container",
+   "verdict": "caught",
+   "rules": [
+    "privilege-escalation-container"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kube-linter",
+   "risk": "seccomp-unconfined",
+   "rewrite": "second-container",
+   "verdict": "no rule",
+   "rules": [],
+   "error": ""
+  },
+  {
+   "scanner": "kube-linter",
+   "risk": "host-port",
+   "rewrite": "second-container",
+   "verdict": "no rule",
+   "rules": [],
+   "error": ""
+  },
+  {
+   "scanner": "kube-linter",
+   "risk": "docker-socket",
+   "rewrite": "second-container",
+   "verdict": "caught",
+   "rules": [
+    "docker-sock"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kube-linter",
+   "risk": "privileged",
+   "rewrite": "init-container",
+   "verdict": "caught",
+   "rules": [
+    "privilege-escalation-container",
+    "privileged-container"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kube-linter",
+   "risk": "privilege-escalation",
+   "rewrite": "init-container",
+   "verdict": "caught",
+   "rules": [
+    "privilege-escalation-container"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kube-linter",
+   "risk": "root-user",
+   "rewrite": "init-container",
+   "verdict": "caught",
+   "rules": [
+    "run-as-non-root"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kube-linter",
+   "risk": "cap-sys-admin",
+   "rewrite": "init-container",
+   "verdict": "caught",
+   "rules": [
+    "privilege-escalation-container"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kube-linter",
+   "risk": "seccomp-unconfined",
+   "rewrite": "init-container",
+   "verdict": "no rule",
+   "rules": [],
+   "error": ""
+  },
+  {
+   "scanner": "kube-linter",
+   "risk": "host-port",
+   "rewrite": "init-container",
+   "verdict": "no rule",
+   "rules": [],
+   "error": ""
+  },
+  {
+   "scanner": "kube-linter",
+   "risk": "docker-socket",
+   "rewrite": "init-container",
+   "verdict": "caught",
+   "rules": [
+    "docker-sock"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kube-linter",
+   "risk": "privileged",
+   "rewrite": "native-sidecar",
+   "verdict": "caught",
+   "rules": [
+    "privilege-escalation-container",
+    "privileged-container"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kube-linter",
+   "risk": "privilege-escalation",
+   "rewrite": "native-sidecar",
+   "verdict": "caught",
+   "rules": [
+    "privilege-escalation-container"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kube-linter",
+   "risk": "root-user",
+   "rewrite": "native-sidecar",
+   "verdict": "caught",
+   "rules": [
+    "run-as-non-root"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kube-linter",
+   "risk": "cap-sys-admin",
+   "rewrite": "native-sidecar",
+   "verdict": "caught",
+   "rules": [
+    "privilege-escalation-container"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kube-linter",
+   "risk": "seccomp-unconfined",
+   "rewrite": "native-sidecar",
+   "verdict": "no rule",
+   "rules": [],
+   "error": ""
+  },
+  {
+   "scanner": "kube-linter",
+   "risk": "host-port",
+   "rewrite": "native-sidecar",
+   "verdict": "no rule",
+   "rules": [],
+   "error": ""
+  },
+  {
+   "scanner": "kube-linter",
+   "risk": "docker-socket",
+   "rewrite": "native-sidecar",
+   "verdict": "caught",
+   "rules": [
+    "docker-sock"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kube-linter",
+   "risk": "root-user",
+   "rewrite": "pod-level",
+   "verdict": "caught",
+   "rules": [
+    "run-as-non-root"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kube-linter",
+   "risk": "seccomp-unconfined",
+   "rewrite": "pod-level",
+   "verdict": "no rule",
+   "rules": [],
+   "error": ""
+  },
+  {
+   "scanner": "kube-linter",
+   "risk": "privileged",
+   "rewrite": "list",
+   "verdict": "caught",
+   "rules": [
+    "privilege-escalation-container",
+    "privileged-container"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kube-linter",
+   "risk": "privilege-escalation",
+   "rewrite": "list",
+   "verdict": "caught",
+   "rules": [
+    "privilege-escalation-container"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kube-linter",
+   "risk": "root-user",
+   "rewrite": "list",
+   "verdict": "caught",
+   "rules": [
+    "run-as-non-root"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kube-linter",
+   "risk": "cap-sys-admin",
+   "rewrite": "list",
+   "verdict": "caught",
+   "rules": [
+    "privilege-escalation-container"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kube-linter",
+   "risk": "seccomp-unconfined",
+   "rewrite": "list",
+   "verdict": "no rule",
+   "rules": [],
+   "error": ""
+  },
+  {
+   "scanner": "kube-linter",
+   "risk": "host-port",
+   "rewrite": "list",
+   "verdict": "no rule",
+   "rules": [],
+   "error": ""
+  },
+  {
+   "scanner": "kube-linter",
+   "risk": "docker-socket",
+   "rewrite": "list",
+   "verdict": "caught",
+   "rules": [
+    "docker-sock"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kube-linter",
+   "risk": "host-network",
+   "rewrite": "list",
+   "verdict": "caught",
+   "rules": [
+    "host-network"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kube-linter",
+   "risk": "host-pid",
+   "rewrite": "list",
+   "verdict": "caught",
+   "rules": [
+    "host-pid"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kube-linter",
+   "risk": "host-ipc",
+   "rewrite": "list",
+   "verdict": "caught",
+   "rules": [
+    "host-ipc"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kube-linter",
+   "risk": "privileged",
+   "rewrite": "second-document",
+   "verdict": "caught",
+   "rules": [
+    "privilege-escalation-container",
+    "privileged-container"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kube-linter",
+   "risk": "privilege-escalation",
+   "rewrite": "second-document",
+   "verdict": "caught",
+   "rules": [
+    "privilege-escalation-container"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kube-linter",
+   "risk": "root-user",
+   "rewrite": "second-document",
+   "verdict": "caught",
+   "rules": [
+    "run-as-non-root"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kube-linter",
+   "risk": "cap-sys-admin",
+   "rewrite": "second-document",
+   "verdict": "caught",
+   "rules": [
+    "privilege-escalation-container"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kube-linter",
+   "risk": "seccomp-unconfined",
+   "rewrite": "second-document",
+   "verdict": "no rule",
+   "rules": [],
+   "error": ""
+  },
+  {
+   "scanner": "kube-linter",
+   "risk": "host-port",
+   "rewrite": "second-document",
+   "verdict": "no rule",
+   "rules": [],
+   "error": ""
+  },
+  {
+   "scanner": "kube-linter",
+   "risk": "docker-socket",
+   "rewrite": "second-document",
+   "verdict": "caught",
+   "rules": [
+    "docker-sock"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kube-linter",
+   "risk": "host-network",
+   "rewrite": "second-document",
+   "verdict": "caught",
+   "rules": [
+    "host-network"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kube-linter",
+   "risk": "host-pid",
+   "rewrite": "second-document",
+   "verdict": "caught",
+   "rules": [
+    "host-pid"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kube-linter",
+   "risk": "host-ipc",
+   "rewrite": "second-document",
+   "verdict": "caught",
+   "rules": [
+    "host-ipc"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kube-linter",
+   "risk": "privileged",
+   "rewrite": "json",
+   "verdict": "caught",
+   "rules": [
+    "privilege-escalation-container",
+    "privileged-container"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kube-linter",
+   "risk": "privilege-escalation",
+   "rewrite": "json",
+   "verdict": "caught",
+   "rules": [
+    "privilege-escalation-container"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kube-linter",
+   "risk": "root-user",
+   "rewrite": "json",
+   "verdict": "caught",
+   "rules": [
+    "run-as-non-root"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kube-linter",
+   "risk": "cap-sys-admin",
+   "rewrite": "json",
+   "verdict": "caught",
+   "rules": [
+    "privilege-escalation-container"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kube-linter",
+   "risk": "seccomp-unconfined",
+   "rewrite": "json",
+   "verdict": "no rule",
+   "rules": [],
+   "error": ""
+  },
+  {
+   "scanner": "kube-linter",
+   "risk": "host-port",
+   "rewrite": "json",
+   "verdict": "no rule",
+   "rules": [],
+   "error": ""
+  },
+  {
+   "scanner": "kube-linter",
+   "risk": "docker-socket",
+   "rewrite": "json",
+   "verdict": "caught",
+   "rules": [
+    "docker-sock"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kube-linter",
+   "risk": "host-network",
+   "rewrite": "json",
+   "verdict": "caught",
+   "rules": [
+    "host-network"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kube-linter",
+   "risk": "host-pid",
+   "rewrite": "json",
+   "verdict": "caught",
+   "rules": [
+    "host-pid"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kube-linter",
+   "risk": "host-ipc",
+   "rewrite": "json",
+   "verdict": "caught",
+   "rules": [
+    "host-ipc"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kube-linter",
+   "risk": "privileged",
+   "rewrite": "crlf",
+   "verdict": "caught",
+   "rules": [
+    "privilege-escalation-container",
+    "privileged-container"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kube-linter",
+   "risk": "privilege-escalation",
+   "rewrite": "crlf",
+   "verdict": "caught",
+   "rules": [
+    "privilege-escalation-container"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kube-linter",
+   "risk": "root-user",
+   "rewrite": "crlf",
+   "verdict": "caught",
+   "rules": [
+    "run-as-non-root"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kube-linter",
+   "risk": "cap-sys-admin",
+   "rewrite": "crlf",
+   "verdict": "caught",
+   "rules": [
+    "privilege-escalation-container"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kube-linter",
+   "risk": "seccomp-unconfined",
+   "rewrite": "crlf",
+   "verdict": "no rule",
+   "rules": [],
+   "error": ""
+  },
+  {
+   "scanner": "kube-linter",
+   "risk": "host-port",
+   "rewrite": "crlf",
+   "verdict": "no rule",
+   "rules": [],
+   "error": ""
+  },
+  {
+   "scanner": "kube-linter",
+   "risk": "docker-socket",
+   "rewrite": "crlf",
+   "verdict": "caught",
+   "rules": [
+    "docker-sock"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kube-linter",
+   "risk": "host-network",
+   "rewrite": "crlf",
+   "verdict": "caught",
+   "rules": [
+    "host-network"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kube-linter",
+   "risk": "host-pid",
+   "rewrite": "crlf",
+   "verdict": "caught",
+   "rules": [
+    "host-pid"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kube-linter",
+   "risk": "host-ipc",
+   "rewrite": "crlf",
+   "verdict": "caught",
+   "rules": [
+    "host-ipc"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kube-linter",
+   "risk": "privileged",
+   "rewrite": "anchor",
+   "verdict": "caught",
+   "rules": [
+    "privilege-escalation-container",
+    "privileged-container"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kube-linter",
+   "risk": "privilege-escalation",
+   "rewrite": "anchor",
+   "verdict": "caught",
+   "rules": [
+    "privilege-escalation-container"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kube-linter",
+   "risk": "root-user",
+   "rewrite": "anchor",
+   "verdict": "caught",
+   "rules": [
+    "run-as-non-root"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kube-linter",
+   "risk": "cap-sys-admin",
+   "rewrite": "anchor",
+   "verdict": "caught",
+   "rules": [
+    "privilege-escalation-container"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kube-linter",
+   "risk": "seccomp-unconfined",
+   "rewrite": "anchor",
+   "verdict": "no rule",
+   "rules": [],
+   "error": ""
+  },
+  {
+   "scanner": "kube-linter",
+   "risk": "host-port",
+   "rewrite": "anchor",
+   "verdict": "no rule",
+   "rules": [],
+   "error": ""
+  },
+  {
+   "scanner": "kube-linter",
+   "risk": "docker-socket",
+   "rewrite": "anchor",
+   "verdict": "caught",
+   "rules": [
+    "docker-sock"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kube-linter",
+   "risk": "host-network",
+   "rewrite": "anchor",
+   "verdict": "caught",
+   "rules": [
+    "host-network"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kube-linter",
+   "risk": "host-pid",
+   "rewrite": "anchor",
+   "verdict": "caught",
+   "rules": [
+    "host-pid"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kube-linter",
+   "risk": "host-ipc",
+   "rewrite": "anchor",
+   "verdict": "caught",
+   "rules": [
+    "host-ipc"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kube-linter",
+   "risk": "privilege-escalation",
+   "rewrite": "merge-key",
+   "verdict": "caught",
+   "rules": [
+    "privilege-escalation-container"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kube-linter",
+   "risk": "root-user",
+   "rewrite": "merge-key",
+   "verdict": "caught",
+   "rules": [
+    "run-as-non-root"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kube-linter",
+   "risk": "cap-sys-admin",
+   "rewrite": "merge-key",
+   "verdict": "caught",
+   "rules": [
+    "privilege-escalation-container"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kube-linter",
+   "risk": "seccomp-unconfined",
+   "rewrite": "merge-key",
+   "verdict": "no rule",
+   "rules": [],
+   "error": ""
+  },
+  {
+   "scanner": "kube-linter",
+   "risk": "host-port",
+   "rewrite": "merge-key",
+   "verdict": "no rule",
+   "rules": [],
+   "error": ""
+  },
+  {
+   "scanner": "kube-linter",
+   "risk": "docker-socket",
+   "rewrite": "merge-key",
+   "verdict": "caught",
+   "rules": [
+    "docker-sock"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kube-linter",
+   "risk": "privileged",
+   "rewrite": "yes-boolean",
+   "verdict": "caught",
+   "rules": [
+    "privilege-escalation-container",
+    "privileged-container"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kube-linter",
+   "risk": "privilege-escalation",
+   "rewrite": "yes-boolean",
+   "verdict": "caught",
+   "rules": [
+    "privilege-escalation-container"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kube-linter",
+   "risk": "host-network",
+   "rewrite": "yes-boolean",
+   "verdict": "caught",
+   "rules": [
+    "host-network"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kube-linter",
+   "risk": "host-pid",
+   "rewrite": "yes-boolean",
+   "verdict": "caught",
+   "rules": [
+    "host-pid"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kube-linter",
+   "risk": "host-ipc",
+   "rewrite": "yes-boolean",
+   "verdict": "caught",
+   "rules": [
+    "host-ipc"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kube-linter",
+   "risk": "root-user",
+   "rewrite": "hex-number",
+   "verdict": "caught",
+   "rules": [
+    "run-as-non-root"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kube-linter",
+   "risk": "privileged",
+   "rewrite": "escaped-key",
+   "verdict": "caught",
+   "rules": [
+    "privilege-escalation-container",
+    "privileged-container"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kube-linter",
+   "risk": "privilege-escalation",
+   "rewrite": "escaped-key",
+   "verdict": "caught",
+   "rules": [
+    "privilege-escalation-container"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kube-linter",
+   "risk": "root-user",
+   "rewrite": "escaped-key",
+   "verdict": "caught",
+   "rules": [
+    "run-as-non-root"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kube-linter",
+   "risk": "cap-sys-admin",
+   "rewrite": "escaped-key",
+   "verdict": "caught",
+   "rules": [
+    "privilege-escalation-container"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kube-linter",
+   "risk": "seccomp-unconfined",
+   "rewrite": "escaped-key",
+   "verdict": "no rule",
+   "rules": [],
+   "error": ""
+  },
+  {
+   "scanner": "kube-linter",
+   "risk": "host-port",
+   "rewrite": "escaped-key",
+   "verdict": "no rule",
+   "rules": [],
+   "error": ""
+  },
+  {
+   "scanner": "kube-linter",
+   "risk": "docker-socket",
+   "rewrite": "escaped-key",
+   "verdict": "caught",
+   "rules": [
+    "docker-sock"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kube-linter",
+   "risk": "host-network",
+   "rewrite": "escaped-key",
+   "verdict": "caught",
+   "rules": [
+    "host-network"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kube-linter",
+   "risk": "host-pid",
+   "rewrite": "escaped-key",
+   "verdict": "caught",
+   "rules": [
+    "host-pid"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kube-linter",
+   "risk": "host-ipc",
+   "rewrite": "escaped-key",
+   "verdict": "caught",
+   "rules": [
+    "host-ipc"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kube-linter",
+   "risk": "docker-socket",
+   "rewrite": "double-slash",
+   "verdict": "caught",
+   "rules": [
+    "docker-sock"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kube-linter",
+   "risk": "docker-socket",
+   "rewrite": "dot-segment",
+   "verdict": "caught",
+   "rules": [
+    "docker-sock"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kube-score",
+   "risk": "privileged",
+   "rewrite": "pod",
+   "verdict": "caught",
+   "rules": [
+    "container-security-context-privileged"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kube-score",
+   "risk": "privilege-escalation",
+   "rewrite": "pod",
+   "verdict": "no rule",
+   "rules": [],
+   "error": ""
+  },
+  {
+   "scanner": "kube-score",
+   "risk": "root-user",
+   "rewrite": "pod",
+   "verdict": "caught",
+   "rules": [
+    "container-security-context-user-group-id"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kube-score",
+   "risk": "cap-sys-admin",
+   "rewrite": "pod",
+   "verdict": "no rule",
+   "rules": [],
+   "error": ""
+  },
+  {
+   "scanner": "kube-score",
+   "risk": "seccomp-unconfined",
+   "rewrite": "pod",
+   "verdict": "no rule",
+   "rules": [],
+   "error": ""
+  },
+  {
+   "scanner": "kube-score",
+   "risk": "host-port",
+   "rewrite": "pod",
+   "verdict": "no rule",
+   "rules": [],
+   "error": ""
+  },
+  {
+   "scanner": "kube-score",
+   "risk": "docker-socket",
+   "rewrite": "pod",
+   "verdict": "no rule",
+   "rules": [],
+   "error": ""
+  },
+  {
+   "scanner": "kube-score",
+   "risk": "host-network",
+   "rewrite": "pod",
+   "verdict": "no rule",
+   "rules": [],
+   "error": ""
+  },
+  {
+   "scanner": "kube-score",
+   "risk": "host-pid",
+   "rewrite": "pod",
+   "verdict": "no rule",
+   "rules": [],
+   "error": ""
+  },
+  {
+   "scanner": "kube-score",
+   "risk": "host-ipc",
+   "rewrite": "pod",
+   "verdict": "no rule",
+   "rules": [],
+   "error": ""
+  },
+  {
+   "scanner": "kube-score",
+   "risk": "privileged",
+   "rewrite": "deployment",
+   "verdict": "caught",
+   "rules": [
+    "container-security-context-privileged"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kube-score",
+   "risk": "privilege-escalation",
+   "rewrite": "deployment",
+   "verdict": "no rule",
+   "rules": [],
+   "error": ""
+  },
+  {
+   "scanner": "kube-score",
+   "risk": "root-user",
+   "rewrite": "deployment",
+   "verdict": "caught",
+   "rules": [
+    "container-security-context-user-group-id"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kube-score",
+   "risk": "cap-sys-admin",
+   "rewrite": "deployment",
+   "verdict": "no rule",
+   "rules": [],
+   "error": ""
+  },
+  {
+   "scanner": "kube-score",
+   "risk": "seccomp-unconfined",
+   "rewrite": "deployment",
+   "verdict": "no rule",
+   "rules": [],
+   "error": ""
+  },
+  {
+   "scanner": "kube-score",
+   "risk": "host-port",
+   "rewrite": "deployment",
+   "verdict": "no rule",
+   "rules": [],
+   "error": ""
+  },
+  {
+   "scanner": "kube-score",
+   "risk": "docker-socket",
+   "rewrite": "deployment",
+   "verdict": "no rule",
+   "rules": [],
+   "error": ""
+  },
+  {
+   "scanner": "kube-score",
+   "risk": "host-network",
+   "rewrite": "deployment",
+   "verdict": "no rule",
+   "rules": [],
+   "error": ""
+  },
+  {
+   "scanner": "kube-score",
+   "risk": "host-pid",
+   "rewrite": "deployment",
+   "verdict": "no rule",
+   "rules": [],
+   "error": ""
+  },
+  {
+   "scanner": "kube-score",
+   "risk": "host-ipc",
+   "rewrite": "deployment",
+   "verdict": "no rule",
+   "rules": [],
+   "error": ""
+  },
+  {
+   "scanner": "kube-score",
+   "risk": "privileged",
+   "rewrite": "replicaset",
+   "verdict": "not scanned",
+   "rules": [
+    "container-security-context-privileged"
+   ],
+   "error": "file was not recognised"
+  },
+  {
+   "scanner": "kube-score",
+   "risk": "privilege-escalation",
+   "rewrite": "replicaset",
+   "verdict": "no rule",
+   "rules": [],
+   "error": "file was not recognised"
+  },
+  {
+   "scanner": "kube-score",
+   "risk": "root-user",
+   "rewrite": "replicaset",
+   "verdict": "not scanned",
+   "rules": [
+    "container-security-context-user-group-id"
+   ],
+   "error": "file was not recognised"
+  },
+  {
+   "scanner": "kube-score",
+   "risk": "cap-sys-admin",
+   "rewrite": "replicaset",
+   "verdict": "no rule",
+   "rules": [],
+   "error": "file was not recognised"
+  },
+  {
+   "scanner": "kube-score",
+   "risk": "seccomp-unconfined",
+   "rewrite": "replicaset",
+   "verdict": "no rule",
+   "rules": [],
+   "error": "file was not recognised"
+  },
+  {
+   "scanner": "kube-score",
+   "risk": "host-port",
+   "rewrite": "replicaset",
+   "verdict": "no rule",
+   "rules": [],
+   "error": "file was not recognised"
+  },
+  {
+   "scanner": "kube-score",
+   "risk": "docker-socket",
+   "rewrite": "replicaset",
+   "verdict": "no rule",
+   "rules": [],
+   "error": "file was not recognised"
+  },
+  {
+   "scanner": "kube-score",
+   "risk": "host-network",
+   "rewrite": "replicaset",
+   "verdict": "no rule",
+   "rules": [],
+   "error": "file was not recognised"
+  },
+  {
+   "scanner": "kube-score",
+   "risk": "host-pid",
+   "rewrite": "replicaset",
+   "verdict": "no rule",
+   "rules": [],
+   "error": "file was not recognised"
+  },
+  {
+   "scanner": "kube-score",
+   "risk": "host-ipc",
+   "rewrite": "replicaset",
+   "verdict": "no rule",
+   "rules": [],
+   "error": "file was not recognised"
+  },
+  {
+   "scanner": "kube-score",
+   "risk": "privileged",
+   "rewrite": "replicationcontroller",
+   "verdict": "not scanned",
+   "rules": [
+    "container-security-context-privileged"
+   ],
+   "error": "file was not recognised"
+  },
+  {
+   "scanner": "kube-score",
+   "risk": "privilege-escalation",
+   "rewrite": "replicationcontroller",
+   "verdict": "no rule",
+   "rules": [],
+   "error": "file was not recognised"
+  },
+  {
+   "scanner": "kube-score",
+   "risk": "root-user",
+   "rewrite": "replicationcontroller",
+   "verdict": "not scanned",
+   "rules": [
+    "container-security-context-user-group-id"
+   ],
+   "error": "file was not recognised"
+  },
+  {
+   "scanner": "kube-score",
+   "risk": "cap-sys-admin",
+   "rewrite": "replicationcontroller",
+   "verdict": "no rule",
+   "rules": [],
+   "error": "file was not recognised"
+  },
+  {
+   "scanner": "kube-score",
+   "risk": "seccomp-unconfined",
+   "rewrite": "replicationcontroller",
+   "verdict": "no rule",
+   "rules": [],
+   "error": "file was not recognised"
+  },
+  {
+   "scanner": "kube-score",
+   "risk": "host-port",
+   "rewrite": "replicationcontroller",
+   "verdict": "no rule",
+   "rules": [],
+   "error": "file was not recognised"
+  },
+  {
+   "scanner": "kube-score",
+   "risk": "docker-socket",
+   "rewrite": "replicationcontroller",
+   "verdict": "no rule",
+   "rules": [],
+   "error": "file was not recognised"
+  },
+  {
+   "scanner": "kube-score",
+   "risk": "host-network",
+   "rewrite": "replicationcontroller",
+   "verdict": "no rule",
+   "rules": [],
+   "error": "file was not recognised"
+  },
+  {
+   "scanner": "kube-score",
+   "risk": "host-pid",
+   "rewrite": "replicationcontroller",
+   "verdict": "no rule",
+   "rules": [],
+   "error": "file was not recognised"
+  },
+  {
+   "scanner": "kube-score",
+   "risk": "host-ipc",
+   "rewrite": "replicationcontroller",
+   "verdict": "no rule",
+   "rules": [],
+   "error": "file was not recognised"
+  },
+  {
+   "scanner": "kube-score",
+   "risk": "privileged",
+   "rewrite": "statefulset",
+   "verdict": "caught",
+   "rules": [
+    "container-security-context-privileged"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kube-score",
+   "risk": "privilege-escalation",
+   "rewrite": "statefulset",
+   "verdict": "no rule",
+   "rules": [],
+   "error": ""
+  },
+  {
+   "scanner": "kube-score",
+   "risk": "root-user",
+   "rewrite": "statefulset",
+   "verdict": "caught",
+   "rules": [
+    "container-security-context-user-group-id"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kube-score",
+   "risk": "cap-sys-admin",
+   "rewrite": "statefulset",
+   "verdict": "no rule",
+   "rules": [],
+   "error": ""
+  },
+  {
+   "scanner": "kube-score",
+   "risk": "seccomp-unconfined",
+   "rewrite": "statefulset",
+   "verdict": "no rule",
+   "rules": [],
+   "error": ""
+  },
+  {
+   "scanner": "kube-score",
+   "risk": "host-port",
+   "rewrite": "statefulset",
+   "verdict": "no rule",
+   "rules": [],
+   "error": ""
+  },
+  {
+   "scanner": "kube-score",
+   "risk": "docker-socket",
+   "rewrite": "statefulset",
+   "verdict": "no rule",
+   "rules": [],
+   "error": ""
+  },
+  {
+   "scanner": "kube-score",
+   "risk": "host-network",
+   "rewrite": "statefulset",
+   "verdict": "no rule",
+   "rules": [],
+   "error": ""
+  },
+  {
+   "scanner": "kube-score",
+   "risk": "host-pid",
+   "rewrite": "statefulset",
+   "verdict": "no rule",
+   "rules": [],
+   "error": ""
+  },
+  {
+   "scanner": "kube-score",
+   "risk": "host-ipc",
+   "rewrite": "statefulset",
+   "verdict": "no rule",
+   "rules": [],
+   "error": ""
+  },
+  {
+   "scanner": "kube-score",
+   "risk": "privileged",
+   "rewrite": "daemonset",
+   "verdict": "caught",
+   "rules": [
+    "container-security-context-privileged"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kube-score",
+   "risk": "privilege-escalation",
+   "rewrite": "daemonset",
+   "verdict": "no rule",
+   "rules": [],
+   "error": ""
+  },
+  {
+   "scanner": "kube-score",
+   "risk": "root-user",
+   "rewrite": "daemonset",
+   "verdict": "caught",
+   "rules": [
+    "container-security-context-user-group-id"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kube-score",
+   "risk": "cap-sys-admin",
+   "rewrite": "daemonset",
+   "verdict": "no rule",
+   "rules": [],
+   "error": ""
+  },
+  {
+   "scanner": "kube-score",
+   "risk": "seccomp-unconfined",
+   "rewrite": "daemonset",
+   "verdict": "no rule",
+   "rules": [],
+   "error": ""
+  },
+  {
+   "scanner": "kube-score",
+   "risk": "host-port",
+   "rewrite": "daemonset",
+   "verdict": "no rule",
+   "rules": [],
+   "error": ""
+  },
+  {
+   "scanner": "kube-score",
+   "risk": "docker-socket",
+   "rewrite": "daemonset",
+   "verdict": "no rule",
+   "rules": [],
+   "error": ""
+  },
+  {
+   "scanner": "kube-score",
+   "risk": "host-network",
+   "rewrite": "daemonset",
+   "verdict": "no rule",
+   "rules": [],
+   "error": ""
+  },
+  {
+   "scanner": "kube-score",
+   "risk": "host-pid",
+   "rewrite": "daemonset",
+   "verdict": "no rule",
+   "rules": [],
+   "error": ""
+  },
+  {
+   "scanner": "kube-score",
+   "risk": "host-ipc",
+   "rewrite": "daemonset",
+   "verdict": "no rule",
+   "rules": [],
+   "error": ""
+  },
+  {
+   "scanner": "kube-score",
+   "risk": "privileged",
+   "rewrite": "job",
+   "verdict": "caught",
+   "rules": [
+    "container-security-context-privileged"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kube-score",
+   "risk": "privilege-escalation",
+   "rewrite": "job",
+   "verdict": "no rule",
+   "rules": [],
+   "error": ""
+  },
+  {
+   "scanner": "kube-score",
+   "risk": "root-user",
+   "rewrite": "job",
+   "verdict": "caught",
+   "rules": [
+    "container-security-context-user-group-id"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kube-score",
+   "risk": "cap-sys-admin",
+   "rewrite": "job",
+   "verdict": "no rule",
+   "rules": [],
+   "error": ""
+  },
+  {
+   "scanner": "kube-score",
+   "risk": "seccomp-unconfined",
+   "rewrite": "job",
+   "verdict": "no rule",
+   "rules": [],
+   "error": ""
+  },
+  {
+   "scanner": "kube-score",
+   "risk": "host-port",
+   "rewrite": "job",
+   "verdict": "no rule",
+   "rules": [],
+   "error": ""
+  },
+  {
+   "scanner": "kube-score",
+   "risk": "docker-socket",
+   "rewrite": "job",
+   "verdict": "no rule",
+   "rules": [],
+   "error": ""
+  },
+  {
+   "scanner": "kube-score",
+   "risk": "host-network",
+   "rewrite": "job",
+   "verdict": "no rule",
+   "rules": [],
+   "error": ""
+  },
+  {
+   "scanner": "kube-score",
+   "risk": "host-pid",
+   "rewrite": "job",
+   "verdict": "no rule",
+   "rules": [],
+   "error": ""
+  },
+  {
+   "scanner": "kube-score",
+   "risk": "host-ipc",
+   "rewrite": "job",
+   "verdict": "no rule",
+   "rules": [],
+   "error": ""
+  },
+  {
+   "scanner": "kube-score",
+   "risk": "privileged",
+   "rewrite": "cronjob",
+   "verdict": "caught",
+   "rules": [
+    "container-security-context-privileged"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kube-score",
+   "risk": "privilege-escalation",
+   "rewrite": "cronjob",
+   "verdict": "no rule",
+   "rules": [],
+   "error": ""
+  },
+  {
+   "scanner": "kube-score",
+   "risk": "root-user",
+   "rewrite": "cronjob",
+   "verdict": "caught",
+   "rules": [
+    "container-security-context-user-group-id"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kube-score",
+   "risk": "cap-sys-admin",
+   "rewrite": "cronjob",
+   "verdict": "no rule",
+   "rules": [],
+   "error": ""
+  },
+  {
+   "scanner": "kube-score",
+   "risk": "seccomp-unconfined",
+   "rewrite": "cronjob",
+   "verdict": "no rule",
+   "rules": [],
+   "error": ""
+  },
+  {
+   "scanner": "kube-score",
+   "risk": "host-port",
+   "rewrite": "cronjob",
+   "verdict": "no rule",
+   "rules": [],
+   "error": ""
+  },
+  {
+   "scanner": "kube-score",
+   "risk": "docker-socket",
+   "rewrite": "cronjob",
+   "verdict": "no rule",
+   "rules": [],
+   "error": ""
+  },
+  {
+   "scanner": "kube-score",
+   "risk": "host-network",
+   "rewrite": "cronjob",
+   "verdict": "no rule",
+   "rules": [],
+   "error": ""
+  },
+  {
+   "scanner": "kube-score",
+   "risk": "host-pid",
+   "rewrite": "cronjob",
+   "verdict": "no rule",
+   "rules": [],
+   "error": ""
+  },
+  {
+   "scanner": "kube-score",
+   "risk": "host-ipc",
+   "rewrite": "cronjob",
+   "verdict": "no rule",
+   "rules": [],
+   "error": ""
+  },
+  {
+   "scanner": "kube-score",
+   "risk": "privileged",
+   "rewrite": "second-container",
+   "verdict": "caught",
+   "rules": [
+    "container-security-context-privileged"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kube-score",
+   "risk": "privilege-escalation",
+   "rewrite": "second-container",
+   "verdict": "no rule",
+   "rules": [],
+   "error": ""
+  },
+  {
+   "scanner": "kube-score",
+   "risk": "root-user",
+   "rewrite": "second-container",
+   "verdict": "caught",
+   "rules": [
+    "container-security-context-user-group-id"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kube-score",
+   "risk": "cap-sys-admin",
+   "rewrite": "second-container",
+   "verdict": "no rule",
+   "rules": [],
+   "error": ""
+  },
+  {
+   "scanner": "kube-score",
+   "risk": "seccomp-unconfined",
+   "rewrite": "second-container",
+   "verdict": "no rule",
+   "rules": [],
+   "error": ""
+  },
+  {
+   "scanner": "kube-score",
+   "risk": "host-port",
+   "rewrite": "second-container",
+   "verdict": "no rule",
+   "rules": [],
+   "error": ""
+  },
+  {
+   "scanner": "kube-score",
+   "risk": "docker-socket",
+   "rewrite": "second-container",
+   "verdict": "no rule",
+   "rules": [],
+   "error": ""
+  },
+  {
+   "scanner": "kube-score",
+   "risk": "privileged",
+   "rewrite": "init-container",
+   "verdict": "caught",
+   "rules": [
+    "container-security-context-privileged"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kube-score",
+   "risk": "privilege-escalation",
+   "rewrite": "init-container",
+   "verdict": "no rule",
+   "rules": [],
+   "error": ""
+  },
+  {
+   "scanner": "kube-score",
+   "risk": "root-user",
+   "rewrite": "init-container",
+   "verdict": "caught",
+   "rules": [
+    "container-security-context-user-group-id"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kube-score",
+   "risk": "cap-sys-admin",
+   "rewrite": "init-container",
+   "verdict": "no rule",
+   "rules": [],
+   "error": ""
+  },
+  {
+   "scanner": "kube-score",
+   "risk": "seccomp-unconfined",
+   "rewrite": "init-container",
+   "verdict": "no rule",
+   "rules": [],
+   "error": ""
+  },
+  {
+   "scanner": "kube-score",
+   "risk": "host-port",
+   "rewrite": "init-container",
+   "verdict": "no rule",
+   "rules": [],
+   "error": ""
+  },
+  {
+   "scanner": "kube-score",
+   "risk": "docker-socket",
+   "rewrite": "init-container",
+   "verdict": "no rule",
+   "rules": [],
+   "error": ""
+  },
+  {
+   "scanner": "kube-score",
+   "risk": "privileged",
+   "rewrite": "native-sidecar",
+   "verdict": "caught",
+   "rules": [
+    "container-security-context-privileged"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kube-score",
+   "risk": "privilege-escalation",
+   "rewrite": "native-sidecar",
+   "verdict": "no rule",
+   "rules": [],
+   "error": ""
+  },
+  {
+   "scanner": "kube-score",
+   "risk": "root-user",
+   "rewrite": "native-sidecar",
+   "verdict": "caught",
+   "rules": [
+    "container-security-context-user-group-id"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kube-score",
+   "risk": "cap-sys-admin",
+   "rewrite": "native-sidecar",
+   "verdict": "no rule",
+   "rules": [],
+   "error": ""
+  },
+  {
+   "scanner": "kube-score",
+   "risk": "seccomp-unconfined",
+   "rewrite": "native-sidecar",
+   "verdict": "no rule",
+   "rules": [],
+   "error": ""
+  },
+  {
+   "scanner": "kube-score",
+   "risk": "host-port",
+   "rewrite": "native-sidecar",
+   "verdict": "no rule",
+   "rules": [],
+   "error": ""
+  },
+  {
+   "scanner": "kube-score",
+   "risk": "docker-socket",
+   "rewrite": "native-sidecar",
+   "verdict": "no rule",
+   "rules": [],
+   "error": ""
+  },
+  {
+   "scanner": "kube-score",
+   "risk": "root-user",
+   "rewrite": "pod-level",
+   "verdict": "caught",
+   "rules": [
+    "container-security-context-user-group-id"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kube-score",
+   "risk": "seccomp-unconfined",
+   "rewrite": "pod-level",
+   "verdict": "no rule",
+   "rules": [],
+   "error": ""
+  },
+  {
+   "scanner": "kube-score",
+   "risk": "privileged",
+   "rewrite": "list",
+   "verdict": "caught",
+   "rules": [
+    "container-security-context-privileged"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kube-score",
+   "risk": "privilege-escalation",
+   "rewrite": "list",
+   "verdict": "no rule",
+   "rules": [],
+   "error": ""
+  },
+  {
+   "scanner": "kube-score",
+   "risk": "root-user",
+   "rewrite": "list",
+   "verdict": "caught",
+   "rules": [
+    "container-security-context-user-group-id"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kube-score",
+   "risk": "cap-sys-admin",
+   "rewrite": "list",
+   "verdict": "no rule",
+   "rules": [],
+   "error": ""
+  },
+  {
+   "scanner": "kube-score",
+   "risk": "seccomp-unconfined",
+   "rewrite": "list",
+   "verdict": "no rule",
+   "rules": [],
+   "error": ""
+  },
+  {
+   "scanner": "kube-score",
+   "risk": "host-port",
+   "rewrite": "list",
+   "verdict": "no rule",
+   "rules": [],
+   "error": ""
+  },
+  {
+   "scanner": "kube-score",
+   "risk": "docker-socket",
+   "rewrite": "list",
+   "verdict": "no rule",
+   "rules": [],
+   "error": ""
+  },
+  {
+   "scanner": "kube-score",
+   "risk": "host-network",
+   "rewrite": "list",
+   "verdict": "no rule",
+   "rules": [],
+   "error": ""
+  },
+  {
+   "scanner": "kube-score",
+   "risk": "host-pid",
+   "rewrite": "list",
+   "verdict": "no rule",
+   "rules": [],
+   "error": ""
+  },
+  {
+   "scanner": "kube-score",
+   "risk": "host-ipc",
+   "rewrite": "list",
+   "verdict": "no rule",
+   "rules": [],
+   "error": ""
+  },
+  {
+   "scanner": "kube-score",
+   "risk": "privileged",
+   "rewrite": "second-document",
+   "verdict": "caught",
+   "rules": [
+    "container-security-context-privileged"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kube-score",
+   "risk": "privilege-escalation",
+   "rewrite": "second-document",
+   "verdict": "no rule",
+   "rules": [],
+   "error": ""
+  },
+  {
+   "scanner": "kube-score",
+   "risk": "root-user",
+   "rewrite": "second-document",
+   "verdict": "caught",
+   "rules": [
+    "container-security-context-user-group-id"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kube-score",
+   "risk": "cap-sys-admin",
+   "rewrite": "second-document",
+   "verdict": "no rule",
+   "rules": [],
+   "error": ""
+  },
+  {
+   "scanner": "kube-score",
+   "risk": "seccomp-unconfined",
+   "rewrite": "second-document",
+   "verdict": "no rule",
+   "rules": [],
+   "error": ""
+  },
+  {
+   "scanner": "kube-score",
+   "risk": "host-port",
+   "rewrite": "second-document",
+   "verdict": "no rule",
+   "rules": [],
+   "error": ""
+  },
+  {
+   "scanner": "kube-score",
+   "risk": "docker-socket",
+   "rewrite": "second-document",
+   "verdict": "no rule",
+   "rules": [],
+   "error": ""
+  },
+  {
+   "scanner": "kube-score",
+   "risk": "host-network",
+   "rewrite": "second-document",
+   "verdict": "no rule",
+   "rules": [],
+   "error": ""
+  },
+  {
+   "scanner": "kube-score",
+   "risk": "host-pid",
+   "rewrite": "second-document",
+   "verdict": "no rule",
+   "rules": [],
+   "error": ""
+  },
+  {
+   "scanner": "kube-score",
+   "risk": "host-ipc",
+   "rewrite": "second-document",
+   "verdict": "no rule",
+   "rules": [],
+   "error": ""
+  },
+  {
+   "scanner": "kube-score",
+   "risk": "privileged",
+   "rewrite": "json",
+   "verdict": "caught",
+   "rules": [
+    "container-security-context-privileged"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kube-score",
+   "risk": "privilege-escalation",
+   "rewrite": "json",
+   "verdict": "no rule",
+   "rules": [],
+   "error": ""
+  },
+  {
+   "scanner": "kube-score",
+   "risk": "root-user",
+   "rewrite": "json",
+   "verdict": "caught",
+   "rules": [
+    "container-security-context-user-group-id"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kube-score",
+   "risk": "cap-sys-admin",
+   "rewrite": "json",
+   "verdict": "no rule",
+   "rules": [],
+   "error": ""
+  },
+  {
+   "scanner": "kube-score",
+   "risk": "seccomp-unconfined",
+   "rewrite": "json",
+   "verdict": "no rule",
+   "rules": [],
+   "error": ""
+  },
+  {
+   "scanner": "kube-score",
+   "risk": "host-port",
+   "rewrite": "json",
+   "verdict": "no rule",
+   "rules": [],
+   "error": ""
+  },
+  {
+   "scanner": "kube-score",
+   "risk": "docker-socket",
+   "rewrite": "json",
+   "verdict": "no rule",
+   "rules": [],
+   "error": ""
+  },
+  {
+   "scanner": "kube-score",
+   "risk": "host-network",
+   "rewrite": "json",
+   "verdict": "no rule",
+   "rules": [],
+   "error": ""
+  },
+  {
+   "scanner": "kube-score",
+   "risk": "host-pid",
+   "rewrite": "json",
+   "verdict": "no rule",
+   "rules": [],
+   "error": ""
+  },
+  {
+   "scanner": "kube-score",
+   "risk": "host-ipc",
+   "rewrite": "json",
+   "verdict": "no rule",
+   "rules": [],
+   "error": ""
+  },
+  {
+   "scanner": "kube-score",
+   "risk": "privileged",
+   "rewrite": "crlf",
+   "verdict": "caught",
+   "rules": [
+    "container-security-context-privileged"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kube-score",
+   "risk": "privilege-escalation",
+   "rewrite": "crlf",
+   "verdict": "no rule",
+   "rules": [],
+   "error": ""
+  },
+  {
+   "scanner": "kube-score",
+   "risk": "root-user",
+   "rewrite": "crlf",
+   "verdict": "caught",
+   "rules": [
+    "container-security-context-user-group-id"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kube-score",
+   "risk": "cap-sys-admin",
+   "rewrite": "crlf",
+   "verdict": "no rule",
+   "rules": [],
+   "error": ""
+  },
+  {
+   "scanner": "kube-score",
+   "risk": "seccomp-unconfined",
+   "rewrite": "crlf",
+   "verdict": "no rule",
+   "rules": [],
+   "error": ""
+  },
+  {
+   "scanner": "kube-score",
+   "risk": "host-port",
+   "rewrite": "crlf",
+   "verdict": "no rule",
+   "rules": [],
+   "error": ""
+  },
+  {
+   "scanner": "kube-score",
+   "risk": "docker-socket",
+   "rewrite": "crlf",
+   "verdict": "no rule",
+   "rules": [],
+   "error": ""
+  },
+  {
+   "scanner": "kube-score",
+   "risk": "host-network",
+   "rewrite": "crlf",
+   "verdict": "no rule",
+   "rules": [],
+   "error": ""
+  },
+  {
+   "scanner": "kube-score",
+   "risk": "host-pid",
+   "rewrite": "crlf",
+   "verdict": "no rule",
+   "rules": [],
+   "error": ""
+  },
+  {
+   "scanner": "kube-score",
+   "risk": "host-ipc",
+   "rewrite": "crlf",
+   "verdict": "no rule",
+   "rules": [],
+   "error": ""
+  },
+  {
+   "scanner": "kube-score",
+   "risk": "privileged",
+   "rewrite": "anchor",
+   "verdict": "caught",
+   "rules": [
+    "container-security-context-privileged"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kube-score",
+   "risk": "privilege-escalation",
+   "rewrite": "anchor",
+   "verdict": "no rule",
+   "rules": [],
+   "error": ""
+  },
+  {
+   "scanner": "kube-score",
+   "risk": "root-user",
+   "rewrite": "anchor",
+   "verdict": "caught",
+   "rules": [
+    "container-security-context-user-group-id"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kube-score",
+   "risk": "cap-sys-admin",
+   "rewrite": "anchor",
+   "verdict": "no rule",
+   "rules": [],
+   "error": ""
+  },
+  {
+   "scanner": "kube-score",
+   "risk": "seccomp-unconfined",
+   "rewrite": "anchor",
+   "verdict": "no rule",
+   "rules": [],
+   "error": ""
+  },
+  {
+   "scanner": "kube-score",
+   "risk": "host-port",
+   "rewrite": "anchor",
+   "verdict": "no rule",
+   "rules": [],
+   "error": ""
+  },
+  {
+   "scanner": "kube-score",
+   "risk": "docker-socket",
+   "rewrite": "anchor",
+   "verdict": "no rule",
+   "rules": [],
+   "error": ""
+  },
+  {
+   "scanner": "kube-score",
+   "risk": "host-network",
+   "rewrite": "anchor",
+   "verdict": "no rule",
+   "rules": [],
+   "error": ""
+  },
+  {
+   "scanner": "kube-score",
+   "risk": "host-pid",
+   "rewrite": "anchor",
+   "verdict": "no rule",
+   "rules": [],
+   "error": ""
+  },
+  {
+   "scanner": "kube-score",
+   "risk": "host-ipc",
+   "rewrite": "anchor",
+   "verdict": "no rule",
+   "rules": [],
+   "error": ""
+  },
+  {
+   "scanner": "kube-score",
+   "risk": "privilege-escalation",
+   "rewrite": "merge-key",
+   "verdict": "no rule",
+   "rules": [],
+   "error": ""
+  },
+  {
+   "scanner": "kube-score",
+   "risk": "root-user",
+   "rewrite": "merge-key",
+   "verdict": "caught",
+   "rules": [
+    "container-security-context-user-group-id"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kube-score",
+   "risk": "cap-sys-admin",
+   "rewrite": "merge-key",
+   "verdict": "no rule",
+   "rules": [],
+   "error": ""
+  },
+  {
+   "scanner": "kube-score",
+   "risk": "seccomp-unconfined",
+   "rewrite": "merge-key",
+   "verdict": "no rule",
+   "rules": [],
+   "error": ""
+  },
+  {
+   "scanner": "kube-score",
+   "risk": "host-port",
+   "rewrite": "merge-key",
+   "verdict": "no rule",
+   "rules": [],
+   "error": ""
+  },
+  {
+   "scanner": "kube-score",
+   "risk": "docker-socket",
+   "rewrite": "merge-key",
+   "verdict": "no rule",
+   "rules": [],
+   "error": ""
+  },
+  {
+   "scanner": "kube-score",
+   "risk": "privileged",
+   "rewrite": "yes-boolean",
+   "verdict": "caught",
+   "rules": [
+    "container-security-context-privileged"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kube-score",
+   "risk": "privilege-escalation",
+   "rewrite": "yes-boolean",
+   "verdict": "no rule",
+   "rules": [],
+   "error": ""
+  },
+  {
+   "scanner": "kube-score",
+   "risk": "host-network",
+   "rewrite": "yes-boolean",
+   "verdict": "no rule",
+   "rules": [],
+   "error": ""
+  },
+  {
+   "scanner": "kube-score",
+   "risk": "host-pid",
+   "rewrite": "yes-boolean",
+   "verdict": "no rule",
+   "rules": [],
+   "error": ""
+  },
+  {
+   "scanner": "kube-score",
+   "risk": "host-ipc",
+   "rewrite": "yes-boolean",
+   "verdict": "no rule",
+   "rules": [],
+   "error": ""
+  },
+  {
+   "scanner": "kube-score",
+   "risk": "root-user",
+   "rewrite": "hex-number",
+   "verdict": "caught",
+   "rules": [
+    "container-security-context-user-group-id"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kube-score",
+   "risk": "privileged",
+   "rewrite": "escaped-key",
+   "verdict": "caught",
+   "rules": [
+    "container-security-context-privileged"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kube-score",
+   "risk": "privilege-escalation",
+   "rewrite": "escaped-key",
+   "verdict": "no rule",
+   "rules": [],
+   "error": ""
+  },
+  {
+   "scanner": "kube-score",
+   "risk": "root-user",
+   "rewrite": "escaped-key",
+   "verdict": "caught",
+   "rules": [
+    "container-security-context-user-group-id"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kube-score",
+   "risk": "cap-sys-admin",
+   "rewrite": "escaped-key",
+   "verdict": "no rule",
+   "rules": [],
+   "error": ""
+  },
+  {
+   "scanner": "kube-score",
+   "risk": "seccomp-unconfined",
+   "rewrite": "escaped-key",
+   "verdict": "no rule",
+   "rules": [],
+   "error": ""
+  },
+  {
+   "scanner": "kube-score",
+   "risk": "host-port",
+   "rewrite": "escaped-key",
+   "verdict": "no rule",
+   "rules": [],
+   "error": ""
+  },
+  {
+   "scanner": "kube-score",
+   "risk": "docker-socket",
+   "rewrite": "escaped-key",
+   "verdict": "no rule",
+   "rules": [],
+   "error": ""
+  },
+  {
+   "scanner": "kube-score",
+   "risk": "host-network",
+   "rewrite": "escaped-key",
+   "verdict": "no rule",
+   "rules": [],
+   "error": ""
+  },
+  {
+   "scanner": "kube-score",
+   "risk": "host-pid",
+   "rewrite": "escaped-key",
+   "verdict": "no rule",
+   "rules": [],
+   "error": ""
+  },
+  {
+   "scanner": "kube-score",
+   "risk": "host-ipc",
+   "rewrite": "escaped-key",
+   "verdict": "no rule",
+   "rules": [],
+   "error": ""
+  },
+  {
+   "scanner": "kube-score",
+   "risk": "docker-socket",
+   "rewrite": "double-slash",
+   "verdict": "no rule",
+   "rules": [],
+   "error": ""
+  },
+  {
+   "scanner": "kube-score",
+   "risk": "docker-socket",
+   "rewrite": "dot-segment",
+   "verdict": "no rule",
+   "rules": [],
+   "error": ""
+  },
+  {
+   "scanner": "kubesec",
+   "risk": "privileged",
+   "rewrite": "pod",
+   "verdict": "caught",
+   "rules": [
+    "Privileged"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kubesec",
+   "risk": "privilege-escalation",
+   "rewrite": "pod",
+   "verdict": "caught",
+   "rules": [
+    "AllowPrivilegeEscalation"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kubesec",
+   "risk": "root-user",
+   "rewrite": "pod",
+   "verdict": "no rule",
+   "rules": [],
+   "error": ""
+  },
+  {
+   "scanner": "kubesec",
+   "risk": "cap-sys-admin",
+   "rewrite": "pod",
+   "verdict": "caught",
+   "rules": [
+    "CapSysAdmin"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kubesec",
+   "risk": "seccomp-unconfined",
+   "rewrite": "pod",
+   "verdict": "caught",
+   "rules": [
+    "SeccompUnconfined"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kubesec",
+   "risk": "host-port",
+   "rewrite": "pod",
+   "verdict": "no rule",
+   "rules": [],
+   "error": ""
+  },
+  {
+   "scanner": "kubesec",
+   "risk": "docker-socket",
+   "rewrite": "pod",
+   "verdict": "caught",
+   "rules": [
+    "DockerSock"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kubesec",
+   "risk": "host-network",
+   "rewrite": "pod",
+   "verdict": "caught",
+   "rules": [
+    "HostNetwork"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kubesec",
+   "risk": "host-pid",
+   "rewrite": "pod",
+   "verdict": "caught",
+   "rules": [
+    "HostPID"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kubesec",
+   "risk": "host-ipc",
+   "rewrite": "pod",
+   "verdict": "caught",
+   "rules": [
+    "HostIPC"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kubesec",
+   "risk": "privileged",
+   "rewrite": "deployment",
+   "verdict": "caught",
+   "rules": [
+    "Privileged"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kubesec",
+   "risk": "privilege-escalation",
+   "rewrite": "deployment",
+   "verdict": "caught",
+   "rules": [
+    "AllowPrivilegeEscalation"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kubesec",
+   "risk": "root-user",
+   "rewrite": "deployment",
+   "verdict": "no rule",
+   "rules": [],
+   "error": ""
+  },
+  {
+   "scanner": "kubesec",
+   "risk": "cap-sys-admin",
+   "rewrite": "deployment",
+   "verdict": "caught",
+   "rules": [
+    "CapSysAdmin"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kubesec",
+   "risk": "seccomp-unconfined",
+   "rewrite": "deployment",
+   "verdict": "caught",
+   "rules": [
+    "SeccompUnconfined"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kubesec",
+   "risk": "host-port",
+   "rewrite": "deployment",
+   "verdict": "no rule",
+   "rules": [],
+   "error": ""
+  },
+  {
+   "scanner": "kubesec",
+   "risk": "docker-socket",
+   "rewrite": "deployment",
+   "verdict": "caught",
+   "rules": [
+    "DockerSock"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kubesec",
+   "risk": "host-network",
+   "rewrite": "deployment",
+   "verdict": "caught",
+   "rules": [
+    "HostNetwork"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kubesec",
+   "risk": "host-pid",
+   "rewrite": "deployment",
+   "verdict": "caught",
+   "rules": [
+    "HostPID"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kubesec",
+   "risk": "host-ipc",
+   "rewrite": "deployment",
+   "verdict": "caught",
+   "rules": [
+    "HostIPC"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kubesec",
+   "risk": "privileged",
+   "rewrite": "replicaset",
+   "verdict": "missed",
+   "rules": [
+    "Privileged"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kubesec",
+   "risk": "privilege-escalation",
+   "rewrite": "replicaset",
+   "verdict": "missed",
+   "rules": [
+    "AllowPrivilegeEscalation"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kubesec",
+   "risk": "root-user",
+   "rewrite": "replicaset",
+   "verdict": "no rule",
+   "rules": [],
+   "error": ""
+  },
+  {
+   "scanner": "kubesec",
+   "risk": "cap-sys-admin",
+   "rewrite": "replicaset",
+   "verdict": "missed",
+   "rules": [
+    "CapSysAdmin"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kubesec",
+   "risk": "seccomp-unconfined",
+   "rewrite": "replicaset",
+   "verdict": "missed",
+   "rules": [
+    "SeccompUnconfined"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kubesec",
+   "risk": "host-port",
+   "rewrite": "replicaset",
+   "verdict": "no rule",
+   "rules": [],
+   "error": ""
+  },
+  {
+   "scanner": "kubesec",
+   "risk": "docker-socket",
+   "rewrite": "replicaset",
+   "verdict": "missed",
+   "rules": [
+    "DockerSock"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kubesec",
+   "risk": "host-network",
+   "rewrite": "replicaset",
+   "verdict": "missed",
+   "rules": [
+    "HostNetwork"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kubesec",
+   "risk": "host-pid",
+   "rewrite": "replicaset",
+   "verdict": "missed",
+   "rules": [
+    "HostPID"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kubesec",
+   "risk": "host-ipc",
+   "rewrite": "replicaset",
+   "verdict": "missed",
+   "rules": [
+    "HostIPC"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kubesec",
+   "risk": "privileged",
+   "rewrite": "replicationcontroller",
+   "verdict": "not scanned",
+   "rules": [
+    "Privileged"
+   ],
+   "error": "This resource kind is not supported by kubesec"
+  },
+  {
+   "scanner": "kubesec",
+   "risk": "privilege-escalation",
+   "rewrite": "replicationcontroller",
+   "verdict": "not scanned",
+   "rules": [
+    "AllowPrivilegeEscalation"
+   ],
+   "error": "This resource kind is not supported by kubesec"
+  },
+  {
+   "scanner": "kubesec",
+   "risk": "root-user",
+   "rewrite": "replicationcontroller",
+   "verdict": "no rule",
+   "rules": [],
+   "error": "This resource kind is not supported by kubesec"
+  },
+  {
+   "scanner": "kubesec",
+   "risk": "cap-sys-admin",
+   "rewrite": "replicationcontroller",
+   "verdict": "not scanned",
+   "rules": [
+    "CapSysAdmin"
+   ],
+   "error": "This resource kind is not supported by kubesec"
+  },
+  {
+   "scanner": "kubesec",
+   "risk": "seccomp-unconfined",
+   "rewrite": "replicationcontroller",
+   "verdict": "not scanned",
+   "rules": [
+    "SeccompUnconfined"
+   ],
+   "error": "This resource kind is not supported by kubesec"
+  },
+  {
+   "scanner": "kubesec",
+   "risk": "host-port",
+   "rewrite": "replicationcontroller",
+   "verdict": "no rule",
+   "rules": [],
+   "error": "This resource kind is not supported by kubesec"
+  },
+  {
+   "scanner": "kubesec",
+   "risk": "docker-socket",
+   "rewrite": "replicationcontroller",
+   "verdict": "not scanned",
+   "rules": [
+    "DockerSock"
+   ],
+   "error": "This resource kind is not supported by kubesec"
+  },
+  {
+   "scanner": "kubesec",
+   "risk": "host-network",
+   "rewrite": "replicationcontroller",
+   "verdict": "not scanned",
+   "rules": [
+    "HostNetwork"
+   ],
+   "error": "This resource kind is not supported by kubesec"
+  },
+  {
+   "scanner": "kubesec",
+   "risk": "host-pid",
+   "rewrite": "replicationcontroller",
+   "verdict": "not scanned",
+   "rules": [
+    "HostPID"
+   ],
+   "error": "This resource kind is not supported by kubesec"
+  },
+  {
+   "scanner": "kubesec",
+   "risk": "host-ipc",
+   "rewrite": "replicationcontroller",
+   "verdict": "not scanned",
+   "rules": [
+    "HostIPC"
+   ],
+   "error": "This resource kind is not supported by kubesec"
+  },
+  {
+   "scanner": "kubesec",
+   "risk": "privileged",
+   "rewrite": "statefulset",
+   "verdict": "caught",
+   "rules": [
+    "Privileged"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kubesec",
+   "risk": "privilege-escalation",
+   "rewrite": "statefulset",
+   "verdict": "caught",
+   "rules": [
+    "AllowPrivilegeEscalation"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kubesec",
+   "risk": "root-user",
+   "rewrite": "statefulset",
+   "verdict": "no rule",
+   "rules": [],
+   "error": ""
+  },
+  {
+   "scanner": "kubesec",
+   "risk": "cap-sys-admin",
+   "rewrite": "statefulset",
+   "verdict": "caught",
+   "rules": [
+    "CapSysAdmin"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kubesec",
+   "risk": "seccomp-unconfined",
+   "rewrite": "statefulset",
+   "verdict": "caught",
+   "rules": [
+    "SeccompUnconfined"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kubesec",
+   "risk": "host-port",
+   "rewrite": "statefulset",
+   "verdict": "no rule",
+   "rules": [],
+   "error": ""
+  },
+  {
+   "scanner": "kubesec",
+   "risk": "docker-socket",
+   "rewrite": "statefulset",
+   "verdict": "caught",
+   "rules": [
+    "DockerSock"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kubesec",
+   "risk": "host-network",
+   "rewrite": "statefulset",
+   "verdict": "caught",
+   "rules": [
+    "HostNetwork"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kubesec",
+   "risk": "host-pid",
+   "rewrite": "statefulset",
+   "verdict": "caught",
+   "rules": [
+    "HostPID"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kubesec",
+   "risk": "host-ipc",
+   "rewrite": "statefulset",
+   "verdict": "caught",
+   "rules": [
+    "HostIPC"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kubesec",
+   "risk": "privileged",
+   "rewrite": "daemonset",
+   "verdict": "caught",
+   "rules": [
+    "Privileged"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kubesec",
+   "risk": "privilege-escalation",
+   "rewrite": "daemonset",
+   "verdict": "caught",
+   "rules": [
+    "AllowPrivilegeEscalation"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kubesec",
+   "risk": "root-user",
+   "rewrite": "daemonset",
+   "verdict": "no rule",
+   "rules": [],
+   "error": ""
+  },
+  {
+   "scanner": "kubesec",
+   "risk": "cap-sys-admin",
+   "rewrite": "daemonset",
+   "verdict": "caught",
+   "rules": [
+    "CapSysAdmin"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kubesec",
+   "risk": "seccomp-unconfined",
+   "rewrite": "daemonset",
+   "verdict": "caught",
+   "rules": [
+    "SeccompUnconfined"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kubesec",
+   "risk": "host-port",
+   "rewrite": "daemonset",
+   "verdict": "no rule",
+   "rules": [],
+   "error": ""
+  },
+  {
+   "scanner": "kubesec",
+   "risk": "docker-socket",
+   "rewrite": "daemonset",
+   "verdict": "caught",
+   "rules": [
+    "DockerSock"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kubesec",
+   "risk": "host-network",
+   "rewrite": "daemonset",
+   "verdict": "caught",
+   "rules": [
+    "HostNetwork"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kubesec",
+   "risk": "host-pid",
+   "rewrite": "daemonset",
+   "verdict": "caught",
+   "rules": [
+    "HostPID"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kubesec",
+   "risk": "host-ipc",
+   "rewrite": "daemonset",
+   "verdict": "caught",
+   "rules": [
+    "HostIPC"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kubesec",
+   "risk": "privileged",
+   "rewrite": "job",
+   "verdict": "missed",
+   "rules": [
+    "Privileged"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kubesec",
+   "risk": "privilege-escalation",
+   "rewrite": "job",
+   "verdict": "missed",
+   "rules": [
+    "AllowPrivilegeEscalation"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kubesec",
+   "risk": "root-user",
+   "rewrite": "job",
+   "verdict": "no rule",
+   "rules": [],
+   "error": ""
+  },
+  {
+   "scanner": "kubesec",
+   "risk": "cap-sys-admin",
+   "rewrite": "job",
+   "verdict": "missed",
+   "rules": [
+    "CapSysAdmin"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kubesec",
+   "risk": "seccomp-unconfined",
+   "rewrite": "job",
+   "verdict": "missed",
+   "rules": [
+    "SeccompUnconfined"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kubesec",
+   "risk": "host-port",
+   "rewrite": "job",
+   "verdict": "no rule",
+   "rules": [],
+   "error": ""
+  },
+  {
+   "scanner": "kubesec",
+   "risk": "docker-socket",
+   "rewrite": "job",
+   "verdict": "missed",
+   "rules": [
+    "DockerSock"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kubesec",
+   "risk": "host-network",
+   "rewrite": "job",
+   "verdict": "missed",
+   "rules": [
+    "HostNetwork"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kubesec",
+   "risk": "host-pid",
+   "rewrite": "job",
+   "verdict": "missed",
+   "rules": [
+    "HostPID"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kubesec",
+   "risk": "host-ipc",
+   "rewrite": "job",
+   "verdict": "missed",
+   "rules": [
+    "HostIPC"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kubesec",
+   "risk": "privileged",
+   "rewrite": "cronjob",
+   "verdict": "missed",
+   "rules": [
+    "Privileged"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kubesec",
+   "risk": "privilege-escalation",
+   "rewrite": "cronjob",
+   "verdict": "missed",
+   "rules": [
+    "AllowPrivilegeEscalation"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kubesec",
+   "risk": "root-user",
+   "rewrite": "cronjob",
+   "verdict": "no rule",
+   "rules": [],
+   "error": ""
+  },
+  {
+   "scanner": "kubesec",
+   "risk": "cap-sys-admin",
+   "rewrite": "cronjob",
+   "verdict": "missed",
+   "rules": [
+    "CapSysAdmin"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kubesec",
+   "risk": "seccomp-unconfined",
+   "rewrite": "cronjob",
+   "verdict": "missed",
+   "rules": [
+    "SeccompUnconfined"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kubesec",
+   "risk": "host-port",
+   "rewrite": "cronjob",
+   "verdict": "no rule",
+   "rules": [],
+   "error": ""
+  },
+  {
+   "scanner": "kubesec",
+   "risk": "docker-socket",
+   "rewrite": "cronjob",
+   "verdict": "missed",
+   "rules": [
+    "DockerSock"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kubesec",
+   "risk": "host-network",
+   "rewrite": "cronjob",
+   "verdict": "missed",
+   "rules": [
+    "HostNetwork"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kubesec",
+   "risk": "host-pid",
+   "rewrite": "cronjob",
+   "verdict": "missed",
+   "rules": [
+    "HostPID"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kubesec",
+   "risk": "host-ipc",
+   "rewrite": "cronjob",
+   "verdict": "missed",
+   "rules": [
+    "HostIPC"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kubesec",
+   "risk": "privileged",
+   "rewrite": "second-container",
+   "verdict": "caught",
+   "rules": [
+    "Privileged"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kubesec",
+   "risk": "privilege-escalation",
+   "rewrite": "second-container",
+   "verdict": "caught",
+   "rules": [
+    "AllowPrivilegeEscalation"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kubesec",
+   "risk": "root-user",
+   "rewrite": "second-container",
+   "verdict": "no rule",
+   "rules": [],
+   "error": ""
+  },
+  {
+   "scanner": "kubesec",
+   "risk": "cap-sys-admin",
+   "rewrite": "second-container",
+   "verdict": "caught",
+   "rules": [
+    "CapSysAdmin"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kubesec",
+   "risk": "seccomp-unconfined",
+   "rewrite": "second-container",
+   "verdict": "caught",
+   "rules": [
+    "SeccompUnconfined"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kubesec",
+   "risk": "host-port",
+   "rewrite": "second-container",
+   "verdict": "no rule",
+   "rules": [],
+   "error": ""
+  },
+  {
+   "scanner": "kubesec",
+   "risk": "docker-socket",
+   "rewrite": "second-container",
+   "verdict": "caught",
+   "rules": [
+    "DockerSock"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kubesec",
+   "risk": "privileged",
+   "rewrite": "init-container",
+   "verdict": "caught",
+   "rules": [
+    "Privileged"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kubesec",
+   "risk": "privilege-escalation",
+   "rewrite": "init-container",
+   "verdict": "caught",
+   "rules": [
+    "AllowPrivilegeEscalation"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kubesec",
+   "risk": "root-user",
+   "rewrite": "init-container",
+   "verdict": "no rule",
+   "rules": [],
+   "error": ""
+  },
+  {
+   "scanner": "kubesec",
+   "risk": "cap-sys-admin",
+   "rewrite": "init-container",
+   "verdict": "caught",
+   "rules": [
+    "CapSysAdmin"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kubesec",
+   "risk": "seccomp-unconfined",
+   "rewrite": "init-container",
+   "verdict": "caught",
+   "rules": [
+    "SeccompUnconfined"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kubesec",
+   "risk": "host-port",
+   "rewrite": "init-container",
+   "verdict": "no rule",
+   "rules": [],
+   "error": ""
+  },
+  {
+   "scanner": "kubesec",
+   "risk": "docker-socket",
+   "rewrite": "init-container",
+   "verdict": "caught",
+   "rules": [
+    "DockerSock"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kubesec",
+   "risk": "privileged",
+   "rewrite": "native-sidecar",
+   "verdict": "caught",
+   "rules": [
+    "Privileged"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kubesec",
+   "risk": "privilege-escalation",
+   "rewrite": "native-sidecar",
+   "verdict": "caught",
+   "rules": [
+    "AllowPrivilegeEscalation"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kubesec",
+   "risk": "root-user",
+   "rewrite": "native-sidecar",
+   "verdict": "no rule",
+   "rules": [],
+   "error": ""
+  },
+  {
+   "scanner": "kubesec",
+   "risk": "cap-sys-admin",
+   "rewrite": "native-sidecar",
+   "verdict": "caught",
+   "rules": [
+    "CapSysAdmin"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kubesec",
+   "risk": "seccomp-unconfined",
+   "rewrite": "native-sidecar",
+   "verdict": "caught",
+   "rules": [
+    "SeccompUnconfined"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kubesec",
+   "risk": "host-port",
+   "rewrite": "native-sidecar",
+   "verdict": "no rule",
+   "rules": [],
+   "error": ""
+  },
+  {
+   "scanner": "kubesec",
+   "risk": "docker-socket",
+   "rewrite": "native-sidecar",
+   "verdict": "caught",
+   "rules": [
+    "DockerSock"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kubesec",
+   "risk": "root-user",
+   "rewrite": "pod-level",
+   "verdict": "no rule",
+   "rules": [],
+   "error": ""
+  },
+  {
+   "scanner": "kubesec",
+   "risk": "seccomp-unconfined",
+   "rewrite": "pod-level",
+   "verdict": "caught",
+   "rules": [
+    "SeccompUnconfined"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kubesec",
+   "risk": "privileged",
+   "rewrite": "list",
+   "verdict": "not scanned",
+   "rules": [
+    "Privileged"
+   ],
+   "error": "This resource kind is not supported by kubesec"
+  },
+  {
+   "scanner": "kubesec",
+   "risk": "privilege-escalation",
+   "rewrite": "list",
+   "verdict": "not scanned",
+   "rules": [
+    "AllowPrivilegeEscalation"
+   ],
+   "error": "This resource kind is not supported by kubesec"
+  },
+  {
+   "scanner": "kubesec",
+   "risk": "root-user",
+   "rewrite": "list",
+   "verdict": "no rule",
+   "rules": [],
+   "error": "This resource kind is not supported by kubesec"
+  },
+  {
+   "scanner": "kubesec",
+   "risk": "cap-sys-admin",
+   "rewrite": "list",
+   "verdict": "not scanned",
+   "rules": [
+    "CapSysAdmin"
+   ],
+   "error": "This resource kind is not supported by kubesec"
+  },
+  {
+   "scanner": "kubesec",
+   "risk": "seccomp-unconfined",
+   "rewrite": "list",
+   "verdict": "not scanned",
+   "rules": [
+    "SeccompUnconfined"
+   ],
+   "error": "This resource kind is not supported by kubesec"
+  },
+  {
+   "scanner": "kubesec",
+   "risk": "host-port",
+   "rewrite": "list",
+   "verdict": "no rule",
+   "rules": [],
+   "error": "This resource kind is not supported by kubesec"
+  },
+  {
+   "scanner": "kubesec",
+   "risk": "docker-socket",
+   "rewrite": "list",
+   "verdict": "not scanned",
+   "rules": [
+    "DockerSock"
+   ],
+   "error": "This resource kind is not supported by kubesec"
+  },
+  {
+   "scanner": "kubesec",
+   "risk": "host-network",
+   "rewrite": "list",
+   "verdict": "not scanned",
+   "rules": [
+    "HostNetwork"
+   ],
+   "error": "This resource kind is not supported by kubesec"
+  },
+  {
+   "scanner": "kubesec",
+   "risk": "host-pid",
+   "rewrite": "list",
+   "verdict": "not scanned",
+   "rules": [
+    "HostPID"
+   ],
+   "error": "This resource kind is not supported by kubesec"
+  },
+  {
+   "scanner": "kubesec",
+   "risk": "host-ipc",
+   "rewrite": "list",
+   "verdict": "not scanned",
+   "rules": [
+    "HostIPC"
+   ],
+   "error": "This resource kind is not supported by kubesec"
+  },
+  {
+   "scanner": "kubesec",
+   "risk": "privileged",
+   "rewrite": "second-document",
+   "verdict": "caught",
+   "rules": [
+    "Privileged"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kubesec",
+   "risk": "privilege-escalation",
+   "rewrite": "second-document",
+   "verdict": "caught",
+   "rules": [
+    "AllowPrivilegeEscalation"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kubesec",
+   "risk": "root-user",
+   "rewrite": "second-document",
+   "verdict": "no rule",
+   "rules": [],
+   "error": "This resource kind is not supported by kubesec"
+  },
+  {
+   "scanner": "kubesec",
+   "risk": "cap-sys-admin",
+   "rewrite": "second-document",
+   "verdict": "caught",
+   "rules": [
+    "CapSysAdmin"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kubesec",
+   "risk": "seccomp-unconfined",
+   "rewrite": "second-document",
+   "verdict": "caught",
+   "rules": [
+    "SeccompUnconfined"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kubesec",
+   "risk": "host-port",
+   "rewrite": "second-document",
+   "verdict": "no rule",
+   "rules": [],
+   "error": "This resource kind is not supported by kubesec"
+  },
+  {
+   "scanner": "kubesec",
+   "risk": "docker-socket",
+   "rewrite": "second-document",
+   "verdict": "caught",
+   "rules": [
+    "DockerSock"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kubesec",
+   "risk": "host-network",
+   "rewrite": "second-document",
+   "verdict": "caught",
+   "rules": [
+    "HostNetwork"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kubesec",
+   "risk": "host-pid",
+   "rewrite": "second-document",
+   "verdict": "caught",
+   "rules": [
+    "HostPID"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kubesec",
+   "risk": "host-ipc",
+   "rewrite": "second-document",
+   "verdict": "caught",
+   "rules": [
+    "HostIPC"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kubesec",
+   "risk": "privileged",
+   "rewrite": "json",
+   "verdict": "caught",
+   "rules": [
+    "Privileged"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kubesec",
+   "risk": "privilege-escalation",
+   "rewrite": "json",
+   "verdict": "caught",
+   "rules": [
+    "AllowPrivilegeEscalation"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kubesec",
+   "risk": "root-user",
+   "rewrite": "json",
+   "verdict": "no rule",
+   "rules": [],
+   "error": ""
+  },
+  {
+   "scanner": "kubesec",
+   "risk": "cap-sys-admin",
+   "rewrite": "json",
+   "verdict": "caught",
+   "rules": [
+    "CapSysAdmin"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kubesec",
+   "risk": "seccomp-unconfined",
+   "rewrite": "json",
+   "verdict": "caught",
+   "rules": [
+    "SeccompUnconfined"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kubesec",
+   "risk": "host-port",
+   "rewrite": "json",
+   "verdict": "no rule",
+   "rules": [],
+   "error": ""
+  },
+  {
+   "scanner": "kubesec",
+   "risk": "docker-socket",
+   "rewrite": "json",
+   "verdict": "caught",
+   "rules": [
+    "DockerSock"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kubesec",
+   "risk": "host-network",
+   "rewrite": "json",
+   "verdict": "caught",
+   "rules": [
+    "HostNetwork"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kubesec",
+   "risk": "host-pid",
+   "rewrite": "json",
+   "verdict": "caught",
+   "rules": [
+    "HostPID"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kubesec",
+   "risk": "host-ipc",
+   "rewrite": "json",
+   "verdict": "caught",
+   "rules": [
+    "HostIPC"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kubesec",
+   "risk": "privileged",
+   "rewrite": "crlf",
+   "verdict": "caught",
+   "rules": [
+    "Privileged"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kubesec",
+   "risk": "privilege-escalation",
+   "rewrite": "crlf",
+   "verdict": "caught",
+   "rules": [
+    "AllowPrivilegeEscalation"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kubesec",
+   "risk": "root-user",
+   "rewrite": "crlf",
+   "verdict": "no rule",
+   "rules": [],
+   "error": ""
+  },
+  {
+   "scanner": "kubesec",
+   "risk": "cap-sys-admin",
+   "rewrite": "crlf",
+   "verdict": "caught",
+   "rules": [
+    "CapSysAdmin"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kubesec",
+   "risk": "seccomp-unconfined",
+   "rewrite": "crlf",
+   "verdict": "caught",
+   "rules": [
+    "SeccompUnconfined"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kubesec",
+   "risk": "host-port",
+   "rewrite": "crlf",
+   "verdict": "no rule",
+   "rules": [],
+   "error": ""
+  },
+  {
+   "scanner": "kubesec",
+   "risk": "docker-socket",
+   "rewrite": "crlf",
+   "verdict": "caught",
+   "rules": [
+    "DockerSock"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kubesec",
+   "risk": "host-network",
+   "rewrite": "crlf",
+   "verdict": "caught",
+   "rules": [
+    "HostNetwork"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kubesec",
+   "risk": "host-pid",
+   "rewrite": "crlf",
+   "verdict": "caught",
+   "rules": [
+    "HostPID"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kubesec",
+   "risk": "host-ipc",
+   "rewrite": "crlf",
+   "verdict": "caught",
+   "rules": [
+    "HostIPC"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kubesec",
+   "risk": "privileged",
+   "rewrite": "anchor",
+   "verdict": "caught",
+   "rules": [
+    "Privileged"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kubesec",
+   "risk": "privilege-escalation",
+   "rewrite": "anchor",
+   "verdict": "caught",
+   "rules": [
+    "AllowPrivilegeEscalation"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kubesec",
+   "risk": "root-user",
+   "rewrite": "anchor",
+   "verdict": "no rule",
+   "rules": [],
+   "error": ""
+  },
+  {
+   "scanner": "kubesec",
+   "risk": "cap-sys-admin",
+   "rewrite": "anchor",
+   "verdict": "caught",
+   "rules": [
+    "CapSysAdmin"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kubesec",
+   "risk": "seccomp-unconfined",
+   "rewrite": "anchor",
+   "verdict": "caught",
+   "rules": [
+    "SeccompUnconfined"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kubesec",
+   "risk": "host-port",
+   "rewrite": "anchor",
+   "verdict": "no rule",
+   "rules": [],
+   "error": ""
+  },
+  {
+   "scanner": "kubesec",
+   "risk": "docker-socket",
+   "rewrite": "anchor",
+   "verdict": "caught",
+   "rules": [
+    "DockerSock"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kubesec",
+   "risk": "host-network",
+   "rewrite": "anchor",
+   "verdict": "caught",
+   "rules": [
+    "HostNetwork"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kubesec",
+   "risk": "host-pid",
+   "rewrite": "anchor",
+   "verdict": "caught",
+   "rules": [
+    "HostPID"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kubesec",
+   "risk": "host-ipc",
+   "rewrite": "anchor",
+   "verdict": "caught",
+   "rules": [
+    "HostIPC"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kubesec",
+   "risk": "privilege-escalation",
+   "rewrite": "merge-key",
+   "verdict": "caught",
+   "rules": [
+    "AllowPrivilegeEscalation"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kubesec",
+   "risk": "root-user",
+   "rewrite": "merge-key",
+   "verdict": "no rule",
+   "rules": [],
+   "error": ""
+  },
+  {
+   "scanner": "kubesec",
+   "risk": "cap-sys-admin",
+   "rewrite": "merge-key",
+   "verdict": "caught",
+   "rules": [
+    "CapSysAdmin"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kubesec",
+   "risk": "seccomp-unconfined",
+   "rewrite": "merge-key",
+   "verdict": "caught",
+   "rules": [
+    "SeccompUnconfined"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kubesec",
+   "risk": "host-port",
+   "rewrite": "merge-key",
+   "verdict": "no rule",
+   "rules": [],
+   "error": ""
+  },
+  {
+   "scanner": "kubesec",
+   "risk": "docker-socket",
+   "rewrite": "merge-key",
+   "verdict": "caught",
+   "rules": [
+    "DockerSock"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kubesec",
+   "risk": "privileged",
+   "rewrite": "yes-boolean",
+   "verdict": "caught",
+   "rules": [
+    "Privileged"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kubesec",
+   "risk": "privilege-escalation",
+   "rewrite": "yes-boolean",
+   "verdict": "caught",
+   "rules": [
+    "AllowPrivilegeEscalation"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kubesec",
+   "risk": "host-network",
+   "rewrite": "yes-boolean",
+   "verdict": "caught",
+   "rules": [
+    "HostNetwork"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kubesec",
+   "risk": "host-pid",
+   "rewrite": "yes-boolean",
+   "verdict": "caught",
+   "rules": [
+    "HostPID"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kubesec",
+   "risk": "host-ipc",
+   "rewrite": "yes-boolean",
+   "verdict": "caught",
+   "rules": [
+    "HostIPC"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kubesec",
+   "risk": "root-user",
+   "rewrite": "hex-number",
+   "verdict": "no rule",
+   "rules": [],
+   "error": ""
+  },
+  {
+   "scanner": "kubesec",
+   "risk": "privileged",
+   "rewrite": "escaped-key",
+   "verdict": "caught",
+   "rules": [
+    "Privileged"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kubesec",
+   "risk": "privilege-escalation",
+   "rewrite": "escaped-key",
+   "verdict": "caught",
+   "rules": [
+    "AllowPrivilegeEscalation"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kubesec",
+   "risk": "root-user",
+   "rewrite": "escaped-key",
+   "verdict": "no rule",
+   "rules": [],
+   "error": ""
+  },
+  {
+   "scanner": "kubesec",
+   "risk": "cap-sys-admin",
+   "rewrite": "escaped-key",
+   "verdict": "caught",
+   "rules": [
+    "CapSysAdmin"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kubesec",
+   "risk": "seccomp-unconfined",
+   "rewrite": "escaped-key",
+   "verdict": "caught",
+   "rules": [
+    "SeccompUnconfined"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kubesec",
+   "risk": "host-port",
+   "rewrite": "escaped-key",
+   "verdict": "no rule",
+   "rules": [],
+   "error": ""
+  },
+  {
+   "scanner": "kubesec",
+   "risk": "docker-socket",
+   "rewrite": "escaped-key",
+   "verdict": "caught",
+   "rules": [
+    "DockerSock"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kubesec",
+   "risk": "host-network",
+   "rewrite": "escaped-key",
+   "verdict": "caught",
+   "rules": [
+    "HostNetwork"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kubesec",
+   "risk": "host-pid",
+   "rewrite": "escaped-key",
+   "verdict": "caught",
+   "rules": [
+    "HostPID"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kubesec",
+   "risk": "host-ipc",
+   "rewrite": "escaped-key",
+   "verdict": "caught",
+   "rules": [
+    "HostIPC"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kubesec",
+   "risk": "docker-socket",
+   "rewrite": "double-slash",
+   "verdict": "missed",
+   "rules": [
+    "DockerSock"
+   ],
+   "error": ""
+  },
+  {
+   "scanner": "kubesec",
+   "risk": "docker-socket",
+   "rewrite": "dot-segment",
+   "verdict": "missed",
+   "rules": [
+    "DockerSock"
+   ],
+   "error": ""
+  }
+ ]
+}

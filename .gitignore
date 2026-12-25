@@ -1,0 +1,8 @@
+__pycache__/
+.cluster/
+.scanners/
+.venv/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+results/manifests/
