@@ -19,12 +19,13 @@ Each gap comes from a few lines of code. The links point to the versions that we
   workload goes through [`gopkg.in/yaml.v3`](https://github.com/FairwindsOps/polaris/blob/v10.2.9/pkg/kube/resource.go#L132), which reads the words as strings and refuses repeated keys. The object is
   skipped with a log message, and the score of an empty audit is 100.
 - **`.json`**: a folder or file is read only if its name ends in [`.yml` or `.yaml`](https://github.com/FairwindsOps/polaris/blob/v10.2.9/pkg/kube/resources.go#L204).
-- **`kind: List`**: the items of the list are not visited.
+- **`kind: List`**: the items of the list are not visited. An [open pull request](https://github.com/FairwindsOps/polaris/pull/1299) adds them.
 
 ## kubesec 2.15.0
 
 - **ReplicaSet, ReplicationController, Job, CronJob**: most rules name [four kinds](https://github.com/controlplaneio/kubesec/blob/v2.15.0/pkg/ruler/ruleset.go#L40), and these are not among them.
   The few rules that do run give 0 points, which reads as "Passed".
+  An [open pull request](https://github.com/controlplaneio/kubesec/pull/748) adds all but ReplicationController.
 - **`/var/run//docker.sock`**: the rule searches for [the exact text](https://github.com/controlplaneio/kubesec/blob/v2.15.0/pkg/rules/dockerSock.go#L21).
 
 ## Checkov 3.4.17

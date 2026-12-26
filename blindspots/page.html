@@ -34,7 +34,7 @@ button,select{font:inherit;color:inherit}
 .hidden span{color:var(--blind);font-weight:700}.none .ball,.none .lid{display:none}.dash{display:none;stroke:var(--soft);stroke-width:5;stroke-linecap:round}.none .dash{display:block}
 .ball{transform-origin:60px 34px;transition:transform .22s cubic-bezier(.5,0,.3,1),opacity .06s .16s}.hidden .ball{transform:scaleY(.02);opacity:0}
 .lid{opacity:0;transition:opacity .1s .14s}.hidden .lid{opacity:1}
-.look{transition:transform .2s ease-out}main:has(#yaml:focus) .look{transform:translate(var(--x,0),5px)}.eyes li:nth-child(1){--x:4px}.eyes li:nth-child(n+3){--x:-4px}.eyes li:nth-child(n+5){--x:-9px}
+.look{transition:transform .2s ease-out}main:has(#yaml:focus) .look,main.typing .look{transform:translate(var(--x,0),5px)}.eyes li:nth-child(1){--x:4px}.eyes li:nth-child(n+3){--x:-4px}.eyes li:nth-child(n+5){--x:-9px}
 .white{fill:light-dark(#fff,#e9eeec);stroke:var(--ink);stroke-width:4}.iris{fill:var(--see)}.lid path{fill:none;stroke:var(--blind);stroke-width:5;stroke-linecap:round}
 .try{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;margin-top:18px;align-items:start}
 .edit{position:relative;border:1.5px solid var(--line);border-radius:12px;background:var(--code);overflow:hidden;height:470px}
@@ -45,6 +45,11 @@ button,select{font:inherit;color:inherit}
 .edit textarea{width:100%;height:100%;resize:none;background:none;color:var(--ink);outline:0}
 #why{margin:0;padding:0;list-style:none}#why li{padding:14px 0;border-bottom:1px solid var(--line)}#why li:first-child{padding-top:0}
 #why strong{display:block;font-size:19px;line-height:1.3}#why .miss{color:var(--blind);font-weight:700}
+.read{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:2px 14px;margin:10px 0 8px;font-size:15px}.read dt{color:var(--soft)}.read dd{margin:0}.read code{font-weight:700}
+.typing .edit{border-color:var(--ink)}.typing .edit textarea{caret-color:transparent}
+.edit .caret::after{content:"";display:inline-block;width:2px;height:20px;margin-left:1px;vertical-align:-4px;background:var(--ink)}
+.found{border-collapse:collapse;min-width:0;max-width:900px;margin:18px 0}.found th,.found td{text-align:left;padding:12px 18px 12px 0;border-bottom:1px solid var(--line);font-size:16px;font-weight:400;vertical-align:top}.found th[scope=col]{font-size:14px;color:var(--soft)}.found td:last-child{white-space:nowrap}
+.copy{min-height:44px;padding:8px 14px;border:1.5px solid var(--line);border-radius:8px;background:none;cursor:pointer}.copy:hover{border-color:var(--ink)}
 code{font:.93em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow-wrap:anywhere}
 .big{display:flex;flex-wrap:wrap;gap:14px 44px;margin:22px 0 26px;padding:0;list-style:none}.big b{display:block;font-size:clamp(32px,4.4vw,48px);line-height:1;letter-spacing:-.02em}
 pre.cmd{overflow-x:auto;background:var(--code);border:1px solid var(--line);border-radius:10px;padding:14px 16px;font:15px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;max-width:760px}
@@ -60,7 +65,7 @@ select{min-height:44px;padding:6px 10px;border:1.5px solid var(--line);border-ra
 .pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:16px;margin-top:14px}h3{font-size:15px;margin:0 0 6px}
 .pair pre{margin:0;padding:12px 0;background:var(--code);border:1px solid var(--line);border-radius:10px;overflow:auto;max-height:480px;font:14px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 .pair pre span{display:block;padding:0 14px;min-width:max-content}.pair .new{background:var(--some)}
-@media(max-width:820px){.try{grid-template-columns:minmax(0,1fr)}.edit{height:380px}.eyes{grid-template-columns:repeat(8,minmax(0,1fr));gap:6px}.eyes li{grid-column:span 2;padding:8px 0 10px}.eyes li:nth-child(5){grid-column:2/span 2}.eyes b{font-size:13.5px;white-space:nowrap}.chips{flex-wrap:nowrap;overflow-x:auto;margin-inline:-16px;padding:4px 16px}.chips button{flex:none}}
+@media(max-width:820px){.found,.found tbody,.found tr,.found td{display:block}.found tr:first-child{display:none}.found td{border:0;padding:0}.found tr{display:block;padding:12px 0;border-bottom:1px solid var(--line)}.try{grid-template-columns:minmax(0,1fr)}.edit{height:380px}.eyes{grid-template-columns:repeat(8,minmax(0,1fr));gap:6px}.eyes li{grid-column:span 2;padding:8px 0 10px}.eyes li:nth-child(5){grid-column:2/span 2}.eyes b{font-size:13.5px;white-space:nowrap}.chips{flex-wrap:nowrap;overflow-x:auto;margin-inline:-16px;padding:4px 16px}.chips button{flex:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -77,13 +82,24 @@ select{min-height:44px;padding:6px 10px;border:1.5px solid var(--line);border-ra
 
 <section>
 <h2>One word can switch off a scan</h2>
-<p>I wrote ten risks in <span id="n-forms"></span> forms that mean the same to Kubernetes. A real API server confirmed every file. Then the scanners looked for each risk that they find in a plain Pod.</p>
+<p>I wrote ten risks in <span id="n-forms"></span> forms that Kubernetes accepts. A real API server confirmed that each file still carries its risk. Then I checked whether every scanner still finds what it finds in a plain Pod.</p>
 <ul class="big" id="big"></ul>
 <p>Rewriting the files into plain Pods made every one of these risks visible again. Check your own repository, without installing a scanner:</p>
 <pre class="cmd" tabindex="0">pip install git+https://github.com/gorkemhayan/k8s-blindspots
 blindspots explain k8s/                      # who would miss what, and why
 blindspots normalize k8s/*.yaml > view.yaml  # the same files, easy to scan</pre>
 <p><a href="https://github.com/gorkemhayan/k8s-blindspots">Source, method and limits on GitHub</a></p>
+</section>
+
+<section>
+<h2>How often does this happen in real projects?</h2>
+<p>Not often in my sample. In the manifests of 35 well-known projects, <b>4 of 214</b> files with one of these risks hid it from a scanner: a Job in Calico, a ReplicationController in a Cilium example and two lists in Weave. <a href="https://github.com/gorkemhayan/k8s-blindspots/blob/main/results/real-projects.md">Files and commits</a></p>
+<p>It matters when a scanner is the gate for files that somebody else wrote. So I started to propose fixes to the scanners.</p>
+<table class="found">
+<tr><th scope="col">Gap</th><th scope="col">Fix</th><th scope="col">Status on 26 December 2026</th></tr>
+<tr><td>Polaris scores a privileged Deployment inside <code>kind: List</code> 100</td><td><a href="https://github.com/FairwindsOps/polaris/pull/1299">Polaris #1299</a></td><td>open, waiting for review</td></tr>
+<tr><td>kubesec calls a privileged Job, CronJob or ReplicaSet &ldquo;Passed&rdquo;</td><td><a href="https://github.com/controlplaneio/kubesec/pull/748">kubesec #748</a></td><td>open, waiting for review</td></tr>
+</table>
 </section>
 
 <section>
@@ -127,9 +143,18 @@ function show(answer) {
   $("why").replaceChildren(...(answer.error ? [el("li", `This file cannot be read: ${answer.error}`)] : !rows.length ? [el("li", "None of the ten risks that this page knows is in the file. That does not mean the file is safe.")] : rows.map(explain)));
 }
 
+// What the API server returns for a risk, however it was written.
+const READS = {"privileged": "privileged: true", "privilege-escalation": "allowPrivilegeEscalation: true", "root-user": "runAsUser: 0", "docker-socket": "path: /var/run/docker.sock", "host-network": "hostNetwork: true", "host-pid": "hostPID: true", "host-ipc": "hostIPC: true"};
+
 function explain(row) {
   const item = el("li"), groups = {};
   item.append(el("strong", `Line ${row.line}: ${row.risk}`), el("span", row.object, {className: "soft"}));
+  const written = ($("yaml").value.split("\n")[row.line - 1] || "").trim().replace(/^- /, ""), reads = READS[row.risk];
+  if (reads && written !== reads && written.startsWith(reads.split(" ")[0])) {
+    const pair = el("dl", "", {className: "read"});
+    for (const [who, text] of [["The file says", written], ["Kubernetes reads", reads]]) { const dd = el("dd"); dd.append(el("code", text)); pair.append(el("dt", who), dd); }
+    item.append(pair);
+  }
   for (const [name, s] of Object.entries(row.scanners)) if (s.result === "hidden") (groups[s.reason] ||= []).push(name);
   for (const [reason, names] of Object.entries(groups)) {
     const line = el("div");
@@ -152,8 +177,31 @@ $("yaml").onscroll = sync;
 $("yaml").oninput = () => { clearTimeout(timer); timer = setTimeout(run, 120); };
 $("yaml").onkeydown = e => { if (e.key === "Tab" && !e.shiftKey) { e.preventDefault(); document.execCommand("insertText", false, "  "); } };
 for (const example of DATA.examples) $("chips").append(el("button", example.title, {type: "button", onclick: () => { $("yaml").value = example.text; run(); }}));
-$("yaml").value = DATA.examples[1].text;
-run();
+
+// On the first visit the page types the example itself: true becomes yes, and one eye closes.
+const [plain, yes] = DATA.examples.map(e => e.text), wait = ms => new Promise(done => setTimeout(done, ms));
+async function intro() {
+  const main = document.querySelector("main"), line = plain.split("\n").findIndex(l => l.includes("privileged: true"));
+  let stopped = false;
+  const stop = () => { stopped = true; };
+  for (const event of ["pointerdown", "keydown", "wheel"]) addEventListener(event, stop, {once: true, passive: true});
+  $("yaml").value = plain; run();
+  main.classList.add("typing");
+  const steps = ["true", "tru", "tr", "t", "", "y", "ye", "yes"];
+  await wait(1100);
+  for (const word of steps) {
+    if (stopped) break;
+    $("yaml").value = plain.replace("privileged: true", "privileged: " + word);
+    const mark = $("marks").children[line];
+    mark.textContent = $("yaml").value.split("\n")[line]; mark.className = "caret";
+    await wait(word ? 95 : 260);
+  }
+  if (!stopped) await wait(260);
+  main.classList.remove("typing");
+  // A click on another example has already replaced the text.
+  if ($("yaml").value.startsWith(plain.split("true")[0])) { $("yaml").value = yes; run(); }
+}
+if (matchMedia("(prefers-reduced-motion:reduce)").matches || document.hidden) { $("yaml").value = yes; run(); } else intro();
 
 // The checker is the Python code of the command line tool, run by Pyodide. Nothing leaves the browser.
 async function load() {
@@ -174,13 +222,13 @@ def check(text):
 check`);
   $("status").textContent = "Your text stays in this browser. The answers come from measurements, not from running the scanners here.";
 }
-load().catch(error => { failed = true; console.warn(error); }).finally(run);
+load().catch(error => { failed = true; console.warn(error); }).finally(() => { if (!document.querySelector("main.typing")) run(); });
 
 // The numbers
 const GAPS = ["missed", "not scanned"], gapsOf = (rows, field) => rows.filter(r => GAPS.includes(r[field])).length;
 $("n-forms").textContent = Object.keys(DATA.rewrites).length;
 const compared = DATA.rows.filter(r => r.verdict === "caught").length + gapsOf(DATA.rows, "verdict");
-for (const [number, text] of [[compared.toLocaleString("en"), "comparisons"], [gapsOf(DATA.rows, "verdict"), "times a scanner went blind"], [gapsOf(DATA.rows, "normalized"), "times after normalizing"]]) {
+for (const [number, text] of [[compared.toLocaleString("en"), "comparisons"], [gapsOf(DATA.rows, "verdict"), `lost the finding: ${DATA.rows.filter(r => r.verdict === "missed").length} in silence, ${DATA.rows.filter(r => r.verdict === "not scanned").length} not scanned`], [gapsOf(DATA.rows, "normalized"), "lost it after normalizing"]]) {
   const item = el("li"); item.append(el("b", number), text); $("big").append(item);
 }
 $("versions").textContent = "Measured on 26 December 2026 with " + Object.entries(DATA.versions).map(([n, v]) => `${n} ${v}`).join(", ") + ".";
@@ -216,6 +264,10 @@ function code(text, other) {
   pre.append(...text.trimEnd().split("\n").map(l => el("span", l.replace("\r", "") || " ", {className: known.has(l.trim()) ? "" : "new"})));
   return pre;
 }
+const COMMANDS = {
+  "trivy": f => `trivy config ${f}`, "checkov": f => `checkov -f ${f} --framework kubernetes`, "kubescape": f => `kubescape scan framework allcontrols ${f} --keep-local`,
+  "kube-linter": f => `kube-linter lint --add-all-built-in ${f}`, "polaris": f => `polaris audit --audit-path ${f}`, "kube-score": f => `kube-score score ${f}`, "kubesec": f => `kubesec scan ${f}`,
+};
 function detail() {
   const rows = rowsOf(picked.rewrite, picked.scanner).filter(r => r.verdict !== "no rule");
   if (!rows.length) return $("detail").replaceChildren();
@@ -229,7 +281,12 @@ function detail() {
   }
   const note = el("p", `Rules that find this risk in a plain Pod: ${row.rules.join(", ")}. As written: ${row.verdict}. After normalizing: ${row.normalized}.`);
   note.style.marginTop = "12px";
-  $("detail").replaceChildren(el("h2", `${picked.scanner}: ${picked.rewrite}`), el("p", about[0].toUpperCase() + about.slice(1) + "."), label, note, pair);
+  const file = `risk.${picked.rewrite === "json" ? "json" : "yaml"}`, copy = el("button", "Copy the file", {type: "button", className: "copy"});
+  copy.onclick = async () => { try { await navigator.clipboard.writeText(text); copy.textContent = "Copied"; } catch { copy.textContent = "Copying is blocked here"; } };
+  const again = el("div");
+  again.append(el("h3", "Check it yourself"), el("pre", `${COMMANDS[picked.scanner](file)}\nkubectl create namespace demo\nkubectl apply --dry-run=server -o yaml -f ${file}`, {className: "cmd", tabIndex: 0}), copy);
+  again.style.marginTop = "20px";
+  $("detail").replaceChildren(el("h2", `${picked.scanner}: ${picked.rewrite}`), el("p", about[0].toUpperCase() + about.slice(1) + "."), label, note, pair, again);
 }
 function draw() { grid(); detail(); }
 for (const [style, text] of Object.entries(LABEL)) { const item = el("span"); item.append(el("i", "", {className: style}), text); $("key").append(item); }

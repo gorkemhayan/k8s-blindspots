@@ -73,13 +73,20 @@ stayed silent, *Not scanned* that the scanner could not read the file or its kin
 
 </details>
 
-**Does this happen in real projects?** Rarely. I checked the manifests of 35 well-known projects. Of 214
+**Does this happen in real projects?** Not often in my sample. I checked the manifests of 35 well-known projects. Of 214
 files with at least one of the ten risks, 4 hid one from a scanner: a Job in Calico, a
 ReplicationController in a Cilium example, and two lists in Weave.
 [Files and commits](results/real-projects.md).
 
 So the gaps matter little for an average file. They matter when a scanner is the gate for manifests that
 somebody else wrote or a program generated.
+
+**Proposed fixes** (status on 26 December 2026):
+
+| Gap | Pull request | Status |
+| --- | --- | --- |
+| Polaris scores a privileged Deployment inside `kind: List` 100 | [Polaris #1299](https://github.com/FairwindsOps/polaris/pull/1299) | open |
+| kubesec calls a privileged Job, CronJob or ReplicaSet "Passed" | [kubesec #748](https://github.com/controlplaneio/kubesec/pull/748) | open |
 
 ## Why you can trust the numbers
 
