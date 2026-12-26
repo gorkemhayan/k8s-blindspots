@@ -139,3 +139,16 @@ def test_the_published_page_is_up_to_date():
     for name, text in data["python"].items():
         assert text == (ROOT / "blindspots" / name).read_text(), name
     assert (ROOT / "docs" / "chart.svg").read_text() == report.chart(ROOT / "examples")
+
+
+def test_standard_input(monkeypatch, capsys):
+    from io import BytesIO, TextIOWrapper
+
+    from blindspots import audit
+
+    listed = (ROOT / "examples" / "list.yaml").read_text().replace("name: web", "name: web\n    namespace: prod", 1)
+    audit._stdin.cache_clear()
+    monkeypatch.setattr("sys.stdin", TextIOWrapper(BytesIO(listed.encode())))
+    assert cli.main(["explain", "--scanner", "trivy", "-"]) == 1
+    assert capsys.readouterr().out.startswith("prod/Pod/web: privileged\n    trivy: a file with kind: List is not read")
+    audit._stdin.cache_clear()

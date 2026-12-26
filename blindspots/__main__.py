@@ -11,10 +11,11 @@ from collections import Counter
 from importlib import metadata
 from pathlib import Path
 
-from . import audit, measure, output, report
+from . import audit, measure, output, policy, report
 from .explain import explain
 from .judge import Judge
 from .normalize import ManifestError, normalize
+from .rewrites import REWRITES
 from .scanners import SCANNERS
 
 
@@ -78,7 +79,7 @@ def run_explain(parser, args):
     findings, total, unreadable = [], 0, []
     for path in audit.manifests(args.paths):
         try:
-            rows = explain(path.read_bytes().decode(), path.suffix)
+            rows = explain(*audit.contents(path))
         except (ManifestError, UnicodeDecodeError, AttributeError, TypeError) as error:
             unreadable.append((path, str(error).splitlines()[0]))
             continue
@@ -89,7 +90,8 @@ def run_explain(parser, args):
             notes = [f"{', '.join(n for n in blind if blind[n] == reason)}: {reason[0].lower()}{reason[1:]}"
                      for reason in dict.fromkeys(blind.values())]
             if notes:
-                findings.append({"file": path, "line": row["line"], "risk": row["risk"], "object": row["object"], "notes": notes})
+                findings.append({"file": path, "line": row["line"], "risk": row["risk"], "object": row["object"],
+                                 "namespace": row["namespace"], "notes": notes})
     who = " or ".join(args.scanner) if args.scanner else "at least one scanner"
     show(findings, f"{total} {'risk' if total == 1 else 'risks'}, {len(findings)} hidden from {who}", args)
     return max(1 if findings else 0, skipped(unreadable, args))
@@ -114,10 +116,49 @@ def run_audit(parser, args):
     ]
     count = Counter(row["result"] for row in rows)
     hidden = count[audit.HIDDEN] + count[audit.UNREAD]
-    show(findings, f"{files} files with Pods, {len(rows)} risks, {hidden} hidden from {name}", args)
+    show(findings, f"{files} {'file' if files == 1 else 'files'} with Pods, {len(rows)} {'risk' if len(rows) == 1 else 'risks'}, {hidden} hidden from {name}", args)
+    if not hidden and not count[audit.FAILED] and count[audit.REPORTED]:
+        print(f"{name} {installed} reports these risks in the form that you use. "
+              "This is a check of the scanner, not of the manifests.", file=sys.stderr)
     if count[audit.NO_RULE]:
         print(f"{name} has no rule for {count[audit.NO_RULE]} of the risks", file=sys.stderr)
     return max(1 if hidden else 0, 2 if count[audit.FAILED] else 0, skipped(unreadable, args))
+
+
+def run_policy(parser, args):
+    command = args.command[1:] if args.command[:1] == ["--"] else args.command
+    if not any("{}" in part for part in command):
+        parser.error("the command needs a {} where the name of the file goes")
+    if not shutil.which(command[0]):
+        parser.error(f"not on PATH: {command[0]}")
+    try:
+        re.compile(args.rules)
+    except re.error as error:
+        parser.error(f"--rules is not a regular expression: {error}")
+    unknown = set(args.skip) - set(REWRITES)
+    if unknown:
+        parser.error(f"unknown form: {', '.join(sorted(unknown))}. Forms: {', '.join(REWRITES)}")
+    if args.baseline and not args.baseline.is_file():
+        parser.error(f"{args.baseline} does not exist. Write it with --write-baseline {args.baseline}")
+    rows = policy.test(args.out, command, args.rules, args.jobs, args.skip)
+    if not rows:
+        example = args.out / "written" / "pod--privileged.yaml"
+        print(f"No rule reported a risk in a plain Pod. Compare --rules with what the command prints for {example}", file=sys.stderr)
+        return 2
+    print("\n".join(policy.text(rows)))
+    lost = sum(row["verdict"] in policy.GAPS for row in rows)
+    print(f"\n{len(rows) - lost} of {len(rows)} manifests reported. The files are in {args.out / 'written'}/")
+    if args.write_baseline:
+        args.write_baseline.write_text(policy.baseline(rows))
+        print(f"Wrote {args.write_baseline}")
+        return 0
+    if args.baseline:
+        worse = [(risk, form) for risk, form in policy.regressions(rows, args.baseline.read_text()) if form not in args.skip]
+        for risk, form in worse:
+            print(f"new gap: {risk} in {form}")
+        print(f"{len(worse)} new since {args.baseline}")
+        return 1 if worse else 0
+    return 1 if lost else 0
 
 
 def run_test(parser, args):
@@ -166,19 +207,34 @@ def main(argv=None):
     normal.set_defaults(run=run_normalize)
 
     tell = commands.add_parser("explain", help="say which scanners would miss a risk in your manifests, and why")
-    tell.add_argument("paths", nargs="+", type=Path, metavar="PATH", help="manifest or folder")
+    tell.add_argument("paths", nargs="+", type=Path, metavar="PATH", help="manifest, folder, or - for standard input")
     tell.add_argument("--scanner", action="append", choices=SCANNERS, help="only this scanner; can be repeated")
     tell.add_argument("--strict", action="store_true", help="also fail when a file in a folder cannot be read")
     tell.add_argument("--format", choices=output.FORMATS, default="text")
     tell.set_defaults(run=run_explain)
 
     own = commands.add_parser("audit", help="list the risks in your manifests that a scanner does not report")
-    own.add_argument("paths", nargs="+", metavar="PATH", help="manifest or folder")
+    own.add_argument("paths", nargs="+", metavar="PATH", help="manifest, folder, or - for standard input")
     own.add_argument("--scanner", required=True, choices=SCANNERS)
     own.add_argument("--strict", action="store_true", help="also fail when a file in a folder cannot be read")
     own.add_argument("--format", choices=output.FORMATS, default="text")
     own.add_argument("--jobs", type=int, default=4)
     own.set_defaults(run=run_audit)
+
+    mine = commands.add_parser(
+        "policy", help="test your own policy or any other scanner with every form of the ten risks",
+        usage="blindspots policy --rules REGEX [--skip FORM] [--baseline FILE | --write-baseline FILE] [--out DIR] [--jobs N] -- COMMAND {}",
+        description="Example: blindspots policy --rules 'privileged container' -- conftest test --policy policy/ {}",
+    )
+    mine.add_argument("--rules", required=True, metavar="REGEX", help="finds the names or messages of the rules in the output")
+    mine.add_argument("--out", type=Path, default=Path("blindspots-cases"), help="folder for the test manifests")
+    mine.add_argument("--skip", action="append", default=[], metavar="FORM", help="a form that the policy leaves out on purpose")
+    known = mine.add_mutually_exclusive_group()
+    known.add_argument("--baseline", type=Path, metavar="FILE", help="fail only for gaps that are new since this file")
+    known.add_argument("--write-baseline", type=Path, metavar="FILE", help="write what the policy reports today")
+    mine.add_argument("--jobs", type=int, default=4)
+    mine.add_argument("command", nargs=argparse.REMAINDER, metavar="COMMAND", help="{} stands for the manifest")
+    mine.set_defaults(run=run_policy)
 
     test = commands.add_parser("test", help="test the scanners themselves (needs an API server)")
     test.add_argument("--kubectl", default="kubectl", help="kubectl command for a test cluster, with its flags")

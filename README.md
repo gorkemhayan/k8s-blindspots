@@ -1,34 +1,82 @@
 # k8s-blindspots
 
-An eye test for seven Kubernetes security scanners.
+Does your Kubernetes policy still catch the same risk when the manifest is written differently?
 
 [![An eye chart. The largest word is true, reported by all seven scanners. The smaller words are missed by one, two and three of them.](docs/chart.svg)](https://gorkemhayan.github.io/k8s-blindspots/)
 
-Each label is a risky manifest that Kubernetes accepts. Smaller text means that more scanners missed the risk, and
-the red names say which. [On the web page](https://gorkemhayan.github.io/k8s-blindspots/) you can open each manifest
-and try your own. Three examples:
+Each label is a risky manifest that Kubernetes accepts. Smaller text means that more of seven popular scanners missed
+the risk, and the red names say which. [Open the chart](https://gorkemhayan.github.io/k8s-blindspots/) to read the
+manifests and to try your own.
 
-- `privileged: yes` is `true` for kubectl. Trivy reads the word as text, and its rule does not fire.
-- `automountServiceAccountToken: no` makes a Deployment *safer*. Polaris then skips the file and scores it 100.
-- kubesec calls a privileged CronJob "Passed".
-
-I tested ten risky settings in up to 26 forms. In **149 of 1,118** comparisons, a scanner missed a risk that it
-reports in a plain Pod.
-
-## Check your manifests
-
-Python 3.10 or newer, no cluster.
-
-```console
-$ pip install git+https://github.com/gorkemhayan/k8s-blindspots
-$ blindspots audit --scanner trivy k8s/
-k8s/web.yaml:10: privileged in Pod/web
-    trivy does not see it, but it does after normalizing
-12 files with Pods, 9 risks, 1 hidden from trivy
+```bash
+pip install git+https://github.com/gorkemhayan/k8s-blindspots    # Python 3.10 or newer
 ```
 
-`audit` runs the scanner that you have installed, on each object as you wrote it and rewritten as a plain Pod. It
-lists the risks that show up only in the second run, at their line in your file.
+## Test your own policy
+
+[This Rego policy](examples/policy/containers.rego) looks fine. It handles Pods and Pod templates, and it denies
+privileged containers and mounts of the Docker socket. Here is what it lets through:
+
+```console
+$ blindspots policy --rules 'privileged container|docker socket' -- conftest test -p examples/policy {}
+In a plain Pod, the policy reports 2 of the 10 risks: privileged, docker-socket.
+
+It does not report them in these forms:
+  deployment              the same Pod inside a Deployment (docker-socket)
+  replicaset              the same Pod inside a ReplicaSet (docker-socket)
+  replicationcontroller   the same Pod inside a ReplicationController (docker-socket)
+  statefulset             the same Pod inside a StatefulSet (docker-socket)
+  daemonset               the same Pod inside a DaemonSet (docker-socket)
+  job                     the same Pod inside a Job (docker-socket)
+  cronjob                 the same Pod inside a CronJob
+  init-container          the risk is in an init container (privileged)
+  native-sidecar          the risk is in an init container with restartPolicy: Always (privileged)
+  list                    wrapped in kind: List, as kubectl get -o yaml prints it
+  duplicate-in-deployment the image is written twice, inside a Deployment (docker-socket)
+  double-slash            a second slash in the host path (docker-socket)
+  dot-segment             a /./ in the host path (docker-socket)
+
+26 of 41 manifests reported. The files are in blindspots-cases/written/
+```
+
+`blindspots policy` writes ten risks in up to 26 forms, runs your command on each file, and compares the output with a
+harmless twin. `--rules` is a regular expression that finds your rule names or messages in the output.
+
+It works with other tools too, because `{}` can go into any command. The official Kyverno rules, for comparison, report
+all ten risks in 25 of the 26 forms. On a `kind: List`, the Kyverno 1.19.2 command line crashes:
+
+```bash
+blindspots policy --rules 'policy (\S+) ->' -- kyverno apply policies/ --resource {}
+```
+
+**In CI**, write down what your policy reports today, and fail only when it gets worse:
+
+```bash
+blindspots policy --write-baseline policy.json --rules ... -- ...   # once, then commit the file
+blindspots policy --baseline policy.json --rules ... -- ...         # exit code 1 for a new gap
+```
+
+`--skip cronjob` leaves out a form that you do not want to cover.
+
+## Check a cluster, a chart or a folder
+
+Scanners also miss things that nobody wrote in a strange way. `kubectl get -o yaml` prints several objects as
+`kind: List`, and Trivy, Polaris and kubesec do not read that:
+
+```console
+$ kubectl get deploy,cronjob -A -o yaml | blindspots audit --scanner trivy -
+prod/Deployment/agent: privileged
+    trivy cannot read this file, but it finds the risk after normalizing
+prod/CronJob/backup: privileged
+    trivy cannot read this file, but it finds the risk after normalizing
+1 file with Pods, 2 risks, 2 hidden from trivy
+
+$ helm template . | blindspots audit --scanner trivy -
+$ blindspots audit --scanner trivy k8s/
+```
+
+`audit` runs the scanner that you have installed, on each object as it is and rewritten as a plain Pod. It lists the
+risks that show up only in the second run.
 
 `explain` needs no scanner. It looks up the form of each risk in my measurements and also says why it is missed:
 
@@ -49,13 +97,8 @@ into a pull request or into code scanning. As a GitHub Action, `explain` marks t
     scanner: trivy
 ```
 
-`normalize` prints the rewritten manifests, so that you can give them to a scanner yourself. They are only for
-scanning, so do not deploy them, and keep scanning the originals too: rules about the workload itself need them.
-
-```bash
-blindspots normalize k8s/*.yaml > view.yaml
-trivy config --exit-code 1 view.yaml
-```
+`blindspots normalize` prints the rewritten manifests, so that you can give them to a scanner yourself. They are only
+for scanning: do not deploy them, and keep scanning the originals too.
 
 ## Results
 

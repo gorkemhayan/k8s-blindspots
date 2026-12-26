@@ -58,6 +58,10 @@ ten risks only, on purpose: other rules can fire on the normalized Pod just beca
 Manifests can come from strangers, so the tool never runs or applies them. It reads YAML with the safe loader, refuses
 files whose aliases stand for more than a million values, and gives a scanner 180 seconds per object.
 
+`policy` builds the same files as the test and runs any command on them. It has no API server, so it relies on the
+confirmation of `blindspots test`, which runs for every change of this project. The rules of a policy are the matches
+of `--rules` that appear for the plain Pod with the risk and not for the hardened one.
+
 `normalize` unpacks lists, reads values as kubectl does, and turns Deployments, ReplicaSets,
 ReplicationControllers, StatefulSets, DaemonSets, Jobs and CronJobs into their Pods. Init containers become
 ordinary containers, and an annotation names the original object. Rules about init containers and about the

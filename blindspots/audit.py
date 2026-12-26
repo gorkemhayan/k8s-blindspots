@@ -1,6 +1,8 @@
 """Find the risks in your own manifests that a scanner does not report."""
 
+import functools
 import json
+import sys
 import tempfile
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -35,6 +37,21 @@ def risks_in(obj):
     return [risk.name for risk in RISKS if found and risk.present(found[1])]
 
 
+STDIN = Path("-")
+
+
+@functools.cache
+def _stdin():
+    return sys.stdin.buffer.read()
+
+
+def contents(path):
+    """(text, suffix) of a manifest, or of standard input for the path -."""
+    text = (_stdin() if path == STDIN else path.read_bytes()).decode()
+    suffix = path.suffix if path != STDIN else ".json" if text.lstrip().startswith("{") else ".yaml"
+    return text, suffix
+
+
 def manifests(paths):
     for path in map(Path, paths):
         if path.is_dir():
@@ -52,12 +69,12 @@ def audit(paths, name, scan, jobs=4):
     rules, todo, seen, unreadable = known_rules()[name], [], 0, []
     for path in manifests(paths):
         try:
-            whole = path.read_bytes().decode()
-            pieces, lines = split(whole), iter(explain(whole, path.suffix))
+            whole, suffix = contents(path)
+            pieces, lines = split(whole), iter(explain(whole, suffix))
             pods = [(obj, text) for obj, text in pieces if pod_template(obj)]
             seen += bool(pods)
             # `explain` walks the same objects and risks in the same order.
-            todo += [(path, obj, text, [(risk, next(lines)["line"]) for risk in risks])
+            todo += [(path, suffix, whole, obj, text, [(risk, next(lines)["line"]) for risk in risks])
                      for obj, text in pods if (risks := risks_in(obj))]
         except (ManifestError, UnicodeDecodeError, AttributeError, TypeError) as error:
             unreadable.append((path, str(error).splitlines()[0]))
@@ -81,13 +98,13 @@ def _ask(scan, path):
         return Report(error=f"unexpected output: {error!r}")
 
 
-def _check(path, obj, text, places, rules, scan):
+def _check(path, suffix, whole, obj, text, places, rules, scan):
     risks = [risk for risk, _ in places]
     known = [risk for risk in risks if rules.get(risk)]
     with tempfile.TemporaryDirectory() as folder:
-        written, plain = Path(folder) / f"written{path.suffix}", Path(folder) / "normalized.yaml"
+        written, plain = Path(folder) / f"written{suffix}", Path(folder) / "normalized.yaml"
         # An alias can point outside the object. Then only the whole file has the same meaning.
-        written.write_bytes(text.encode() if _same(text, obj) else path.read_bytes())
+        written.write_bytes((text if _same(text, obj) else whole).encode())
         first = _ask(scan, written) if known else Report()
         silent = [risk for risk in known if not set(rules[risk]) & first.rules]
         plain.write_text(dump([scan_view(obj)]))
@@ -102,8 +119,9 @@ def _check(path, obj, text, places, rules, scan):
             return UNREAD if first.error else HIDDEN
         return FAILED if second.error else SILENT
 
-    name = f"{obj['kind']}/{(obj.get('metadata') or {}).get('name', 'unnamed')}"
+    about = obj.get("metadata") or {}
+    name = f"{obj['kind']}/{about.get('name', 'unnamed')}"
     return [
-        {"file": str(path), "line": line, "object": name, "risk": risk, "result": result(risk), "error": first.error or second.error}
+        {"file": str(path), "line": line, "object": name, "namespace": about.get("namespace"), "risk": risk, "result": result(risk), "error": first.error or second.error}
         for risk, line in places
     ]

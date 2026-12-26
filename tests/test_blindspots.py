@@ -150,7 +150,7 @@ def test_audit_finds_a_hidden_risk(run_audit):
 def test_audit_is_quiet_when_every_risk_is_reported(run_audit):
     code, out, err = run_audit(pod_only_scanner, pod=risky("pod"), chart="kind: Pod\nspec: {{ .Values.spec }}\n")
     assert code == 0
-    assert out == "1 files with Pods, 1 risks, 0 hidden from kubesec\n"
+    assert out == "1 file with Pods, 1 risk, 0 hidden from kubesec\n"
     assert "chart.yaml" in err
 
 
@@ -169,7 +169,7 @@ def test_an_object_with_an_alias_from_outside_is_scanned_with_its_file(run_audit
     )
     code, out, _ = run_audit(pod_only_scanner, shared=shared)
     assert code == 0
-    assert "1 risks, 0 hidden" in out
+    assert "1 risk, 0 hidden" in out
 
 
 def test_audit_tells_an_unreadable_form_from_a_silent_rule(run_audit):

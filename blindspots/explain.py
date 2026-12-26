@@ -173,6 +173,7 @@ def explain(text, suffix=".yaml"):
             line = places[0].start_mark.line + 1 if places else node.start_mark.line + 1
             rows.append({
                 "object": f"{obj['kind']}/{(obj.get('metadata') or {}).get('name', 'unnamed')}",
+                "namespace": (obj.get("metadata") or {}).get("namespace"),
                 "risk": risk.name, "line": line, "scanners": scanners,
             })
     return rows

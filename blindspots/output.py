@@ -23,7 +23,11 @@ def _escape(text, value=False):
 
 def text(findings):
     for f in findings:
-        yield f"{f['file']}:{f['line']}: {f['risk']} in {f['object']}"
+        if str(f["file"]) == "-":
+            # The lines of a pipe are gone, so the name has to be enough to find the object.
+            yield f"{f['namespace'] + '/' if f.get('namespace') else ''}{f['object']}: {f['risk']}"
+        else:
+            yield f"{f['file']}:{f['line']}: {f['risk']} in {f['object']}"
         yield from (f"    {note}" for note in f["notes"])
 
 

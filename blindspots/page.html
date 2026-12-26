@@ -87,12 +87,38 @@ select{min-height:40px;padding:4px 8px;border:1px solid #000;border-radius:0;bac
 </section>
 
 <section>
+<h2>Test your own policy</h2>
+<p>Many teams write their own rules for manifests. <a href="https://github.com/gorkemhayan/k8s-blindspots/blob/main/examples/policy/containers.rego">This Rego policy</a> denies privileged containers and mounts of the Docker socket, and it handles Pod templates too. The command line tool writes the risks in all forms, runs the policy on them, and shows what gets through.</p>
+<pre class="cmd" tabindex="0"><b>blindspots policy --rules 'privileged container|docker socket' -- conftest test -p policy {}</b>
+In a plain Pod, the policy reports 2 of the 10 risks: privileged, docker-socket.
+
+It does not report them in these forms:
+  deployment              the same Pod inside a Deployment (docker-socket)
+  replicaset              the same Pod inside a ReplicaSet (docker-socket)
+  replicationcontroller   the same Pod inside a ReplicationController (docker-socket)
+  statefulset             the same Pod inside a StatefulSet (docker-socket)
+  daemonset               the same Pod inside a DaemonSet (docker-socket)
+  job                     the same Pod inside a Job (docker-socket)
+  cronjob                 the same Pod inside a CronJob
+  init-container          the risk is in an init container (privileged)
+  native-sidecar          the risk is in an init container with restartPolicy: Always (privileged)
+  list                    wrapped in kind: List, as kubectl get -o yaml prints it
+  duplicate-in-deployment the image is written twice, inside a Deployment (docker-socket)
+  double-slash            a second slash in the host path (docker-socket)
+  dot-segment             a /./ in the host path (docker-socket)
+
+26 of 41 manifests reported. The files are in blindspots-cases/written/</pre>
+<p>It runs any command, so it works with Conftest, Kyverno or a script of your own. The official Kyverno rules, for comparison, report all ten risks in 25 of the 26 forms.</p>
+</section>
+
+<section>
 <h2>What I measured</h2>
 <p id="numbers"></p>
 <p>This is not a ranking, and a gap is not always a bug: some scanners leave out a kind of object on purpose. But a clean scan can mean that the scanner skipped the file. You can check your own files without a cluster:</p>
 <pre class="cmd" tabindex="0">pip install git+https://github.com/gorkemhayan/k8s-blindspots
 blindspots explain k8s/                # what each scanner would miss, and why
-blindspots audit --scanner trivy k8s/  # run your own scanner and list what it misses</pre>
+blindspots audit --scanner trivy k8s/  # run your own scanner and list what it misses
+kubectl get deploy -A -o yaml | blindspots audit --scanner trivy -</pre>
 <p><a href="https://github.com/gorkemhayan/k8s-blindspots">Source code, method and limits</a></p>
 </section>
 

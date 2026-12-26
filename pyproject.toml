@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "k8s-blindspots"
 version = "1.0.0"
-description = "Find risky Kubernetes settings that a scanner stops seeing when they are written differently"
+description = "Test whether a Kubernetes scanner or your own policy still sees a risk when the manifest is written differently"
 readme = "README.md"
 requires-python = ">=3.10"
 license = "MIT"
