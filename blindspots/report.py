@@ -1,6 +1,8 @@
-"""Turn the measured rows into a Markdown table and an SVG chart."""
+"""Turn the measured rows into a Markdown table, an SVG chart and a web page."""
 
+import json
 from collections import Counter
+from pathlib import Path
 
 from .measure import CAUGHT, MISSED, NOT_SCANNED
 from .rewrites import REWRITES
@@ -15,11 +17,11 @@ STYLES = {
 }
 
 
-def cells(rows):
+def cells(rows, field="verdict"):
     """{(rewrite, scanner): (caught, total, style)}"""
     counts = {}
     for row in rows:
-        counts.setdefault((row["rewrite"], row["scanner"]), Counter())[row["verdict"]] += 1
+        counts.setdefault((row["rewrite"], row["scanner"]), Counter())[row[field]] += 1
     out = {}
     for key, count in counts.items():
         total = count[CAUGHT] + count[MISSED] + count[NOT_SCANNED]
@@ -53,16 +55,16 @@ def markdown(rows, versions):
             line.append(text + (" not scanned" if style == "skip" else ""))
         lines.append("| " + " | ".join(line) + " |")
     lines += ["", "Versions: " + ", ".join(f"{n} {versions[n]}" for n in names), "", "## Every gap", "",
-              "| Scanner | Risk | Written as | Result | Rules that fire on the plain Pod |",
-              "| --- | --- | --- | --- | --- |"]
-    lines += [f"| {r['scanner']} | {r['risk']} | {r['rewrite']} | {r['verdict']} | {', '.join(r['rules'])} |"
+              "| Scanner | Risk | Written as | Result | After normalizing | Rules that fire on the plain Pod |",
+              "| --- | --- | --- | --- | --- | --- |"]
+    lines += [f"| {r['scanner']} | {r['risk']} | {r['rewrite']} | {r['verdict']} | {r['normalized']} | {', '.join(r['rules'])} |"
               for r in rows if r["verdict"] in (MISSED, NOT_SCANNED)]
     return "\n".join(lines) + "\n"
 
 
 def svg(rows):
     grid, names = cells(rows), _names(rows)
-    left, top, wide, high = 190, 84, 106, 27
+    left, top, wide, high = 176, 84, 92, 27
     width, height = left + wide * len(names) + 16, top + high * len(REWRITES) + 50
     css = ["text{font:13px -apple-system,'Segoe UI',Helvetica,Arial,sans-serif}",
            ".t{font-size:16px;font-weight:600}.h{font-weight:600}.i{fill:#1f2328}.s{fill:#59636e}"]
@@ -93,3 +95,29 @@ def svg(rows):
                    f'<text x="{x + 20}" y="{y + 12}" class="s">{label}</text>')
         x += 44 + 7 * len(label)
     return "\n".join(out + ["</svg>"]) + "\n"
+
+
+def rules(rows):
+    """{scanner: {risk: [rules]}} for `blindspots audit`."""
+    out = {}
+    for row in rows:
+        if row["rewrite"] == "pod" and row["rules"]:
+            out.setdefault(row["scanner"], {})[row["risk"]] = row["rules"]
+    return out
+
+
+def page(rows, versions, files):
+    """One HTML file that shows every test manifest next to its result."""
+    first = next((r for r in rows if r["verdict"] == MISSED), rows[0])
+    data = {
+        "versions": versions,
+        "scanners": _names(rows),
+        "rewrites": {name: info["about"] for name, info in REWRITES.items()},
+        "rows": rows,
+        "files": {f"{rewrite}--{label}": path.read_bytes().decode()
+                  for (form, rewrite, label), path in files.items() if form == "written"},
+        "start": {key: first[key] for key in ("scanner", "rewrite", "risk")},
+    }
+    # "<" is escaped so that no manifest can close the script element.
+    text = json.dumps(data, separators=(",", ":")).replace("<", "\\u003c")
+    return Path(__file__).with_name("page.html").read_text().replace("/*DATA*/null", text)

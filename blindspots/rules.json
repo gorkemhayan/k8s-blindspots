@@ -1,0 +1,204 @@
+{
+ "trivy": {
+  "privileged": [
+   "KSV-0001",
+   "KSV-0017"
+  ],
+  "privilege-escalation": [
+   "KSV-0001"
+  ],
+  "root-user": [
+   "KSV-0012",
+   "KSV-0020",
+   "KSV-0105"
+  ],
+  "cap-sys-admin": [
+   "KSV-0005",
+   "KSV-0022",
+   "KSV-0106"
+  ],
+  "seccomp-unconfined": [
+   "KSV-0030",
+   "KSV-0104"
+  ],
+  "host-port": [
+   "KSV-0024"
+  ],
+  "docker-socket": [
+   "KSV-0006",
+   "KSV-0023"
+  ],
+  "host-network": [
+   "KSV-0009"
+  ],
+  "host-pid": [
+   "KSV-0010"
+  ],
+  "host-ipc": [
+   "KSV-0008"
+  ]
+ },
+ "checkov": {
+  "privileged": [
+   "CKV_K8S_16",
+   "CKV_K8S_20"
+  ],
+  "privilege-escalation": [
+   "CKV_K8S_20"
+  ],
+  "root-user": [
+   "CKV_K8S_23",
+   "CKV_K8S_40"
+  ],
+  "cap-sys-admin": [
+   "CKV_K8S_25",
+   "CKV_K8S_39"
+  ],
+  "seccomp-unconfined": [
+   "CKV_K8S_31"
+  ],
+  "host-port": [
+   "CKV_K8S_26"
+  ],
+  "docker-socket": [
+   "CKV_K8S_27"
+  ],
+  "host-network": [
+   "CKV_K8S_19"
+  ],
+  "host-pid": [
+   "CKV_K8S_17"
+  ],
+  "host-ipc": [
+   "CKV_K8S_18"
+  ]
+ },
+ "kubescape": {
+  "privileged": [
+   "C-0016",
+   "C-0057"
+  ],
+  "privilege-escalation": [
+   "C-0016"
+  ],
+  "root-user": [
+   "C-0013"
+  ],
+  "cap-sys-admin": [
+   "C-0046",
+   "C-0057"
+  ],
+  "seccomp-unconfined": [
+   "C-0210"
+  ],
+  "host-port": [
+   "C-0044"
+  ],
+  "docker-socket": [
+   "C-0048",
+   "C-0074"
+  ],
+  "host-network": [
+   "C-0041"
+  ],
+  "host-pid": [
+   "C-0038",
+   "C-0275"
+  ],
+  "host-ipc": [
+   "C-0038",
+   "C-0276"
+  ]
+ },
+ "kube-linter": {
+  "privileged": [
+   "privilege-escalation-container",
+   "privileged-container"
+  ],
+  "privilege-escalation": [
+   "privilege-escalation-container"
+  ],
+  "root-user": [
+   "run-as-non-root"
+  ],
+  "cap-sys-admin": [
+   "privilege-escalation-container"
+  ],
+  "docker-socket": [
+   "docker-sock"
+  ],
+  "host-network": [
+   "host-network"
+  ],
+  "host-pid": [
+   "host-pid"
+  ],
+  "host-ipc": [
+   "host-ipc"
+  ]
+ },
+ "polaris": {
+  "privileged": [
+   "privilegeEscalationAllowed",
+   "runAsPrivileged"
+  ],
+  "privilege-escalation": [
+   "privilegeEscalationAllowed"
+  ],
+  "root-user": [
+   "runAsRootAllowed"
+  ],
+  "cap-sys-admin": [
+   "dangerousCapabilities"
+  ],
+  "host-port": [
+   "hostPortSet"
+  ],
+  "docker-socket": [
+   "hostPathSet"
+  ],
+  "host-network": [
+   "hostNetworkSet"
+  ],
+  "host-pid": [
+   "hostPIDSet"
+  ],
+  "host-ipc": [
+   "hostIPCSet"
+  ]
+ },
+ "kube-score": {
+  "privileged": [
+   "container-security-context-privileged"
+  ],
+  "root-user": [
+   "container-security-context-user-group-id"
+  ]
+ },
+ "kubesec": {
+  "privileged": [
+   "Privileged"
+  ],
+  "privilege-escalation": [
+   "AllowPrivilegeEscalation"
+  ],
+  "cap-sys-admin": [
+   "CapSysAdmin"
+  ],
+  "seccomp-unconfined": [
+   "SeccompUnconfined"
+  ],
+  "docker-socket": [
+   "DockerSock"
+  ],
+  "host-network": [
+   "HostNetwork"
+  ],
+  "host-pid": [
+   "HostPID"
+  ],
+  "host-ipc": [
+   "HostIPC"
+  ]
+ }
+}

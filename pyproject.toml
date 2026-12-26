@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "k8s-blindspots"
-version = "0.1.0"
+version = "1.0.0"
 description = "Find risky Kubernetes settings that a scanner stops seeing when they are written differently"
 readme = "README.md"
 requires-python = ">=3.10"
@@ -20,6 +20,9 @@ blindspots = "blindspots.__main__:main"
 
 [tool.setuptools]
 packages = ["blindspots"]
+
+[tool.setuptools.package-data]
+blindspots = ["page.html", "rules.json"]
 
 [tool.ruff]
 line-length = 120

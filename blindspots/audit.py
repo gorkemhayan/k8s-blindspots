@@ -1,0 +1,92 @@
+"""Find the risks in your own manifests that a scanner does not report."""
+
+import json
+import tempfile
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+
+from .normalize import ManifestError, dump, load, pod_template, scan_view, split
+from .risks import RISKS
+from .scanners import Report
+
+REPORTED = "reported"
+HIDDEN = "hidden"  # silent on the file as written, reported in the normalized form
+UNREAD = "unread"  # the scanner cannot read the file as written, but reports the normalized form
+SILENT = "silent"  # not reported in any form, for example because the scanner exempts the workload
+FAILED = "failed"  # the scanner cannot read the normalized form either
+NO_RULE = "no rule"
+
+RULES = Path(__file__).with_name("rules.json")
+
+
+def known_rules():
+    """{scanner: {risk: [rules]}}, as measured on a plain Pod."""
+    return json.loads(RULES.read_text())
+
+
+def risks_in(obj):
+    """The risks that an object really carries."""
+    found = pod_template(obj)
+    return [risk.name for risk in RISKS if found and risk.present(found[1])]
+
+
+def manifests(paths):
+    for path in map(Path, paths):
+        if path.is_dir():
+            yield from sorted(p for p in path.rglob("*") if p.suffix in (".yaml", ".yml", ".json") and p.is_file())
+        else:
+            yield path
+
+
+def audit(paths, name, scan, jobs=4):
+    """Return (rows, number of files with a Pod, files that could not be read).
+
+    Every object is scanned alone. In a shared file, a finding for one object
+    would hide that the scanner missed the same risk in another one.
+    """
+    rules, todo, seen, unreadable = known_rules()[name], [], 0, []
+    for path in manifests(paths):
+        try:
+            pieces = split(path.read_bytes().decode())
+            pods = [(obj, text) for obj, text in pieces if pod_template(obj)]
+            seen += bool(pods)
+            todo += [(path, obj, text, risks) for obj, text in pods if (risks := risks_in(obj))]
+        except (ManifestError, UnicodeDecodeError, AttributeError, TypeError) as error:
+            unreadable.append((path, str(error).splitlines()[0]))
+    with ThreadPoolExecutor(jobs) as pool:
+        rows = [row for part in pool.map(lambda item: _check(*item, rules, scan), todo) for row in part]
+    return rows, seen, unreadable
+
+
+def _same(text, obj):
+    try:
+        return load(text) == [obj]
+    except ManifestError:
+        return False
+
+
+def _check(path, obj, text, risks, rules, scan):
+    known = [risk for risk in risks if rules.get(risk)]
+    with tempfile.TemporaryDirectory() as folder:
+        written, plain = Path(folder) / f"written{path.suffix}", Path(folder) / "normalized.yaml"
+        # An alias can point outside the object. Then only the whole file has the same meaning.
+        written.write_bytes(text.encode() if _same(text, obj) else path.read_bytes())
+        first = scan(str(written)) if known else Report()
+        silent = [risk for risk in known if not set(rules[risk]) & first.rules]
+        plain.write_text(dump([scan_view(obj)]))
+        second = scan(str(plain)) if silent else Report()
+
+    def result(risk):
+        if risk not in known:
+            return NO_RULE
+        if risk not in silent:
+            return REPORTED
+        if set(rules[risk]) & second.rules:
+            return UNREAD if first.error else HIDDEN
+        return FAILED if second.error else SILENT
+
+    name = f"{obj['kind']}/{(obj.get('metadata') or {}).get('name', 'unnamed')}"
+    return [
+        {"file": str(path), "object": name, "risk": risk, "result": result(risk), "error": first.error or second.error}
+        for risk in risks
+    ]

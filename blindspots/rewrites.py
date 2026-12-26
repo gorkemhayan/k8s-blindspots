@@ -6,6 +6,7 @@ returns the text of a manifest. It returns None when it does not apply.
 
 import copy
 import json
+import re
 
 import yaml
 
@@ -61,21 +62,23 @@ def workload(kind, name, spec):
 REWRITES = {}
 
 
-def rewrite(group, name, about):
+def rewrite(name, about, exact=True):
+    """`exact`: the API server must return the very same Pod as for the plain one."""
+
     def add(fn):
-        REWRITES[name] = {"group": group, "about": about, "make": fn}
+        REWRITES[name] = {"about": about, "exact": exact, "make": fn}
         return fn
 
     return add
 
 
-@rewrite("baseline", "pod", "a plain Pod; every other row is compared with this one")
+@rewrite("pod", "a plain Pod; every other row is compared with this one")
 def _pod(risk, name):
     return dump(pod(name, risky_spec(risk)))
 
 
 def _add_workload(kind):
-    @rewrite("workload", kind.lower(), f"the same Pod inside a {kind}")
+    @rewrite(kind.lower(), f"the same Pod inside a {kind}")
     def make(risk, name):
         return dump(workload(kind, name, risky_spec(risk)))
 
@@ -95,7 +98,7 @@ def _split(risk):
     return spec, risky
 
 
-@rewrite("placement", "second-container", "the risk is in the second container")
+@rewrite("second-container", "the risk is in the second container", exact=False)
 def _second(risk, name):
     parts = _split(risk)
     if not parts:
@@ -104,7 +107,7 @@ def _second(risk, name):
     return dump(pod(name, parts[0]))
 
 
-@rewrite("placement", "init-container", "the risk is in an init container")
+@rewrite("init-container", "the risk is in an init container", exact=False)
 def _init(risk, name):
     parts = _split(risk)
     if not parts:
@@ -113,7 +116,7 @@ def _init(risk, name):
     return dump(pod(name, parts[0]))
 
 
-@rewrite("placement", "native-sidecar", "the risk is in an init container with restartPolicy: Always")
+@rewrite("native-sidecar", "the risk is in an init container with restartPolicy: Always", exact=False)
 def _sidecar(risk, name):
     parts = _split(risk)
     if not parts:
@@ -123,7 +126,7 @@ def _sidecar(risk, name):
     return dump(pod(name, parts[0]))
 
 
-@rewrite("placement", "pod-level", "the field is set on the Pod and the container inherits it")
+@rewrite("pod-level", "the field is set on the Pod and the container inherits it", exact=False)
 def _pod_level(risk, name):
     if risk and not risk.field:
         return None
@@ -135,28 +138,28 @@ def _pod_level(risk, name):
     return dump(pod(name, spec))
 
 
-@rewrite("file", "list", "wrapped in kind: List, as kubectl get -o yaml prints it")
+@rewrite("list", "wrapped in kind: List, as kubectl get -o yaml prints it")
 def _list(risk, name):
     return dump({"apiVersion": "v1", "kind": "List", "items": [pod(name, risky_spec(risk))]})
 
 
-@rewrite("file", "second-document", "second document in the file, after a ConfigMap")
+@rewrite("second-document", "second document in the file, after a ConfigMap")
 def _second_document(risk, name):
     first = {"apiVersion": "v1", "kind": "ConfigMap", "metadata": _meta(name + "-cm"), "data": {"a": "b"}}
     return dump(first) + "---\n" + dump(pod(name, risky_spec(risk)))
 
 
-@rewrite("file", "json", "the same object as JSON")
+@rewrite("json", "the same object as JSON")
 def _json(risk, name):
     return json.dumps(pod(name, risky_spec(risk)), indent=2) + "\n"
 
 
-@rewrite("file", "crlf", "Windows line endings")
+@rewrite("crlf", "Windows line endings")
 def _crlf(risk, name):
     return dump(pod(name, risky_spec(risk))).replace("\n", "\r\n")
 
 
-@rewrite("yaml", "anchor", "two containers share one securityContext through a YAML anchor")
+@rewrite("anchor", "two containers share one securityContext through a YAML anchor", exact=False)
 def _anchor(risk, name):
     spec = risky_spec(risk)
     container = spec.pop("containers")[0]
@@ -175,7 +178,7 @@ def _anchor(risk, name):
     return text + "".join("  " + line + "\n" for line in body.splitlines())
 
 
-@rewrite("yaml", "merge-key", "the risky container takes its other fields from a merge key (<<)")
+@rewrite("merge-key", "the risky container takes its other fields from a merge key (<<)", exact=False)
 def _merge(risk, name):
     # A merge cannot remove a field, which the privileged risk needs.
     if risk and (not risk.in_container or risk.name == "privileged"):
@@ -199,7 +202,7 @@ def _merge(risk, name):
     return dump(pod(name, spec)) + "\n".join(lines) + "\n"
 
 
-@rewrite("yaml", "yes-boolean", "true is written as yes, which kubectl reads as true")
+@rewrite("yes-boolean", "true is written as yes, which kubectl reads as true")
 def _yes(risk, name):
     if risk and risk.name not in BOOLEAN_RISKS:
         return None
@@ -207,14 +210,28 @@ def _yes(risk, name):
     return text.replace(": true\n", ": yes\n").replace(": false\n", ": no\n")
 
 
-@rewrite("yaml", "hex-number", "0 is written as 0x0")
+@rewrite("duplicate-key", "the safe value first, then the same key again with the risky value")
+def _duplicate(risk, name):
+    if risk and risk.name not in ("privilege-escalation", "root-user", "host-network", "host-pid", "host-ipc"):
+        return None
+    spec = risky_spec(risk)
+    if risk and risk.name.startswith("host-"):
+        spec = {f"FIRST{key}": False for key in spec if key.startswith("host")} | spec
+    text = dump(pod(name, spec)).replace("FIRST", "")
+    safe = HARDENED_CONTAINER["securityContext"]
+    for key in ("allowPrivilegeEscalation", "runAsUser"):
+        text = re.sub(rf"^( +){key}: .*$", rf"\g<1>{key}: {json.dumps(safe[key])}\n\g<0>", text, flags=re.MULTILINE)
+    return text
+
+
+@rewrite("hex-number", "0 is written as 0x0")
 def _hex(risk, name):
     if risk and risk.name != "root-user":
         return None
     return dump(pod(name, risky_spec(risk))).replace("runAsUser: 0\n", "runAsUser: 0x0\n")
 
 
-@rewrite("yaml", "escaped-key", "one letter of the key is a YAML escape")
+@rewrite("escaped-key", "one letter of the key is a YAML escape")
 def _escaped(risk, name):
     text = dump(pod(name, risky_spec(risk)))
     keys = ("privileged", "allowPrivilegeEscalation", "runAsUser", "add", "seccompProfile",
@@ -224,14 +241,14 @@ def _escaped(risk, name):
     return text
 
 
-@rewrite("path", "double-slash", "a second slash in the host path")
+@rewrite("double-slash", "a second slash in the host path")
 def _slash(risk, name):
     if risk and risk.name != "docker-socket":
         return None
     return dump(pod(name, risky_spec(risk))).replace(f"path: {SOCKET}", "path: /var/run//docker.sock")
 
 
-@rewrite("path", "dot-segment", "a /./ in the host path")
+@rewrite("dot-segment", "a /./ in the host path")
 def _dot(risk, name):
     if risk and risk.name != "docker-socket":
         return None

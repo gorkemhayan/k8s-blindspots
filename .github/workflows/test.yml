@@ -19,6 +19,7 @@ jobs:
       - run: pip install -e '.[dev]'
       - run: ruff check .
       - run: pytest -q
+      - run: git ls-files "scripts/*.sh" | xargs shellcheck
   measure:
     runs-on: ubuntu-latest
     steps:
@@ -31,7 +32,8 @@ jobs:
       - name: Compare the scanners with the API server
         run: |
           export PATH="$PWD/.scanners:$PATH"
-          blindspots --kubectl "$(scripts/api-server.sh)" --out results
+          export KUBESCAPE_POLICIES="$PWD/.scanners/policies"
+          blindspots test --kubectl "$(scripts/api-server.sh)" --out results
           cat results/results.md >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:

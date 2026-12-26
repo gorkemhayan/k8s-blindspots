@@ -3,6 +3,13 @@
 # nothing can run. Prints the kubectl command to pass to --kubectl.
 set -euo pipefail
 
+for port in 26443 23790 23800; do
+  if (exec 3<>"/dev/tcp/127.0.0.1/$port") 2>/dev/null; then
+    echo "Port $port is in use. Is another test server still running?" >&2
+    exit 1
+  fi
+done
+
 version=${K8S_VERSION:-1.35.0}
 dir=${1:-.cluster}
 mkdir -p "$dir"
@@ -36,6 +43,7 @@ echo $! >"$dir/api-server.pid"
 
 kubectl="$dir/bin/kubectl --server=https://127.0.0.1:26443 --token=$token --insecure-skip-tls-verify"
 for _ in $(seq 60); do
+  kill -0 "$(cat "$dir/api-server.pid")" 2>/dev/null || break
   if $kubectl create namespace demo >/dev/null 2>&1; then
     echo "$kubectl"
     exit 0

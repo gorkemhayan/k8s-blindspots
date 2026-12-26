@@ -5,6 +5,7 @@ returned and says whether the risk is really there.
 """
 
 import copy
+import json
 import posixpath
 from collections.abc import Callable
 from dataclasses import dataclass
@@ -40,7 +41,12 @@ def hardened_spec():
 
 
 def _containers(spec):
-    return spec.get("initContainers", []) + spec["containers"]
+    return [*(spec.get("initContainers") or []), *(spec.get("containers") or [])]
+
+
+def _has(spec, field, value):
+    # json.dumps keeps 0 and false apart, which Python treats as equal.
+    return json.dumps(value) in [json.dumps(v) for v in _effective(spec, field)]
 
 
 def _effective(spec, field):
@@ -103,30 +109,29 @@ def _host(field):
 def _mounts_socket(spec):
     # Kubernetes keeps the path as written; the kernel ignores "//" and "/./".
     names = {
-        v["name"]
-        for v in spec.get("volumes", [])
-        if posixpath.normpath(v.get("hostPath", {}).get("path", "x")).replace("//", "/")
-        == SOCKET
+        v.get("name")
+        for v in spec.get("volumes") or []
+        if posixpath.normpath((v.get("hostPath") or {}).get("path") or "x").replace("//", "/") == SOCKET
     }
     return any(
-        m["name"] in names for c in _containers(spec) for m in c.get("volumeMounts", [])
+        m.get("name") in names for c in _containers(spec) for m in c.get("volumeMounts") or []
     )
 
 
 RISKS = [
-    Risk("privileged", _privileged, lambda s: True in _effective(s, "privileged"), True),
+    Risk("privileged", _privileged, lambda s: _has(s, "privileged", True), True),
     Risk(
         "privilege-escalation",
         _escalation,
-        lambda s: True in _effective(s, "allowPrivilegeEscalation"),
+        lambda s: _has(s, "allowPrivilegeEscalation", True),
         True,
     ),
-    Risk("root-user", _root, lambda s: 0 in _effective(s, "runAsUser"), True, "runAsUser"),
+    Risk("root-user", _root, lambda s: _has(s, "runAsUser", 0), True, "runAsUser"),
     Risk(
         "cap-sys-admin",
         _sys_admin,
         lambda s: any(
-            "SYS_ADMIN" in ((c.get("securityContext") or {}).get("capabilities") or {}).get("add", [])
+            "SYS_ADMIN" in (((c.get("securityContext") or {}).get("capabilities") or {}).get("add") or [])
             for c in _containers(s)
         ),
         True,
@@ -134,14 +139,14 @@ RISKS = [
     Risk(
         "seccomp-unconfined",
         _seccomp,
-        lambda s: {"type": "Unconfined"} in _effective(s, "seccompProfile"),
+        lambda s: _has(s, "seccompProfile", {"type": "Unconfined"}),
         True,
         "seccompProfile",
     ),
     Risk(
         "host-port",
         _host_port,
-        lambda s: any(p.get("hostPort") for c in _containers(s) for p in c.get("ports", [])),
+        lambda s: any(p.get("hostPort") for c in _containers(s) for p in c.get("ports") or []),
         True,
     ),
     Risk("docker-socket", _docker_socket, _mounts_socket, True),

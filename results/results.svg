@@ -1,268 +1,377 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="736" height="755" viewBox="0 0 736 755" role="img" aria-label="Risks caught by each scanner for each way of writing them">
+<svg xmlns="http://www.w3.org/2000/svg" width="836" height="782" viewBox="0 0 836 782" role="img" aria-label="Risks caught by each scanner for each way of writing them">
 <style>text{font:13px -apple-system,'Segoe UI',Helvetica,Arial,sans-serif}.t{font-size:16px;font-weight:600}.h{font-weight:600}.i{fill:#1f2328}.s{fill:#59636e}.b-all{fill:#d7eee6}.f-all{fill:#0b4a38}.b-some{fill:#fbe3b5}.f-some{fill:#5c3a00}.b-none{fill:#c2362f}.f-none{fill:#ffffff}.b-skip{fill:#4a4f5c}.f-skip{fill:#ffffff}.b-empty{fill:#eceef1}.f-empty{fill:#59606b}@media(prefers-color-scheme:dark){.i{fill:#f0f6fc}.s{fill:#9198a1}.b-all{fill:#12392e}.f-all{fill:#a5e0cb}.b-some{fill:#4d3508}.f-some{fill:#f6d48c}.b-none{fill:#c2362f}.f-none{fill:#ffffff}.b-skip{fill:#6a7080}.f-skip{fill:#ffffff}.b-empty{fill:#22262d}.f-empty{fill:#9aa2ae}}</style>
 <text x="8" y="24" class="t i">Same risk, written differently: does the scanner still see it?</text>
 <text x="8" y="44" class="s">risks caught / risks the scanner catches in a plain Pod</text>
-<text x="241" y="74" text-anchor="middle" class="h i">trivy</text>
-<text x="347" y="74" text-anchor="middle" class="h i">checkov</text>
-<text x="453" y="74" text-anchor="middle" class="h i">kube-linter</text>
-<text x="559" y="74" text-anchor="middle" class="h i">kube-score</text>
-<text x="665" y="74" text-anchor="middle" class="h i">kubesec</text>
-<text x="178" y="101" text-anchor="end" class="i">pod</text>
-<rect x="190" y="84" width="102" height="23" rx="4" class="b-all"/>
-<text x="241" y="100" text-anchor="middle" class="f-all">10/10</text>
-<rect x="296" y="84" width="102" height="23" rx="4" class="b-all"/>
-<text x="347" y="100" text-anchor="middle" class="f-all">10/10</text>
-<rect x="402" y="84" width="102" height="23" rx="4" class="b-all"/>
-<text x="453" y="100" text-anchor="middle" class="f-all">8/8</text>
-<rect x="508" y="84" width="102" height="23" rx="4" class="b-all"/>
-<text x="559" y="100" text-anchor="middle" class="f-all">2/2</text>
-<rect x="614" y="84" width="102" height="23" rx="4" class="b-all"/>
-<text x="665" y="100" text-anchor="middle" class="f-all">8/8</text>
-<text x="178" y="128" text-anchor="end" class="i">deployment</text>
-<rect x="190" y="111" width="102" height="23" rx="4" class="b-all"/>
-<text x="241" y="127" text-anchor="middle" class="f-all">10/10</text>
-<rect x="296" y="111" width="102" height="23" rx="4" class="b-all"/>
-<text x="347" y="127" text-anchor="middle" class="f-all">10/10</text>
-<rect x="402" y="111" width="102" height="23" rx="4" class="b-all"/>
-<text x="453" y="127" text-anchor="middle" class="f-all">8/8</text>
-<rect x="508" y="111" width="102" height="23" rx="4" class="b-all"/>
-<text x="559" y="127" text-anchor="middle" class="f-all">2/2</text>
-<rect x="614" y="111" width="102" height="23" rx="4" class="b-all"/>
-<text x="665" y="127" text-anchor="middle" class="f-all">8/8</text>
-<text x="178" y="155" text-anchor="end" class="i">replicaset</text>
-<rect x="190" y="138" width="102" height="23" rx="4" class="b-all"/>
-<text x="241" y="154" text-anchor="middle" class="f-all">10/10</text>
-<rect x="296" y="138" width="102" height="23" rx="4" class="b-all"/>
-<text x="347" y="154" text-anchor="middle" class="f-all">10/10</text>
-<rect x="402" y="138" width="102" height="23" rx="4" class="b-all"/>
-<text x="453" y="154" text-anchor="middle" class="f-all">8/8</text>
-<rect x="508" y="138" width="102" height="23" rx="4" class="b-skip"/>
-<text x="559" y="154" text-anchor="middle" class="f-skip">0/2</text>
-<rect x="614" y="138" width="102" height="23" rx="4" class="b-none"/>
-<text x="665" y="154" text-anchor="middle" class="f-none">0/8</text>
-<text x="178" y="182" text-anchor="end" class="i">replicationcontroller</text>
-<rect x="190" y="165" width="102" height="23" rx="4" class="b-all"/>
-<text x="241" y="181" text-anchor="middle" class="f-all">10/10</text>
-<rect x="296" y="165" width="102" height="23" rx="4" class="b-all"/>
-<text x="347" y="181" text-anchor="middle" class="f-all">9/9</text>
-<rect x="402" y="165" width="102" height="23" rx="4" class="b-all"/>
-<text x="453" y="181" text-anchor="middle" class="f-all">8/8</text>
-<rect x="508" y="165" width="102" height="23" rx="4" class="b-skip"/>
-<text x="559" y="181" text-anchor="middle" class="f-skip">0/2</text>
-<rect x="614" y="165" width="102" height="23" rx="4" class="b-skip"/>
-<text x="665" y="181" text-anchor="middle" class="f-skip">0/8</text>
-<text x="178" y="209" text-anchor="end" class="i">statefulset</text>
-<rect x="190" y="192" width="102" height="23" rx="4" class="b-all"/>
-<text x="241" y="208" text-anchor="middle" class="f-all">10/10</text>
-<rect x="296" y="192" width="102" height="23" rx="4" class="b-all"/>
-<text x="347" y="208" text-anchor="middle" class="f-all">10/10</text>
-<rect x="402" y="192" width="102" height="23" rx="4" class="b-all"/>
-<text x="453" y="208" text-anchor="middle" class="f-all">8/8</text>
-<rect x="508" y="192" width="102" height="23" rx="4" class="b-all"/>
-<text x="559" y="208" text-anchor="middle" class="f-all">2/2</text>
-<rect x="614" y="192" width="102" height="23" rx="4" class="b-all"/>
-<text x="665" y="208" text-anchor="middle" class="f-all">8/8</text>
-<text x="178" y="236" text-anchor="end" class="i">daemonset</text>
-<rect x="190" y="219" width="102" height="23" rx="4" class="b-all"/>
-<text x="241" y="235" text-anchor="middle" class="f-all">10/10</text>
-<rect x="296" y="219" width="102" height="23" rx="4" class="b-all"/>
-<text x="347" y="235" text-anchor="middle" class="f-all">10/10</text>
-<rect x="402" y="219" width="102" height="23" rx="4" class="b-all"/>
-<text x="453" y="235" text-anchor="middle" class="f-all">8/8</text>
-<rect x="508" y="219" width="102" height="23" rx="4" class="b-all"/>
-<text x="559" y="235" text-anchor="middle" class="f-all">2/2</text>
-<rect x="614" y="219" width="102" height="23" rx="4" class="b-all"/>
-<text x="665" y="235" text-anchor="middle" class="f-all">8/8</text>
-<text x="178" y="263" text-anchor="end" class="i">job</text>
-<rect x="190" y="246" width="102" height="23" rx="4" class="b-all"/>
-<text x="241" y="262" text-anchor="middle" class="f-all">10/10</text>
-<rect x="296" y="246" width="102" height="23" rx="4" class="b-all"/>
-<text x="347" y="262" text-anchor="middle" class="f-all">10/10</text>
-<rect x="402" y="246" width="102" height="23" rx="4" class="b-all"/>
-<text x="453" y="262" text-anchor="middle" class="f-all">8/8</text>
-<rect x="508" y="246" width="102" height="23" rx="4" class="b-all"/>
-<text x="559" y="262" text-anchor="middle" class="f-all">2/2</text>
-<rect x="614" y="246" width="102" height="23" rx="4" class="b-none"/>
-<text x="665" y="262" text-anchor="middle" class="f-none">0/8</text>
-<text x="178" y="290" text-anchor="end" class="i">cronjob</text>
-<rect x="190" y="273" width="102" height="23" rx="4" class="b-all"/>
-<text x="241" y="289" text-anchor="middle" class="f-all">10/10</text>
-<rect x="296" y="273" width="102" height="23" rx="4" class="b-all"/>
-<text x="347" y="289" text-anchor="middle" class="f-all">9/9</text>
-<rect x="402" y="273" width="102" height="23" rx="4" class="b-all"/>
-<text x="453" y="289" text-anchor="middle" class="f-all">8/8</text>
-<rect x="508" y="273" width="102" height="23" rx="4" class="b-all"/>
-<text x="559" y="289" text-anchor="middle" class="f-all">2/2</text>
-<rect x="614" y="273" width="102" height="23" rx="4" class="b-none"/>
-<text x="665" y="289" text-anchor="middle" class="f-none">0/8</text>
-<text x="178" y="317" text-anchor="end" class="i">second-container</text>
-<rect x="190" y="300" width="102" height="23" rx="4" class="b-all"/>
-<text x="241" y="316" text-anchor="middle" class="f-all">7/7</text>
-<rect x="296" y="300" width="102" height="23" rx="4" class="b-all"/>
-<text x="347" y="316" text-anchor="middle" class="f-all">7/7</text>
-<rect x="402" y="300" width="102" height="23" rx="4" class="b-all"/>
-<text x="453" y="316" text-anchor="middle" class="f-all">5/5</text>
-<rect x="508" y="300" width="102" height="23" rx="4" class="b-all"/>
-<text x="559" y="316" text-anchor="middle" class="f-all">2/2</text>
-<rect x="614" y="300" width="102" height="23" rx="4" class="b-all"/>
-<text x="665" y="316" text-anchor="middle" class="f-all">5/5</text>
-<text x="178" y="344" text-anchor="end" class="i">init-container</text>
-<rect x="190" y="327" width="102" height="23" rx="4" class="b-all"/>
-<text x="241" y="343" text-anchor="middle" class="f-all">7/7</text>
-<rect x="296" y="327" width="102" height="23" rx="4" class="b-some"/>
-<text x="347" y="343" text-anchor="middle" class="f-some">5/7</text>
-<rect x="402" y="327" width="102" height="23" rx="4" class="b-all"/>
-<text x="453" y="343" text-anchor="middle" class="f-all">5/5</text>
-<rect x="508" y="327" width="102" height="23" rx="4" class="b-all"/>
-<text x="559" y="343" text-anchor="middle" class="f-all">2/2</text>
-<rect x="614" y="327" width="102" height="23" rx="4" class="b-all"/>
-<text x="665" y="343" text-anchor="middle" class="f-all">5/5</text>
-<text x="178" y="371" text-anchor="end" class="i">native-sidecar</text>
-<rect x="190" y="354" width="102" height="23" rx="4" class="b-all"/>
-<text x="241" y="370" text-anchor="middle" class="f-all">7/7</text>
-<rect x="296" y="354" width="102" height="23" rx="4" class="b-some"/>
-<text x="347" y="370" text-anchor="middle" class="f-some">5/7</text>
-<rect x="402" y="354" width="102" height="23" rx="4" class="b-all"/>
-<text x="453" y="370" text-anchor="middle" class="f-all">5/5</text>
-<rect x="508" y="354" width="102" height="23" rx="4" class="b-all"/>
-<text x="559" y="370" text-anchor="middle" class="f-all">2/2</text>
-<rect x="614" y="354" width="102" height="23" rx="4" class="b-all"/>
-<text x="665" y="370" text-anchor="middle" class="f-all">5/5</text>
-<text x="178" y="398" text-anchor="end" class="i">pod-level</text>
-<rect x="190" y="381" width="102" height="23" rx="4" class="b-all"/>
-<text x="241" y="397" text-anchor="middle" class="f-all">2/2</text>
-<rect x="296" y="381" width="102" height="23" rx="4" class="b-all"/>
-<text x="347" y="397" text-anchor="middle" class="f-all">2/2</text>
-<rect x="402" y="381" width="102" height="23" rx="4" class="b-all"/>
-<text x="453" y="397" text-anchor="middle" class="f-all">1/1</text>
-<rect x="508" y="381" width="102" height="23" rx="4" class="b-all"/>
-<text x="559" y="397" text-anchor="middle" class="f-all">1/1</text>
-<rect x="614" y="381" width="102" height="23" rx="4" class="b-all"/>
-<text x="665" y="397" text-anchor="middle" class="f-all">1/1</text>
-<text x="178" y="425" text-anchor="end" class="i">list</text>
-<rect x="190" y="408" width="102" height="23" rx="4" class="b-skip"/>
-<text x="241" y="424" text-anchor="middle" class="f-skip">0/10</text>
-<rect x="296" y="408" width="102" height="23" rx="4" class="b-all"/>
-<text x="347" y="424" text-anchor="middle" class="f-all">10/10</text>
-<rect x="402" y="408" width="102" height="23" rx="4" class="b-all"/>
-<text x="453" y="424" text-anchor="middle" class="f-all">8/8</text>
-<rect x="508" y="408" width="102" height="23" rx="4" class="b-all"/>
-<text x="559" y="424" text-anchor="middle" class="f-all">2/2</text>
-<rect x="614" y="408" width="102" height="23" rx="4" class="b-skip"/>
-<text x="665" y="424" text-anchor="middle" class="f-skip">0/8</text>
-<text x="178" y="452" text-anchor="end" class="i">second-document</text>
-<rect x="190" y="435" width="102" height="23" rx="4" class="b-all"/>
-<text x="241" y="451" text-anchor="middle" class="f-all">10/10</text>
-<rect x="296" y="435" width="102" height="23" rx="4" class="b-all"/>
-<text x="347" y="451" text-anchor="middle" class="f-all">10/10</text>
-<rect x="402" y="435" width="102" height="23" rx="4" class="b-all"/>
-<text x="453" y="451" text-anchor="middle" class="f-all">8/8</text>
-<rect x="508" y="435" width="102" height="23" rx="4" class="b-all"/>
-<text x="559" y="451" text-anchor="middle" class="f-all">2/2</text>
-<rect x="614" y="435" width="102" height="23" rx="4" class="b-all"/>
-<text x="665" y="451" text-anchor="middle" class="f-all">8/8</text>
-<text x="178" y="479" text-anchor="end" class="i">json</text>
-<rect x="190" y="462" width="102" height="23" rx="4" class="b-all"/>
-<text x="241" y="478" text-anchor="middle" class="f-all">10/10</text>
-<rect x="296" y="462" width="102" height="23" rx="4" class="b-all"/>
-<text x="347" y="478" text-anchor="middle" class="f-all">10/10</text>
-<rect x="402" y="462" width="102" height="23" rx="4" class="b-all"/>
-<text x="453" y="478" text-anchor="middle" class="f-all">8/8</text>
-<rect x="508" y="462" width="102" height="23" rx="4" class="b-all"/>
-<text x="559" y="478" text-anchor="middle" class="f-all">2/2</text>
-<rect x="614" y="462" width="102" height="23" rx="4" class="b-all"/>
-<text x="665" y="478" text-anchor="middle" class="f-all">8/8</text>
-<text x="178" y="506" text-anchor="end" class="i">crlf</text>
-<rect x="190" y="489" width="102" height="23" rx="4" class="b-all"/>
-<text x="241" y="505" text-anchor="middle" class="f-all">10/10</text>
-<rect x="296" y="489" width="102" height="23" rx="4" class="b-all"/>
-<text x="347" y="505" text-anchor="middle" class="f-all">10/10</text>
-<rect x="402" y="489" width="102" height="23" rx="4" class="b-all"/>
-<text x="453" y="505" text-anchor="middle" class="f-all">8/8</text>
-<rect x="508" y="489" width="102" height="23" rx="4" class="b-all"/>
-<text x="559" y="505" text-anchor="middle" class="f-all">2/2</text>
-<rect x="614" y="489" width="102" height="23" rx="4" class="b-all"/>
-<text x="665" y="505" text-anchor="middle" class="f-all">8/8</text>
-<text x="178" y="533" text-anchor="end" class="i">anchor</text>
-<rect x="190" y="516" width="102" height="23" rx="4" class="b-all"/>
-<text x="241" y="532" text-anchor="middle" class="f-all">10/10</text>
-<rect x="296" y="516" width="102" height="23" rx="4" class="b-all"/>
-<text x="347" y="532" text-anchor="middle" class="f-all">10/10</text>
-<rect x="402" y="516" width="102" height="23" rx="4" class="b-all"/>
-<text x="453" y="532" text-anchor="middle" class="f-all">8/8</text>
-<rect x="508" y="516" width="102" height="23" rx="4" class="b-all"/>
-<text x="559" y="532" text-anchor="middle" class="f-all">2/2</text>
-<rect x="614" y="516" width="102" height="23" rx="4" class="b-all"/>
-<text x="665" y="532" text-anchor="middle" class="f-all">8/8</text>
-<text x="178" y="560" text-anchor="end" class="i">merge-key</text>
-<rect x="190" y="543" width="102" height="23" rx="4" class="b-all"/>
-<text x="241" y="559" text-anchor="middle" class="f-all">4/4</text>
-<rect x="296" y="543" width="102" height="23" rx="4" class="b-all"/>
-<text x="347" y="559" text-anchor="middle" class="f-all">6/6</text>
-<rect x="402" y="543" width="102" height="23" rx="4" class="b-all"/>
-<text x="453" y="559" text-anchor="middle" class="f-all">4/4</text>
-<rect x="508" y="543" width="102" height="23" rx="4" class="b-all"/>
-<text x="559" y="559" text-anchor="middle" class="f-all">1/1</text>
-<rect x="614" y="543" width="102" height="23" rx="4" class="b-all"/>
-<text x="665" y="559" text-anchor="middle" class="f-all">4/4</text>
-<text x="178" y="587" text-anchor="end" class="i">yes-boolean</text>
-<rect x="190" y="570" width="102" height="23" rx="4" class="b-none"/>
-<text x="241" y="586" text-anchor="middle" class="f-none">0/4</text>
-<rect x="296" y="570" width="102" height="23" rx="4" class="b-all"/>
-<text x="347" y="586" text-anchor="middle" class="f-all">5/5</text>
-<rect x="402" y="570" width="102" height="23" rx="4" class="b-all"/>
-<text x="453" y="586" text-anchor="middle" class="f-all">5/5</text>
-<rect x="508" y="570" width="102" height="23" rx="4" class="b-all"/>
-<text x="559" y="586" text-anchor="middle" class="f-all">1/1</text>
-<rect x="614" y="570" width="102" height="23" rx="4" class="b-all"/>
-<text x="665" y="586" text-anchor="middle" class="f-all">5/5</text>
-<text x="178" y="614" text-anchor="end" class="i">hex-number</text>
-<rect x="190" y="597" width="102" height="23" rx="4" class="b-skip"/>
-<text x="241" y="613" text-anchor="middle" class="f-skip">0/1</text>
-<rect x="296" y="597" width="102" height="23" rx="4" class="b-all"/>
-<text x="347" y="613" text-anchor="middle" class="f-all">1/1</text>
-<rect x="402" y="597" width="102" height="23" rx="4" class="b-all"/>
-<text x="453" y="613" text-anchor="middle" class="f-all">1/1</text>
-<rect x="508" y="597" width="102" height="23" rx="4" class="b-all"/>
-<text x="559" y="613" text-anchor="middle" class="f-all">1/1</text>
-<rect x="614" y="597" width="102" height="23" rx="4" class="b-empty"/>
-<text x="665" y="613" text-anchor="middle" class="f-empty">–</text>
-<text x="178" y="641" text-anchor="end" class="i">escaped-key</text>
-<rect x="190" y="624" width="102" height="23" rx="4" class="b-all"/>
-<text x="241" y="640" text-anchor="middle" class="f-all">10/10</text>
-<rect x="296" y="624" width="102" height="23" rx="4" class="b-all"/>
-<text x="347" y="640" text-anchor="middle" class="f-all">10/10</text>
-<rect x="402" y="624" width="102" height="23" rx="4" class="b-all"/>
-<text x="453" y="640" text-anchor="middle" class="f-all">8/8</text>
-<rect x="508" y="624" width="102" height="23" rx="4" class="b-all"/>
-<text x="559" y="640" text-anchor="middle" class="f-all">2/2</text>
-<rect x="614" y="624" width="102" height="23" rx="4" class="b-all"/>
-<text x="665" y="640" text-anchor="middle" class="f-all">8/8</text>
-<text x="178" y="668" text-anchor="end" class="i">double-slash</text>
-<rect x="190" y="651" width="102" height="23" rx="4" class="b-all"/>
-<text x="241" y="667" text-anchor="middle" class="f-all">1/1</text>
-<rect x="296" y="651" width="102" height="23" rx="4" class="b-none"/>
-<text x="347" y="667" text-anchor="middle" class="f-none">0/1</text>
-<rect x="402" y="651" width="102" height="23" rx="4" class="b-all"/>
-<text x="453" y="667" text-anchor="middle" class="f-all">1/1</text>
-<rect x="508" y="651" width="102" height="23" rx="4" class="b-empty"/>
-<text x="559" y="667" text-anchor="middle" class="f-empty">–</text>
-<rect x="614" y="651" width="102" height="23" rx="4" class="b-none"/>
-<text x="665" y="667" text-anchor="middle" class="f-none">0/1</text>
-<text x="178" y="695" text-anchor="end" class="i">dot-segment</text>
-<rect x="190" y="678" width="102" height="23" rx="4" class="b-all"/>
-<text x="241" y="694" text-anchor="middle" class="f-all">1/1</text>
-<rect x="296" y="678" width="102" height="23" rx="4" class="b-none"/>
-<text x="347" y="694" text-anchor="middle" class="f-none">0/1</text>
-<rect x="402" y="678" width="102" height="23" rx="4" class="b-all"/>
-<text x="453" y="694" text-anchor="middle" class="f-all">1/1</text>
-<rect x="508" y="678" width="102" height="23" rx="4" class="b-empty"/>
-<text x="559" y="694" text-anchor="middle" class="f-empty">–</text>
-<rect x="614" y="678" width="102" height="23" rx="4" class="b-none"/>
-<text x="665" y="694" text-anchor="middle" class="f-none">0/1</text>
-<rect x="8" y="725" width="14" height="14" rx="3" class="b-all"/><text x="28" y="737" class="s">all caught</text>
-<rect x="122" y="725" width="14" height="14" rx="3" class="b-some"/><text x="142" y="737" class="s">some missed</text>
-<rect x="243" y="725" width="14" height="14" rx="3" class="b-none"/><text x="263" y="737" class="s">all missed</text>
-<rect x="357" y="725" width="14" height="14" rx="3" class="b-skip"/><text x="377" y="737" class="s">not scanned</text>
-<rect x="478" y="725" width="14" height="14" rx="3" class="b-empty"/><text x="498" y="737" class="s">no matching rule</text>
+<text x="220" y="74" text-anchor="middle" class="h i">trivy</text>
+<text x="312" y="74" text-anchor="middle" class="h i">checkov</text>
+<text x="404" y="74" text-anchor="middle" class="h i">kubescape</text>
+<text x="496" y="74" text-anchor="middle" class="h i">kube-linter</text>
+<text x="588" y="74" text-anchor="middle" class="h i">polaris</text>
+<text x="680" y="74" text-anchor="middle" class="h i">kube-score</text>
+<text x="772" y="74" text-anchor="middle" class="h i">kubesec</text>
+<text x="164" y="101" text-anchor="end" class="i">pod</text>
+<rect x="176" y="84" width="88" height="23" rx="4" class="b-all"/>
+<text x="220" y="100" text-anchor="middle" class="f-all">10/10</text>
+<rect x="268" y="84" width="88" height="23" rx="4" class="b-all"/>
+<text x="312" y="100" text-anchor="middle" class="f-all">10/10</text>
+<rect x="360" y="84" width="88" height="23" rx="4" class="b-all"/>
+<text x="404" y="100" text-anchor="middle" class="f-all">10/10</text>
+<rect x="452" y="84" width="88" height="23" rx="4" class="b-all"/>
+<text x="496" y="100" text-anchor="middle" class="f-all">8/8</text>
+<rect x="544" y="84" width="88" height="23" rx="4" class="b-all"/>
+<text x="588" y="100" text-anchor="middle" class="f-all">9/9</text>
+<rect x="636" y="84" width="88" height="23" rx="4" class="b-all"/>
+<text x="680" y="100" text-anchor="middle" class="f-all">2/2</text>
+<rect x="728" y="84" width="88" height="23" rx="4" class="b-all"/>
+<text x="772" y="100" text-anchor="middle" class="f-all">8/8</text>
+<text x="164" y="128" text-anchor="end" class="i">deployment</text>
+<rect x="176" y="111" width="88" height="23" rx="4" class="b-all"/>
+<text x="220" y="127" text-anchor="middle" class="f-all">10/10</text>
+<rect x="268" y="111" width="88" height="23" rx="4" class="b-all"/>
+<text x="312" y="127" text-anchor="middle" class="f-all">10/10</text>
+<rect x="360" y="111" width="88" height="23" rx="4" class="b-all"/>
+<text x="404" y="127" text-anchor="middle" class="f-all">10/10</text>
+<rect x="452" y="111" width="88" height="23" rx="4" class="b-all"/>
+<text x="496" y="127" text-anchor="middle" class="f-all">8/8</text>
+<rect x="544" y="111" width="88" height="23" rx="4" class="b-all"/>
+<text x="588" y="127" text-anchor="middle" class="f-all">9/9</text>
+<rect x="636" y="111" width="88" height="23" rx="4" class="b-all"/>
+<text x="680" y="127" text-anchor="middle" class="f-all">2/2</text>
+<rect x="728" y="111" width="88" height="23" rx="4" class="b-all"/>
+<text x="772" y="127" text-anchor="middle" class="f-all">8/8</text>
+<text x="164" y="155" text-anchor="end" class="i">replicaset</text>
+<rect x="176" y="138" width="88" height="23" rx="4" class="b-all"/>
+<text x="220" y="154" text-anchor="middle" class="f-all">10/10</text>
+<rect x="268" y="138" width="88" height="23" rx="4" class="b-all"/>
+<text x="312" y="154" text-anchor="middle" class="f-all">10/10</text>
+<rect x="360" y="138" width="88" height="23" rx="4" class="b-all"/>
+<text x="404" y="154" text-anchor="middle" class="f-all">10/10</text>
+<rect x="452" y="138" width="88" height="23" rx="4" class="b-all"/>
+<text x="496" y="154" text-anchor="middle" class="f-all">8/8</text>
+<rect x="544" y="138" width="88" height="23" rx="4" class="b-all"/>
+<text x="588" y="154" text-anchor="middle" class="f-all">9/9</text>
+<rect x="636" y="138" width="88" height="23" rx="4" class="b-skip"/>
+<text x="680" y="154" text-anchor="middle" class="f-skip">0/2</text>
+<rect x="728" y="138" width="88" height="23" rx="4" class="b-none"/>
+<text x="772" y="154" text-anchor="middle" class="f-none">0/8</text>
+<text x="164" y="182" text-anchor="end" class="i">replicationcontroller</text>
+<rect x="176" y="165" width="88" height="23" rx="4" class="b-all"/>
+<text x="220" y="181" text-anchor="middle" class="f-all">10/10</text>
+<rect x="268" y="165" width="88" height="23" rx="4" class="b-all"/>
+<text x="312" y="181" text-anchor="middle" class="f-all">9/9</text>
+<rect x="360" y="165" width="88" height="23" rx="4" class="b-none"/>
+<text x="404" y="181" text-anchor="middle" class="f-none">0/10</text>
+<rect x="452" y="165" width="88" height="23" rx="4" class="b-all"/>
+<text x="496" y="181" text-anchor="middle" class="f-all">8/8</text>
+<rect x="544" y="165" width="88" height="23" rx="4" class="b-all"/>
+<text x="588" y="181" text-anchor="middle" class="f-all">9/9</text>
+<rect x="636" y="165" width="88" height="23" rx="4" class="b-skip"/>
+<text x="680" y="181" text-anchor="middle" class="f-skip">0/2</text>
+<rect x="728" y="165" width="88" height="23" rx="4" class="b-skip"/>
+<text x="772" y="181" text-anchor="middle" class="f-skip">0/8</text>
+<text x="164" y="209" text-anchor="end" class="i">statefulset</text>
+<rect x="176" y="192" width="88" height="23" rx="4" class="b-all"/>
+<text x="220" y="208" text-anchor="middle" class="f-all">10/10</text>
+<rect x="268" y="192" width="88" height="23" rx="4" class="b-all"/>
+<text x="312" y="208" text-anchor="middle" class="f-all">10/10</text>
+<rect x="360" y="192" width="88" height="23" rx="4" class="b-all"/>
+<text x="404" y="208" text-anchor="middle" class="f-all">10/10</text>
+<rect x="452" y="192" width="88" height="23" rx="4" class="b-all"/>
+<text x="496" y="208" text-anchor="middle" class="f-all">8/8</text>
+<rect x="544" y="192" width="88" height="23" rx="4" class="b-all"/>
+<text x="588" y="208" text-anchor="middle" class="f-all">9/9</text>
+<rect x="636" y="192" width="88" height="23" rx="4" class="b-all"/>
+<text x="680" y="208" text-anchor="middle" class="f-all">2/2</text>
+<rect x="728" y="192" width="88" height="23" rx="4" class="b-all"/>
+<text x="772" y="208" text-anchor="middle" class="f-all">8/8</text>
+<text x="164" y="236" text-anchor="end" class="i">daemonset</text>
+<rect x="176" y="219" width="88" height="23" rx="4" class="b-all"/>
+<text x="220" y="235" text-anchor="middle" class="f-all">10/10</text>
+<rect x="268" y="219" width="88" height="23" rx="4" class="b-all"/>
+<text x="312" y="235" text-anchor="middle" class="f-all">10/10</text>
+<rect x="360" y="219" width="88" height="23" rx="4" class="b-all"/>
+<text x="404" y="235" text-anchor="middle" class="f-all">10/10</text>
+<rect x="452" y="219" width="88" height="23" rx="4" class="b-all"/>
+<text x="496" y="235" text-anchor="middle" class="f-all">8/8</text>
+<rect x="544" y="219" width="88" height="23" rx="4" class="b-all"/>
+<text x="588" y="235" text-anchor="middle" class="f-all">9/9</text>
+<rect x="636" y="219" width="88" height="23" rx="4" class="b-all"/>
+<text x="680" y="235" text-anchor="middle" class="f-all">2/2</text>
+<rect x="728" y="219" width="88" height="23" rx="4" class="b-all"/>
+<text x="772" y="235" text-anchor="middle" class="f-all">8/8</text>
+<text x="164" y="263" text-anchor="end" class="i">job</text>
+<rect x="176" y="246" width="88" height="23" rx="4" class="b-all"/>
+<text x="220" y="262" text-anchor="middle" class="f-all">10/10</text>
+<rect x="268" y="246" width="88" height="23" rx="4" class="b-all"/>
+<text x="312" y="262" text-anchor="middle" class="f-all">10/10</text>
+<rect x="360" y="246" width="88" height="23" rx="4" class="b-all"/>
+<text x="404" y="262" text-anchor="middle" class="f-all">10/10</text>
+<rect x="452" y="246" width="88" height="23" rx="4" class="b-all"/>
+<text x="496" y="262" text-anchor="middle" class="f-all">8/8</text>
+<rect x="544" y="246" width="88" height="23" rx="4" class="b-all"/>
+<text x="588" y="262" text-anchor="middle" class="f-all">9/9</text>
+<rect x="636" y="246" width="88" height="23" rx="4" class="b-all"/>
+<text x="680" y="262" text-anchor="middle" class="f-all">2/2</text>
+<rect x="728" y="246" width="88" height="23" rx="4" class="b-none"/>
+<text x="772" y="262" text-anchor="middle" class="f-none">0/8</text>
+<text x="164" y="290" text-anchor="end" class="i">cronjob</text>
+<rect x="176" y="273" width="88" height="23" rx="4" class="b-all"/>
+<text x="220" y="289" text-anchor="middle" class="f-all">10/10</text>
+<rect x="268" y="273" width="88" height="23" rx="4" class="b-all"/>
+<text x="312" y="289" text-anchor="middle" class="f-all">9/9</text>
+<rect x="360" y="273" width="88" height="23" rx="4" class="b-all"/>
+<text x="404" y="289" text-anchor="middle" class="f-all">10/10</text>
+<rect x="452" y="273" width="88" height="23" rx="4" class="b-all"/>
+<text x="496" y="289" text-anchor="middle" class="f-all">8/8</text>
+<rect x="544" y="273" width="88" height="23" rx="4" class="b-all"/>
+<text x="588" y="289" text-anchor="middle" class="f-all">9/9</text>
+<rect x="636" y="273" width="88" height="23" rx="4" class="b-all"/>
+<text x="680" y="289" text-anchor="middle" class="f-all">2/2</text>
+<rect x="728" y="273" width="88" height="23" rx="4" class="b-none"/>
+<text x="772" y="289" text-anchor="middle" class="f-none">0/8</text>
+<text x="164" y="317" text-anchor="end" class="i">second-container</text>
+<rect x="176" y="300" width="88" height="23" rx="4" class="b-all"/>
+<text x="220" y="316" text-anchor="middle" class="f-all">7/7</text>
+<rect x="268" y="300" width="88" height="23" rx="4" class="b-all"/>
+<text x="312" y="316" text-anchor="middle" class="f-all">7/7</text>
+<rect x="360" y="300" width="88" height="23" rx="4" class="b-all"/>
+<text x="404" y="316" text-anchor="middle" class="f-all">7/7</text>
+<rect x="452" y="300" width="88" height="23" rx="4" class="b-all"/>
+<text x="496" y="316" text-anchor="middle" class="f-all">5/5</text>
+<rect x="544" y="300" width="88" height="23" rx="4" class="b-all"/>
+<text x="588" y="316" text-anchor="middle" class="f-all">6/6</text>
+<rect x="636" y="300" width="88" height="23" rx="4" class="b-all"/>
+<text x="680" y="316" text-anchor="middle" class="f-all">2/2</text>
+<rect x="728" y="300" width="88" height="23" rx="4" class="b-all"/>
+<text x="772" y="316" text-anchor="middle" class="f-all">5/5</text>
+<text x="164" y="344" text-anchor="end" class="i">init-container</text>
+<rect x="176" y="327" width="88" height="23" rx="4" class="b-all"/>
+<text x="220" y="343" text-anchor="middle" class="f-all">7/7</text>
+<rect x="268" y="327" width="88" height="23" rx="4" class="b-some"/>
+<text x="312" y="343" text-anchor="middle" class="f-some">5/7</text>
+<rect x="360" y="327" width="88" height="23" rx="4" class="b-some"/>
+<text x="404" y="343" text-anchor="middle" class="f-some">4/7</text>
+<rect x="452" y="327" width="88" height="23" rx="4" class="b-all"/>
+<text x="496" y="343" text-anchor="middle" class="f-all">5/5</text>
+<rect x="544" y="327" width="88" height="23" rx="4" class="b-all"/>
+<text x="588" y="343" text-anchor="middle" class="f-all">6/6</text>
+<rect x="636" y="327" width="88" height="23" rx="4" class="b-all"/>
+<text x="680" y="343" text-anchor="middle" class="f-all">2/2</text>
+<rect x="728" y="327" width="88" height="23" rx="4" class="b-all"/>
+<text x="772" y="343" text-anchor="middle" class="f-all">5/5</text>
+<text x="164" y="371" text-anchor="end" class="i">native-sidecar</text>
+<rect x="176" y="354" width="88" height="23" rx="4" class="b-all"/>
+<text x="220" y="370" text-anchor="middle" class="f-all">7/7</text>
+<rect x="268" y="354" width="88" height="23" rx="4" class="b-some"/>
+<text x="312" y="370" text-anchor="middle" class="f-some">5/7</text>
+<rect x="360" y="354" width="88" height="23" rx="4" class="b-some"/>
+<text x="404" y="370" text-anchor="middle" class="f-some">4/7</text>
+<rect x="452" y="354" width="88" height="23" rx="4" class="b-all"/>
+<text x="496" y="370" text-anchor="middle" class="f-all">5/5</text>
+<rect x="544" y="354" width="88" height="23" rx="4" class="b-all"/>
+<text x="588" y="370" text-anchor="middle" class="f-all">6/6</text>
+<rect x="636" y="354" width="88" height="23" rx="4" class="b-all"/>
+<text x="680" y="370" text-anchor="middle" class="f-all">2/2</text>
+<rect x="728" y="354" width="88" height="23" rx="4" class="b-all"/>
+<text x="772" y="370" text-anchor="middle" class="f-all">5/5</text>
+<text x="164" y="398" text-anchor="end" class="i">pod-level</text>
+<rect x="176" y="381" width="88" height="23" rx="4" class="b-all"/>
+<text x="220" y="397" text-anchor="middle" class="f-all">2/2</text>
+<rect x="268" y="381" width="88" height="23" rx="4" class="b-all"/>
+<text x="312" y="397" text-anchor="middle" class="f-all">2/2</text>
+<rect x="360" y="381" width="88" height="23" rx="4" class="b-all"/>
+<text x="404" y="397" text-anchor="middle" class="f-all">2/2</text>
+<rect x="452" y="381" width="88" height="23" rx="4" class="b-all"/>
+<text x="496" y="397" text-anchor="middle" class="f-all">1/1</text>
+<rect x="544" y="381" width="88" height="23" rx="4" class="b-all"/>
+<text x="588" y="397" text-anchor="middle" class="f-all">1/1</text>
+<rect x="636" y="381" width="88" height="23" rx="4" class="b-all"/>
+<text x="680" y="397" text-anchor="middle" class="f-all">1/1</text>
+<rect x="728" y="381" width="88" height="23" rx="4" class="b-all"/>
+<text x="772" y="397" text-anchor="middle" class="f-all">1/1</text>
+<text x="164" y="425" text-anchor="end" class="i">list</text>
+<rect x="176" y="408" width="88" height="23" rx="4" class="b-skip"/>
+<text x="220" y="424" text-anchor="middle" class="f-skip">0/10</text>
+<rect x="268" y="408" width="88" height="23" rx="4" class="b-all"/>
+<text x="312" y="424" text-anchor="middle" class="f-all">10/10</text>
+<rect x="360" y="408" width="88" height="23" rx="4" class="b-all"/>
+<text x="404" y="424" text-anchor="middle" class="f-all">10/10</text>
+<rect x="452" y="408" width="88" height="23" rx="4" class="b-all"/>
+<text x="496" y="424" text-anchor="middle" class="f-all">8/8</text>
+<rect x="544" y="408" width="88" height="23" rx="4" class="b-skip"/>
+<text x="588" y="424" text-anchor="middle" class="f-skip">0/9</text>
+<rect x="636" y="408" width="88" height="23" rx="4" class="b-all"/>
+<text x="680" y="424" text-anchor="middle" class="f-all">2/2</text>
+<rect x="728" y="408" width="88" height="23" rx="4" class="b-skip"/>
+<text x="772" y="424" text-anchor="middle" class="f-skip">0/8</text>
+<text x="164" y="452" text-anchor="end" class="i">second-document</text>
+<rect x="176" y="435" width="88" height="23" rx="4" class="b-all"/>
+<text x="220" y="451" text-anchor="middle" class="f-all">10/10</text>
+<rect x="268" y="435" width="88" height="23" rx="4" class="b-all"/>
+<text x="312" y="451" text-anchor="middle" class="f-all">10/10</text>
+<rect x="360" y="435" width="88" height="23" rx="4" class="b-all"/>
+<text x="404" y="451" text-anchor="middle" class="f-all">10/10</text>
+<rect x="452" y="435" width="88" height="23" rx="4" class="b-all"/>
+<text x="496" y="451" text-anchor="middle" class="f-all">8/8</text>
+<rect x="544" y="435" width="88" height="23" rx="4" class="b-all"/>
+<text x="588" y="451" text-anchor="middle" class="f-all">9/9</text>
+<rect x="636" y="435" width="88" height="23" rx="4" class="b-all"/>
+<text x="680" y="451" text-anchor="middle" class="f-all">2/2</text>
+<rect x="728" y="435" width="88" height="23" rx="4" class="b-all"/>
+<text x="772" y="451" text-anchor="middle" class="f-all">8/8</text>
+<text x="164" y="479" text-anchor="end" class="i">json</text>
+<rect x="176" y="462" width="88" height="23" rx="4" class="b-all"/>
+<text x="220" y="478" text-anchor="middle" class="f-all">10/10</text>
+<rect x="268" y="462" width="88" height="23" rx="4" class="b-all"/>
+<text x="312" y="478" text-anchor="middle" class="f-all">10/10</text>
+<rect x="360" y="462" width="88" height="23" rx="4" class="b-all"/>
+<text x="404" y="478" text-anchor="middle" class="f-all">10/10</text>
+<rect x="452" y="462" width="88" height="23" rx="4" class="b-all"/>
+<text x="496" y="478" text-anchor="middle" class="f-all">8/8</text>
+<rect x="544" y="462" width="88" height="23" rx="4" class="b-skip"/>
+<text x="588" y="478" text-anchor="middle" class="f-skip">0/9</text>
+<rect x="636" y="462" width="88" height="23" rx="4" class="b-all"/>
+<text x="680" y="478" text-anchor="middle" class="f-all">2/2</text>
+<rect x="728" y="462" width="88" height="23" rx="4" class="b-all"/>
+<text x="772" y="478" text-anchor="middle" class="f-all">8/8</text>
+<text x="164" y="506" text-anchor="end" class="i">crlf</text>
+<rect x="176" y="489" width="88" height="23" rx="4" class="b-all"/>
+<text x="220" y="505" text-anchor="middle" class="f-all">10/10</text>
+<rect x="268" y="489" width="88" height="23" rx="4" class="b-all"/>
+<text x="312" y="505" text-anchor="middle" class="f-all">10/10</text>
+<rect x="360" y="489" width="88" height="23" rx="4" class="b-all"/>
+<text x="404" y="505" text-anchor="middle" class="f-all">10/10</text>
+<rect x="452" y="489" width="88" height="23" rx="4" class="b-all"/>
+<text x="496" y="505" text-anchor="middle" class="f-all">8/8</text>
+<rect x="544" y="489" width="88" height="23" rx="4" class="b-all"/>
+<text x="588" y="505" text-anchor="middle" class="f-all">9/9</text>
+<rect x="636" y="489" width="88" height="23" rx="4" class="b-all"/>
+<text x="680" y="505" text-anchor="middle" class="f-all">2/2</text>
+<rect x="728" y="489" width="88" height="23" rx="4" class="b-all"/>
+<text x="772" y="505" text-anchor="middle" class="f-all">8/8</text>
+<text x="164" y="533" text-anchor="end" class="i">anchor</text>
+<rect x="176" y="516" width="88" height="23" rx="4" class="b-all"/>
+<text x="220" y="532" text-anchor="middle" class="f-all">10/10</text>
+<rect x="268" y="516" width="88" height="23" rx="4" class="b-all"/>
+<text x="312" y="532" text-anchor="middle" class="f-all">10/10</text>
+<rect x="360" y="516" width="88" height="23" rx="4" class="b-all"/>
+<text x="404" y="532" text-anchor="middle" class="f-all">10/10</text>
+<rect x="452" y="516" width="88" height="23" rx="4" class="b-all"/>
+<text x="496" y="532" text-anchor="middle" class="f-all">8/8</text>
+<rect x="544" y="516" width="88" height="23" rx="4" class="b-all"/>
+<text x="588" y="532" text-anchor="middle" class="f-all">9/9</text>
+<rect x="636" y="516" width="88" height="23" rx="4" class="b-all"/>
+<text x="680" y="532" text-anchor="middle" class="f-all">2/2</text>
+<rect x="728" y="516" width="88" height="23" rx="4" class="b-all"/>
+<text x="772" y="532" text-anchor="middle" class="f-all">8/8</text>
+<text x="164" y="560" text-anchor="end" class="i">merge-key</text>
+<rect x="176" y="543" width="88" height="23" rx="4" class="b-all"/>
+<text x="220" y="559" text-anchor="middle" class="f-all">4/4</text>
+<rect x="268" y="543" width="88" height="23" rx="4" class="b-all"/>
+<text x="312" y="559" text-anchor="middle" class="f-all">6/6</text>
+<rect x="360" y="543" width="88" height="23" rx="4" class="b-all"/>
+<text x="404" y="559" text-anchor="middle" class="f-all">6/6</text>
+<rect x="452" y="543" width="88" height="23" rx="4" class="b-all"/>
+<text x="496" y="559" text-anchor="middle" class="f-all">4/4</text>
+<rect x="544" y="543" width="88" height="23" rx="4" class="b-all"/>
+<text x="588" y="559" text-anchor="middle" class="f-all">5/5</text>
+<rect x="636" y="543" width="88" height="23" rx="4" class="b-all"/>
+<text x="680" y="559" text-anchor="middle" class="f-all">1/1</text>
+<rect x="728" y="543" width="88" height="23" rx="4" class="b-all"/>
+<text x="772" y="559" text-anchor="middle" class="f-all">4/4</text>
+<text x="164" y="587" text-anchor="end" class="i">yes-boolean</text>
+<rect x="176" y="570" width="88" height="23" rx="4" class="b-none"/>
+<text x="220" y="586" text-anchor="middle" class="f-none">0/4</text>
+<rect x="268" y="570" width="88" height="23" rx="4" class="b-all"/>
+<text x="312" y="586" text-anchor="middle" class="f-all">5/5</text>
+<rect x="360" y="570" width="88" height="23" rx="4" class="b-all"/>
+<text x="404" y="586" text-anchor="middle" class="f-all">5/5</text>
+<rect x="452" y="570" width="88" height="23" rx="4" class="b-all"/>
+<text x="496" y="586" text-anchor="middle" class="f-all">5/5</text>
+<rect x="544" y="570" width="88" height="23" rx="4" class="b-all"/>
+<text x="588" y="586" text-anchor="middle" class="f-all">5/5</text>
+<rect x="636" y="570" width="88" height="23" rx="4" class="b-all"/>
+<text x="680" y="586" text-anchor="middle" class="f-all">1/1</text>
+<rect x="728" y="570" width="88" height="23" rx="4" class="b-all"/>
+<text x="772" y="586" text-anchor="middle" class="f-all">5/5</text>
+<text x="164" y="614" text-anchor="end" class="i">duplicate-key</text>
+<rect x="176" y="597" width="88" height="23" rx="4" class="b-skip"/>
+<text x="220" y="613" text-anchor="middle" class="f-skip">0/5</text>
+<rect x="268" y="597" width="88" height="23" rx="4" class="b-all"/>
+<text x="312" y="613" text-anchor="middle" class="f-all">5/5</text>
+<rect x="360" y="597" width="88" height="23" rx="4" class="b-skip"/>
+<text x="404" y="613" text-anchor="middle" class="f-skip">0/5</text>
+<rect x="452" y="597" width="88" height="23" rx="4" class="b-all"/>
+<text x="496" y="613" text-anchor="middle" class="f-all">5/5</text>
+<rect x="544" y="597" width="88" height="23" rx="4" class="b-all"/>
+<text x="588" y="613" text-anchor="middle" class="f-all">5/5</text>
+<rect x="636" y="597" width="88" height="23" rx="4" class="b-all"/>
+<text x="680" y="613" text-anchor="middle" class="f-all">1/1</text>
+<rect x="728" y="597" width="88" height="23" rx="4" class="b-all"/>
+<text x="772" y="613" text-anchor="middle" class="f-all">4/4</text>
+<text x="164" y="641" text-anchor="end" class="i">hex-number</text>
+<rect x="176" y="624" width="88" height="23" rx="4" class="b-skip"/>
+<text x="220" y="640" text-anchor="middle" class="f-skip">0/1</text>
+<rect x="268" y="624" width="88" height="23" rx="4" class="b-all"/>
+<text x="312" y="640" text-anchor="middle" class="f-all">1/1</text>
+<rect x="360" y="624" width="88" height="23" rx="4" class="b-all"/>
+<text x="404" y="640" text-anchor="middle" class="f-all">1/1</text>
+<rect x="452" y="624" width="88" height="23" rx="4" class="b-all"/>
+<text x="496" y="640" text-anchor="middle" class="f-all">1/1</text>
+<rect x="544" y="624" width="88" height="23" rx="4" class="b-all"/>
+<text x="588" y="640" text-anchor="middle" class="f-all">1/1</text>
+<rect x="636" y="624" width="88" height="23" rx="4" class="b-all"/>
+<text x="680" y="640" text-anchor="middle" class="f-all">1/1</text>
+<rect x="728" y="624" width="88" height="23" rx="4" class="b-empty"/>
+<text x="772" y="640" text-anchor="middle" class="f-empty">–</text>
+<text x="164" y="668" text-anchor="end" class="i">escaped-key</text>
+<rect x="176" y="651" width="88" height="23" rx="4" class="b-all"/>
+<text x="220" y="667" text-anchor="middle" class="f-all">10/10</text>
+<rect x="268" y="651" width="88" height="23" rx="4" class="b-all"/>
+<text x="312" y="667" text-anchor="middle" class="f-all">10/10</text>
+<rect x="360" y="651" width="88" height="23" rx="4" class="b-all"/>
+<text x="404" y="667" text-anchor="middle" class="f-all">10/10</text>
+<rect x="452" y="651" width="88" height="23" rx="4" class="b-all"/>
+<text x="496" y="667" text-anchor="middle" class="f-all">8/8</text>
+<rect x="544" y="651" width="88" height="23" rx="4" class="b-all"/>
+<text x="588" y="667" text-anchor="middle" class="f-all">9/9</text>
+<rect x="636" y="651" width="88" height="23" rx="4" class="b-all"/>
+<text x="680" y="667" text-anchor="middle" class="f-all">2/2</text>
+<rect x="728" y="651" width="88" height="23" rx="4" class="b-all"/>
+<text x="772" y="667" text-anchor="middle" class="f-all">8/8</text>
+<text x="164" y="695" text-anchor="end" class="i">double-slash</text>
+<rect x="176" y="678" width="88" height="23" rx="4" class="b-all"/>
+<text x="220" y="694" text-anchor="middle" class="f-all">1/1</text>
+<rect x="268" y="678" width="88" height="23" rx="4" class="b-none"/>
+<text x="312" y="694" text-anchor="middle" class="f-none">0/1</text>
+<rect x="360" y="678" width="88" height="23" rx="4" class="b-all"/>
+<text x="404" y="694" text-anchor="middle" class="f-all">1/1</text>
+<rect x="452" y="678" width="88" height="23" rx="4" class="b-all"/>
+<text x="496" y="694" text-anchor="middle" class="f-all">1/1</text>
+<rect x="544" y="678" width="88" height="23" rx="4" class="b-all"/>
+<text x="588" y="694" text-anchor="middle" class="f-all">1/1</text>
+<rect x="636" y="678" width="88" height="23" rx="4" class="b-empty"/>
+<text x="680" y="694" text-anchor="middle" class="f-empty">–</text>
+<rect x="728" y="678" width="88" height="23" rx="4" class="b-none"/>
+<text x="772" y="694" text-anchor="middle" class="f-none">0/1</text>
+<text x="164" y="722" text-anchor="end" class="i">dot-segment</text>
+<rect x="176" y="705" width="88" height="23" rx="4" class="b-all"/>
+<text x="220" y="721" text-anchor="middle" class="f-all">1/1</text>
+<rect x="268" y="705" width="88" height="23" rx="4" class="b-none"/>
+<text x="312" y="721" text-anchor="middle" class="f-none">0/1</text>
+<rect x="360" y="705" width="88" height="23" rx="4" class="b-all"/>
+<text x="404" y="721" text-anchor="middle" class="f-all">1/1</text>
+<rect x="452" y="705" width="88" height="23" rx="4" class="b-all"/>
+<text x="496" y="721" text-anchor="middle" class="f-all">1/1</text>
+<rect x="544" y="705" width="88" height="23" rx="4" class="b-all"/>
+<text x="588" y="721" text-anchor="middle" class="f-all">1/1</text>
+<rect x="636" y="705" width="88" height="23" rx="4" class="b-empty"/>
+<text x="680" y="721" text-anchor="middle" class="f-empty">–</text>
+<rect x="728" y="705" width="88" height="23" rx="4" class="b-none"/>
+<text x="772" y="721" text-anchor="middle" class="f-none">0/1</text>
+<rect x="8" y="752" width="14" height="14" rx="3" class="b-all"/><text x="28" y="764" class="s">all caught</text>
+<rect x="122" y="752" width="14" height="14" rx="3" class="b-some"/><text x="142" y="764" class="s">some missed</text>
+<rect x="243" y="752" width="14" height="14" rx="3" class="b-none"/><text x="263" y="764" class="s">all missed</text>
+<rect x="357" y="752" width="14" height="14" rx="3" class="b-skip"/><text x="377" y="764" class="s">not scanned</text>
+<rect x="478" y="752" width="14" height="14" rx="3" class="b-empty"/><text x="498" y="764" class="s">no matching rule</text>
 </svg>
