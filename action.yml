@@ -1,0 +1,20 @@
+name: k8s-blindspots
+description: Find risky Kubernetes settings that your scanner misses because of the way the file is written
+branding:
+  icon: eye-off
+  color: red
+inputs:
+  path:
+    description: Manifest or folder
+    default: .
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        TARGET: ${{ inputs.path }}
+        ACTION: ${{ github.action_path }}
+      run: |
+        python3 -m venv "$RUNNER_TEMP/blindspots"
+        "$RUNNER_TEMP/blindspots/bin/pip" install --quiet "$ACTION"
+        "$RUNNER_TEMP/blindspots/bin/blindspots" explain "$TARGET"

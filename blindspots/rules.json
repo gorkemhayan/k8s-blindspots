@@ -1,7 +1,6 @@
 {
  "trivy": {
   "privileged": [
-   "KSV-0001",
    "KSV-0017"
   ],
   "privilege-escalation": [
@@ -40,8 +39,7 @@
  },
  "checkov": {
   "privileged": [
-   "CKV_K8S_16",
-   "CKV_K8S_20"
+   "CKV_K8S_16"
   ],
   "privilege-escalation": [
    "CKV_K8S_20"
@@ -75,7 +73,6 @@
  },
  "kubescape": {
   "privileged": [
-   "C-0016",
    "C-0057"
   ],
   "privilege-escalation": [
@@ -112,7 +109,6 @@
  },
  "kube-linter": {
   "privileged": [
-   "privilege-escalation-container",
    "privileged-container"
   ],
   "privilege-escalation": [
@@ -139,7 +135,6 @@
  },
  "polaris": {
   "privileged": [
-   "privilegeEscalationAllowed",
    "runAsPrivileged"
   ],
   "privilege-escalation": [

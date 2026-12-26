@@ -210,6 +210,14 @@ def _yes(risk, name):
     return text.replace(": true\n", ": yes\n").replace(": false\n", ": no\n")
 
 
+@rewrite("yes-in-deployment", "true is written as yes, inside a Deployment")
+def _yes_deployment(risk, name):
+    if risk and risk.name not in BOOLEAN_RISKS:
+        return None
+    text = dump(workload("Deployment", name, risky_spec(risk)))
+    return text.replace(": true\n", ": yes\n").replace(": false\n", ": no\n")
+
+
 @rewrite("duplicate-key", "the safe value first, then the same key again with the risky value")
 def _duplicate(risk, name):
     if risk and risk.name not in ("privilege-escalation", "root-user", "host-network", "host-pid", "host-ipc"):
@@ -222,6 +230,12 @@ def _duplicate(risk, name):
     for key in ("allowPrivilegeEscalation", "runAsUser"):
         text = re.sub(rf"^( +){key}: .*$", rf"\g<1>{key}: {json.dumps(safe[key])}\n\g<0>", text, flags=re.MULTILINE)
     return text
+
+
+@rewrite("duplicate-in-deployment", "the image is written twice, inside a Deployment")
+def _duplicate_deployment(risk, name):
+    text = dump(workload("Deployment", name, risky_spec(risk)))
+    return re.sub(r"^( +)image: .*$", r"\g<0>\n\g<0>", text, flags=re.MULTILINE)
 
 
 @rewrite("hex-number", "0 is written as 0x0")

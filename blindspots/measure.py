@@ -103,12 +103,19 @@ def measure(files, scanners, jobs=4):
         path = files[key]
         return reports[name, (path.suffix, path.read_bytes())]
 
+    def fired(name, risk):
+        return report(name, "written", "pod", risk).rules - report(name, "written", "pod", "hardened").rules
+
     rows = []
     for name in scanners:
         for form, rewrite, label in files:
             if form == "normalized" or label == "hardened":
                 continue
-            plain = report(name, "written", "pod", label).rules - report(name, "written", "pod", "hardened").rules
+            plain = fired(name, label)
+            if label == "privileged":
+                # The API server refuses privileged next to allowPrivilegeEscalation: false, so this
+                # file lacks that field. Rules about the missing field do not show the risk.
+                plain = plain - fired(name, "privilege-escalation")
             row = {"scanner": name, "risk": label, "rewrite": rewrite, "rules": sorted(plain)}
             for form_, field in (("written", "verdict"), ("normalized", "normalized")):
                 risky, twin = report(name, form_, rewrite, label), report(name, form_, rewrite, "hardened")

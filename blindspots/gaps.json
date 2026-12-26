@@ -1,0 +1,219 @@
+{
+ "trivy": {
+  "list": {
+   "privileged": "not scanned",
+   "privilege-escalation": "not scanned",
+   "root-user": "not scanned",
+   "cap-sys-admin": "not scanned",
+   "seccomp-unconfined": "not scanned",
+   "host-port": "not scanned",
+   "docker-socket": "not scanned",
+   "host-network": "not scanned",
+   "host-pid": "not scanned",
+   "host-ipc": "not scanned"
+  },
+  "yes-boolean": {
+   "privileged": "missed",
+   "host-network": "missed",
+   "host-pid": "missed",
+   "host-ipc": "missed"
+  },
+  "yes-in-deployment": {
+   "privileged": "missed",
+   "host-network": "missed",
+   "host-pid": "missed",
+   "host-ipc": "missed"
+  },
+  "duplicate-key": {
+   "privilege-escalation": "not scanned",
+   "root-user": "not scanned",
+   "host-network": "not scanned",
+   "host-pid": "not scanned",
+   "host-ipc": "not scanned"
+  },
+  "duplicate-in-deployment": {
+   "privileged": "not scanned",
+   "privilege-escalation": "not scanned",
+   "root-user": "not scanned",
+   "cap-sys-admin": "not scanned",
+   "seccomp-unconfined": "not scanned",
+   "host-port": "not scanned",
+   "docker-socket": "not scanned",
+   "host-network": "not scanned",
+   "host-pid": "not scanned",
+   "host-ipc": "not scanned"
+  },
+  "hex-number": {
+   "root-user": "not scanned"
+  }
+ },
+ "checkov": {
+  "init-container": {
+   "root-user": "missed",
+   "seccomp-unconfined": "missed"
+  },
+  "native-sidecar": {
+   "root-user": "missed",
+   "seccomp-unconfined": "missed"
+  },
+  "double-slash": {
+   "docker-socket": "missed"
+  },
+  "dot-segment": {
+   "docker-socket": "missed"
+  }
+ },
+ "kubescape": {
+  "replicationcontroller": {
+   "privileged": "missed",
+   "privilege-escalation": "missed",
+   "root-user": "missed",
+   "cap-sys-admin": "missed",
+   "seccomp-unconfined": "missed",
+   "host-port": "missed",
+   "docker-socket": "missed",
+   "host-network": "missed",
+   "host-pid": "missed",
+   "host-ipc": "missed"
+  },
+  "init-container": {
+   "privilege-escalation": "missed",
+   "seccomp-unconfined": "missed",
+   "host-port": "missed"
+  },
+  "native-sidecar": {
+   "privilege-escalation": "missed",
+   "seccomp-unconfined": "missed",
+   "host-port": "missed"
+  },
+  "duplicate-key": {
+   "privilege-escalation": "not scanned",
+   "root-user": "not scanned",
+   "host-network": "not scanned",
+   "host-pid": "not scanned",
+   "host-ipc": "not scanned"
+  },
+  "duplicate-in-deployment": {
+   "privileged": "not scanned",
+   "privilege-escalation": "not scanned",
+   "root-user": "not scanned",
+   "cap-sys-admin": "not scanned",
+   "seccomp-unconfined": "not scanned",
+   "host-port": "not scanned",
+   "docker-socket": "not scanned",
+   "host-network": "not scanned",
+   "host-pid": "not scanned",
+   "host-ipc": "not scanned"
+  }
+ },
+ "polaris": {
+  "list": {
+   "privileged": "not scanned",
+   "privilege-escalation": "not scanned",
+   "root-user": "not scanned",
+   "cap-sys-admin": "not scanned",
+   "host-port": "not scanned",
+   "docker-socket": "not scanned",
+   "host-network": "not scanned",
+   "host-pid": "not scanned",
+   "host-ipc": "not scanned"
+  },
+  "json": {
+   "privileged": "not scanned",
+   "privilege-escalation": "not scanned",
+   "root-user": "not scanned",
+   "cap-sys-admin": "not scanned",
+   "host-port": "not scanned",
+   "docker-socket": "not scanned",
+   "host-network": "not scanned",
+   "host-pid": "not scanned",
+   "host-ipc": "not scanned"
+  },
+  "yes-in-deployment": {
+   "privileged": "not scanned",
+   "privilege-escalation": "not scanned",
+   "host-network": "not scanned",
+   "host-pid": "not scanned",
+   "host-ipc": "not scanned"
+  },
+  "duplicate-in-deployment": {
+   "privileged": "not scanned",
+   "privilege-escalation": "not scanned",
+   "root-user": "not scanned",
+   "cap-sys-admin": "not scanned",
+   "host-port": "not scanned",
+   "docker-socket": "not scanned",
+   "host-network": "not scanned",
+   "host-pid": "not scanned",
+   "host-ipc": "not scanned"
+  }
+ },
+ "kube-score": {
+  "replicaset": {
+   "privileged": "not scanned",
+   "root-user": "not scanned"
+  },
+  "replicationcontroller": {
+   "privileged": "not scanned",
+   "root-user": "not scanned"
+  }
+ },
+ "kubesec": {
+  "replicaset": {
+   "privileged": "missed",
+   "privilege-escalation": "missed",
+   "cap-sys-admin": "missed",
+   "seccomp-unconfined": "missed",
+   "docker-socket": "missed",
+   "host-network": "missed",
+   "host-pid": "missed",
+   "host-ipc": "missed"
+  },
+  "replicationcontroller": {
+   "privileged": "not scanned",
+   "privilege-escalation": "not scanned",
+   "cap-sys-admin": "not scanned",
+   "seccomp-unconfined": "not scanned",
+   "docker-socket": "not scanned",
+   "host-network": "not scanned",
+   "host-pid": "not scanned",
+   "host-ipc": "not scanned"
+  },
+  "job": {
+   "privileged": "missed",
+   "privilege-escalation": "missed",
+   "cap-sys-admin": "missed",
+   "seccomp-unconfined": "missed",
+   "docker-socket": "missed",
+   "host-network": "missed",
+   "host-pid": "missed",
+   "host-ipc": "missed"
+  },
+  "cronjob": {
+   "privileged": "missed",
+   "privilege-escalation": "missed",
+   "cap-sys-admin": "missed",
+   "seccomp-unconfined": "missed",
+   "docker-socket": "missed",
+   "host-network": "missed",
+   "host-pid": "missed",
+   "host-ipc": "missed"
+  },
+  "list": {
+   "privileged": "not scanned",
+   "privilege-escalation": "not scanned",
+   "cap-sys-admin": "not scanned",
+   "seccomp-unconfined": "not scanned",
+   "docker-socket": "not scanned",
+   "host-network": "not scanned",
+   "host-pid": "not scanned",
+   "host-ipc": "not scanned"
+  },
+  "double-slash": {
+   "docker-socket": "missed"
+  },
+  "dot-segment": {
+   "docker-socket": "missed"
+  }
+ }
+}

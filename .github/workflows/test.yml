@@ -20,6 +20,21 @@ jobs:
       - run: ruff check .
       - run: pytest -q
       - run: git ls-files "scripts/*.sh" | xargs shellcheck
+  action:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: ./
+        with:
+          path: examples/plain-pod.yaml
+      - id: hidden
+        continue-on-error: true
+        uses: ./
+        with:
+          path: examples/yes.yaml
+      - run: test "$OUTCOME" = failure
+        env:
+          OUTCOME: ${{ steps.hidden.outcome }}
   measure:
     runs-on: ubuntu-latest
     steps:

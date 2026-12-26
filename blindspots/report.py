@@ -4,6 +4,7 @@ import json
 from collections import Counter
 from pathlib import Path
 
+from .explain import explain
 from .measure import CAUGHT, MISSED, NOT_SCANNED
 from .rewrites import REWRITES
 
@@ -106,18 +107,108 @@ def rules(rows):
     return out
 
 
-def page(rows, versions, files):
-    """One HTML file that shows every test manifest next to its result."""
+def gaps(rows):
+    """{scanner: {rewrite: {risk: verdict}}} for `blindspots explain`."""
+    out = {}
+    for row in rows:
+        if row["verdict"] in (MISSED, NOT_SCANNED):
+            out.setdefault(row["scanner"], {}).setdefault(row["rewrite"], {})[row["risk"]] = row["verdict"]
+    return out
+
+
+EXAMPLES = {
+    "Plain Pod": "plain-pod",
+    "yes instead of true": "yes",
+    "CronJob": "cronjob",
+    "One harmless no": "harmless-no",
+    "kind: List": "list",
+    "Init container": "init-container",
+    "Double slash": "double-slash",
+    "ReplicationController": "replicationcontroller",
+}
+
+
+# The line that differs from the plain Pod, for the animation in the README.
+SCENES = [
+    ("plain-pod", "privileged: true"),
+    ("yes", "privileged: yes"),
+    ("cronjob", "kind: CronJob"),
+    ("list", "kind: List"),
+    ("harmless-no", "automountServiceAccountToken: no"),
+]
+
+
+def animation(examples, seconds=2.6):
+    """An SVG in which the eye of a scanner closes when it misses the risk."""
+    scenes = []
+    for name, line in SCENES:
+        text = (Path(examples) / f"{name}.yaml").read_text()
+        if line not in text:
+            raise ValueError(f"{name}.yaml does not contain {line!r}")
+        (row,) = explain(text)
+        scenes.append((line, {scanner: answer["result"] == "hidden" for scanner, answer in row["scanners"].items()}))
+    count, names = len(scenes), list(scenes[0][1])
+
+    def steps(name, shown):
+        """Keyframes that switch an element on in the scenes where `shown` is true."""
+        frames = "".join(
+            f"{100 * at / count:g}%,{100 * (at + 1) / count - 0.01:g}%{{opacity:{int(on)}}}" for at, on in enumerate(shown)
+        )
+        return f"@keyframes {name}{{{frames}}}.{name}{{opacity:{int(shown[1])};animation:{name} {seconds * count:g}s step-end infinite}}"
+
+    css = [
+        "text{font:600 15px -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;text-anchor:middle}",
+        ".i{fill:#1f2328}.m{fill:#d3232a}.w{fill:#fff;stroke:#1f2328;stroke-width:4}.g{fill:#0b7a4b}.p{fill:#fde7e6}",
+        ".l{fill:none;stroke:#d3232a;stroke-width:5;stroke-linecap:round}",
+        ".c{font:600 30px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}",
+        ("@media(prefers-color-scheme:dark){.i{fill:#f0f6fc}.m{fill:#ff6b66}.w{fill:#e9eeec;stroke:#e9eeec}.g{fill:#1f9d68}"
+        ".p{fill:#46191b}.l{stroke:#ff6b66}}"),
+    ]
+    body = []
+    for at, (line, _) in enumerate(scenes):
+        css.append(steps(f"s{at}", [at == other for other in range(count)]))
+        body.append(f'<text x="430" y="52" class="c i s{at}">{line}</text>')
+    for at, name in enumerate(names):
+        blind = [hidden[name] for _, hidden in scenes]
+        css += [steps(f"b{at}", blind), steps(f"o{at}", [not b for b in blind])]
+        body.append(
+            f'<g transform="translate({14 + 119 * at} 92)">'
+            f'<g class="b{at}"><rect width="112" height="126" rx="14" class="p"/>'
+            '<g transform="translate(9 12) scale(.785)"><path class="l" d="M8 32Q60 66 112 32M24 46l-7 9M46 53l-3 11M74 53l3 11M96 46l7 9"/></g>'
+            '<text x="56" y="112" class="m">misses it</text></g>'
+            f'<g class="o{at}"><g transform="translate(9 12) scale(.785)"><path class="w" d="M6 34Q60-22 114 34Q60 90 6 34Z"/>'
+            '<circle class="g" cx="60" cy="34" r="20"/><circle cx="60" cy="34" r="9" fill="#101214"/>'
+            '<circle cx="67" cy="27" r="4.5" fill="#fff"/></g></g>'
+            f'<text x="56" y="90" class="i">{name}</text></g>'
+        )
+    css.append("@media(prefers-reduced-motion:reduce){*{animation:none!important}}")
+    label = "Seven eyes, one for each scanner. An eye closes when the scanner misses a privileged container: " + "; ".join(
+        f"{line}: {', '.join(n for n in names if hidden[n]) or 'none'}" for line, hidden in scenes
+    )
+    return (
+        '<svg xmlns="http://www.w3.org/2000/svg" width="860" height="232" viewBox="0 0 860 232" role="img" '
+        f'aria-label="{label}">\n<style>{"".join(css)}</style>\n' + "\n".join(body) + "\n</svg>\n"
+    )
+
+
+def page(rows, versions, files, examples):
+    """One HTML file with a playground and every measurement."""
+    code = Path(__file__).parent
+    texts = {title: (Path(examples) / f"{name}.yaml").read_text() for title, name in EXAMPLES.items()}
     first = next((r for r in rows if r["verdict"] == MISSED), rows[0])
     data = {
         "versions": versions,
         "scanners": _names(rows),
         "rewrites": {name: info["about"] for name, info in REWRITES.items()},
-        "rows": rows,
+        "rows": [{key: value for key, value in row.items() if key != "error"} for row in rows],
         "files": {f"{rewrite}--{label}": path.read_bytes().decode()
                   for (form, rewrite, label), path in files.items() if form == "written"},
         "start": {key: first[key] for key in ("scanner", "rewrite", "risk")},
+        "examples": [{"title": title, "text": text, "rows": explain(text)} for title, text in texts.items()],
+        # The page runs the same code as `blindspots explain`.
+        "python": {name: (code / name).read_text() for name in
+                   ("__init__.py", "explain.py", "normalize.py", "risks.py", "rules.json", "gaps.json")},
     }
     # "<" is escaped so that no manifest can close the script element.
     text = json.dumps(data, separators=(",", ":")).replace("<", "\\u003c")
-    return Path(__file__).with_name("page.html").read_text().replace("/*DATA*/null", text)
+    return (code / "page.html").read_text().replace("/*DATA*/null", text)

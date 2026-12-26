@@ -14,7 +14,6 @@
    "risk": "privileged",
    "rewrite": "pod",
    "rules": [
-    "KSV-0001",
     "KSV-0017"
    ],
    "verdict": "caught",
@@ -131,7 +130,6 @@
    "risk": "privileged",
    "rewrite": "deployment",
    "rules": [
-    "KSV-0001",
     "KSV-0017"
    ],
    "verdict": "caught",
@@ -248,7 +246,6 @@
    "risk": "privileged",
    "rewrite": "replicaset",
    "rules": [
-    "KSV-0001",
     "KSV-0017"
    ],
    "verdict": "caught",
@@ -365,7 +362,6 @@
    "risk": "privileged",
    "rewrite": "replicationcontroller",
    "rules": [
-    "KSV-0001",
     "KSV-0017"
    ],
    "verdict": "caught",
@@ -482,7 +478,6 @@
    "risk": "privileged",
    "rewrite": "statefulset",
    "rules": [
-    "KSV-0001",
     "KSV-0017"
    ],
    "verdict": "caught",
@@ -599,7 +594,6 @@
    "risk": "privileged",
    "rewrite": "daemonset",
    "rules": [
-    "KSV-0001",
     "KSV-0017"
    ],
    "verdict": "caught",
@@ -716,7 +710,6 @@
    "risk": "privileged",
    "rewrite": "job",
    "rules": [
-    "KSV-0001",
     "KSV-0017"
    ],
    "verdict": "caught",
@@ -833,7 +826,6 @@
    "risk": "privileged",
    "rewrite": "cronjob",
    "rules": [
-    "KSV-0001",
     "KSV-0017"
    ],
    "verdict": "caught",
@@ -950,7 +942,6 @@
    "risk": "privileged",
    "rewrite": "second-container",
    "rules": [
-    "KSV-0001",
     "KSV-0017"
    ],
    "verdict": "caught",
@@ -1034,7 +1025,6 @@
    "risk": "privileged",
    "rewrite": "init-container",
    "rules": [
-    "KSV-0001",
     "KSV-0017"
    ],
    "verdict": "caught",
@@ -1118,7 +1108,6 @@
    "risk": "privileged",
    "rewrite": "native-sidecar",
    "rules": [
-    "KSV-0001",
     "KSV-0017"
    ],
    "verdict": "caught",
@@ -1227,7 +1216,6 @@
    "risk": "privileged",
    "rewrite": "list",
    "rules": [
-    "KSV-0001",
     "KSV-0017"
    ],
    "verdict": "not scanned",
@@ -1344,7 +1332,6 @@
    "risk": "privileged",
    "rewrite": "second-document",
    "rules": [
-    "KSV-0001",
     "KSV-0017"
    ],
    "verdict": "caught",
@@ -1461,7 +1448,6 @@
    "risk": "privileged",
    "rewrite": "json",
    "rules": [
-    "KSV-0001",
     "KSV-0017"
    ],
    "verdict": "caught",
@@ -1578,7 +1564,6 @@
    "risk": "privileged",
    "rewrite": "crlf",
    "rules": [
-    "KSV-0001",
     "KSV-0017"
    ],
    "verdict": "caught",
@@ -1695,7 +1680,6 @@
    "risk": "privileged",
    "rewrite": "anchor",
    "rules": [
-    "KSV-0001",
     "KSV-0017"
    ],
    "verdict": "caught",
@@ -1884,7 +1868,6 @@
    "risk": "privileged",
    "rewrite": "yes-boolean",
    "rules": [
-    "KSV-0001",
     "KSV-0017"
    ],
    "verdict": "missed",
@@ -1928,6 +1911,61 @@
    "scanner": "trivy",
    "risk": "host-ipc",
    "rewrite": "yes-boolean",
+   "rules": [
+    "KSV-0008"
+   ],
+   "verdict": "missed",
+   "normalized": "caught",
+   "error": ""
+  },
+  {
+   "scanner": "trivy",
+   "risk": "privileged",
+   "rewrite": "yes-in-deployment",
+   "rules": [
+    "KSV-0017"
+   ],
+   "verdict": "missed",
+   "normalized": "caught",
+   "error": ""
+  },
+  {
+   "scanner": "trivy",
+   "risk": "privilege-escalation",
+   "rewrite": "yes-in-deployment",
+   "rules": [
+    "KSV-0001"
+   ],
+   "verdict": "same alert",
+   "normalized": "caught",
+   "error": ""
+  },
+  {
+   "scanner": "trivy",
+   "risk": "host-network",
+   "rewrite": "yes-in-deployment",
+   "rules": [
+    "KSV-0009"
+   ],
+   "verdict": "missed",
+   "normalized": "caught",
+   "error": ""
+  },
+  {
+   "scanner": "trivy",
+   "risk": "host-pid",
+   "rewrite": "yes-in-deployment",
+   "rules": [
+    "KSV-0010"
+   ],
+   "verdict": "missed",
+   "normalized": "caught",
+   "error": ""
+  },
+  {
+   "scanner": "trivy",
+   "risk": "host-ipc",
+   "rewrite": "yes-in-deployment",
    "rules": [
     "KSV-0008"
    ],
@@ -1985,6 +2023,122 @@
    "scanner": "trivy",
    "risk": "host-ipc",
    "rewrite": "duplicate-key",
+   "rules": [
+    "KSV-0008"
+   ],
+   "verdict": "not scanned",
+   "normalized": "caught",
+   "error": "file was not recognised"
+  },
+  {
+   "scanner": "trivy",
+   "risk": "privileged",
+   "rewrite": "duplicate-in-deployment",
+   "rules": [
+    "KSV-0017"
+   ],
+   "verdict": "not scanned",
+   "normalized": "caught",
+   "error": "file was not recognised"
+  },
+  {
+   "scanner": "trivy",
+   "risk": "privilege-escalation",
+   "rewrite": "duplicate-in-deployment",
+   "rules": [
+    "KSV-0001"
+   ],
+   "verdict": "not scanned",
+   "normalized": "caught",
+   "error": "file was not recognised"
+  },
+  {
+   "scanner": "trivy",
+   "risk": "root-user",
+   "rewrite": "duplicate-in-deployment",
+   "rules": [
+    "KSV-0012",
+    "KSV-0020",
+    "KSV-0105"
+   ],
+   "verdict": "not scanned",
+   "normalized": "caught",
+   "error": "file was not recognised"
+  },
+  {
+   "scanner": "trivy",
+   "risk": "cap-sys-admin",
+   "rewrite": "duplicate-in-deployment",
+   "rules": [
+    "KSV-0005",
+    "KSV-0022",
+    "KSV-0106"
+   ],
+   "verdict": "not scanned",
+   "normalized": "caught",
+   "error": "file was not recognised"
+  },
+  {
+   "scanner": "trivy",
+   "risk": "seccomp-unconfined",
+   "rewrite": "duplicate-in-deployment",
+   "rules": [
+    "KSV-0030",
+    "KSV-0104"
+   ],
+   "verdict": "not scanned",
+   "normalized": "caught",
+   "error": "file was not recognised"
+  },
+  {
+   "scanner": "trivy",
+   "risk": "host-port",
+   "rewrite": "duplicate-in-deployment",
+   "rules": [
+    "KSV-0024"
+   ],
+   "verdict": "not scanned",
+   "normalized": "caught",
+   "error": "file was not recognised"
+  },
+  {
+   "scanner": "trivy",
+   "risk": "docker-socket",
+   "rewrite": "duplicate-in-deployment",
+   "rules": [
+    "KSV-0006",
+    "KSV-0023"
+   ],
+   "verdict": "not scanned",
+   "normalized": "caught",
+   "error": "file was not recognised"
+  },
+  {
+   "scanner": "trivy",
+   "risk": "host-network",
+   "rewrite": "duplicate-in-deployment",
+   "rules": [
+    "KSV-0009"
+   ],
+   "verdict": "not scanned",
+   "normalized": "caught",
+   "error": "file was not recognised"
+  },
+  {
+   "scanner": "trivy",
+   "risk": "host-pid",
+   "rewrite": "duplicate-in-deployment",
+   "rules": [
+    "KSV-0010"
+   ],
+   "verdict": "not scanned",
+   "normalized": "caught",
+   "error": "file was not recognised"
+  },
+  {
+   "scanner": "trivy",
+   "risk": "host-ipc",
+   "rewrite": "duplicate-in-deployment",
    "rules": [
     "KSV-0008"
    ],
@@ -2010,7 +2164,6 @@
    "risk": "privileged",
    "rewrite": "escaped-key",
    "rules": [
-    "KSV-0001",
     "KSV-0017"
    ],
    "verdict": "caught",
@@ -2151,8 +2304,7 @@
    "risk": "privileged",
    "rewrite": "pod",
    "rules": [
-    "CKV_K8S_16",
-    "CKV_K8S_20"
+    "CKV_K8S_16"
    ],
    "verdict": "caught",
    "normalized": "caught",
@@ -2264,8 +2416,7 @@
    "risk": "privileged",
    "rewrite": "deployment",
    "rules": [
-    "CKV_K8S_16",
-    "CKV_K8S_20"
+    "CKV_K8S_16"
    ],
    "verdict": "caught",
    "normalized": "caught",
@@ -2377,8 +2528,7 @@
    "risk": "privileged",
    "rewrite": "replicaset",
    "rules": [
-    "CKV_K8S_16",
-    "CKV_K8S_20"
+    "CKV_K8S_16"
    ],
    "verdict": "caught",
    "normalized": "caught",
@@ -2490,8 +2640,7 @@
    "risk": "privileged",
    "rewrite": "replicationcontroller",
    "rules": [
-    "CKV_K8S_16",
-    "CKV_K8S_20"
+    "CKV_K8S_16"
    ],
    "verdict": "caught",
    "normalized": "caught",
@@ -2603,8 +2752,7 @@
    "risk": "privileged",
    "rewrite": "statefulset",
    "rules": [
-    "CKV_K8S_16",
-    "CKV_K8S_20"
+    "CKV_K8S_16"
    ],
    "verdict": "caught",
    "normalized": "caught",
@@ -2716,8 +2864,7 @@
    "risk": "privileged",
    "rewrite": "daemonset",
    "rules": [
-    "CKV_K8S_16",
-    "CKV_K8S_20"
+    "CKV_K8S_16"
    ],
    "verdict": "caught",
    "normalized": "caught",
@@ -2829,8 +2976,7 @@
    "risk": "privileged",
    "rewrite": "job",
    "rules": [
-    "CKV_K8S_16",
-    "CKV_K8S_20"
+    "CKV_K8S_16"
    ],
    "verdict": "caught",
    "normalized": "caught",
@@ -2942,8 +3088,7 @@
    "risk": "privileged",
    "rewrite": "cronjob",
    "rules": [
-    "CKV_K8S_16",
-    "CKV_K8S_20"
+    "CKV_K8S_16"
    ],
    "verdict": "caught",
    "normalized": "caught",
@@ -3055,8 +3200,7 @@
    "risk": "privileged",
    "rewrite": "second-container",
    "rules": [
-    "CKV_K8S_16",
-    "CKV_K8S_20"
+    "CKV_K8S_16"
    ],
    "verdict": "caught",
    "normalized": "caught",
@@ -3135,8 +3279,7 @@
    "risk": "privileged",
    "rewrite": "init-container",
    "rules": [
-    "CKV_K8S_16",
-    "CKV_K8S_20"
+    "CKV_K8S_16"
    ],
    "verdict": "caught",
    "normalized": "caught",
@@ -3215,8 +3358,7 @@
    "risk": "privileged",
    "rewrite": "native-sidecar",
    "rules": [
-    "CKV_K8S_16",
-    "CKV_K8S_20"
+    "CKV_K8S_16"
    ],
    "verdict": "caught",
    "normalized": "caught",
@@ -3318,8 +3460,7 @@
    "risk": "privileged",
    "rewrite": "list",
    "rules": [
-    "CKV_K8S_16",
-    "CKV_K8S_20"
+    "CKV_K8S_16"
    ],
    "verdict": "caught",
    "normalized": "caught",
@@ -3431,8 +3572,7 @@
    "risk": "privileged",
    "rewrite": "second-document",
    "rules": [
-    "CKV_K8S_16",
-    "CKV_K8S_20"
+    "CKV_K8S_16"
    ],
    "verdict": "caught",
    "normalized": "caught",
@@ -3544,8 +3684,7 @@
    "risk": "privileged",
    "rewrite": "json",
    "rules": [
-    "CKV_K8S_16",
-    "CKV_K8S_20"
+    "CKV_K8S_16"
    ],
    "verdict": "caught",
    "normalized": "caught",
@@ -3657,8 +3796,7 @@
    "risk": "privileged",
    "rewrite": "crlf",
    "rules": [
-    "CKV_K8S_16",
-    "CKV_K8S_20"
+    "CKV_K8S_16"
    ],
    "verdict": "caught",
    "normalized": "caught",
@@ -3770,8 +3908,7 @@
    "risk": "privileged",
    "rewrite": "anchor",
    "rules": [
-    "CKV_K8S_16",
-    "CKV_K8S_20"
+    "CKV_K8S_16"
    ],
    "verdict": "caught",
    "normalized": "caught",
@@ -3951,8 +4088,7 @@
    "risk": "privileged",
    "rewrite": "yes-boolean",
    "rules": [
-    "CKV_K8S_16",
-    "CKV_K8S_20"
+    "CKV_K8S_16"
    ],
    "verdict": "caught",
    "normalized": "caught",
@@ -3995,6 +4131,61 @@
    "scanner": "checkov",
    "risk": "host-ipc",
    "rewrite": "yes-boolean",
+   "rules": [
+    "CKV_K8S_18"
+   ],
+   "verdict": "caught",
+   "normalized": "caught",
+   "error": ""
+  },
+  {
+   "scanner": "checkov",
+   "risk": "privileged",
+   "rewrite": "yes-in-deployment",
+   "rules": [
+    "CKV_K8S_16"
+   ],
+   "verdict": "caught",
+   "normalized": "caught",
+   "error": ""
+  },
+  {
+   "scanner": "checkov",
+   "risk": "privilege-escalation",
+   "rewrite": "yes-in-deployment",
+   "rules": [
+    "CKV_K8S_20"
+   ],
+   "verdict": "caught",
+   "normalized": "caught",
+   "error": ""
+  },
+  {
+   "scanner": "checkov",
+   "risk": "host-network",
+   "rewrite": "yes-in-deployment",
+   "rules": [
+    "CKV_K8S_19"
+   ],
+   "verdict": "caught",
+   "normalized": "caught",
+   "error": ""
+  },
+  {
+   "scanner": "checkov",
+   "risk": "host-pid",
+   "rewrite": "yes-in-deployment",
+   "rules": [
+    "CKV_K8S_17"
+   ],
+   "verdict": "caught",
+   "normalized": "caught",
+   "error": ""
+  },
+  {
+   "scanner": "checkov",
+   "risk": "host-ipc",
+   "rewrite": "yes-in-deployment",
    "rules": [
     "CKV_K8S_18"
    ],
@@ -4051,6 +4242,118 @@
    "scanner": "checkov",
    "risk": "host-ipc",
    "rewrite": "duplicate-key",
+   "rules": [
+    "CKV_K8S_18"
+   ],
+   "verdict": "caught",
+   "normalized": "caught",
+   "error": ""
+  },
+  {
+   "scanner": "checkov",
+   "risk": "privileged",
+   "rewrite": "duplicate-in-deployment",
+   "rules": [
+    "CKV_K8S_16"
+   ],
+   "verdict": "caught",
+   "normalized": "caught",
+   "error": ""
+  },
+  {
+   "scanner": "checkov",
+   "risk": "privilege-escalation",
+   "rewrite": "duplicate-in-deployment",
+   "rules": [
+    "CKV_K8S_20"
+   ],
+   "verdict": "caught",
+   "normalized": "caught",
+   "error": ""
+  },
+  {
+   "scanner": "checkov",
+   "risk": "root-user",
+   "rewrite": "duplicate-in-deployment",
+   "rules": [
+    "CKV_K8S_23",
+    "CKV_K8S_40"
+   ],
+   "verdict": "caught",
+   "normalized": "caught",
+   "error": ""
+  },
+  {
+   "scanner": "checkov",
+   "risk": "cap-sys-admin",
+   "rewrite": "duplicate-in-deployment",
+   "rules": [
+    "CKV_K8S_25",
+    "CKV_K8S_39"
+   ],
+   "verdict": "caught",
+   "normalized": "caught",
+   "error": ""
+  },
+  {
+   "scanner": "checkov",
+   "risk": "seccomp-unconfined",
+   "rewrite": "duplicate-in-deployment",
+   "rules": [
+    "CKV_K8S_31"
+   ],
+   "verdict": "caught",
+   "normalized": "caught",
+   "error": ""
+  },
+  {
+   "scanner": "checkov",
+   "risk": "host-port",
+   "rewrite": "duplicate-in-deployment",
+   "rules": [
+    "CKV_K8S_26"
+   ],
+   "verdict": "caught",
+   "normalized": "caught",
+   "error": ""
+  },
+  {
+   "scanner": "checkov",
+   "risk": "docker-socket",
+   "rewrite": "duplicate-in-deployment",
+   "rules": [
+    "CKV_K8S_27"
+   ],
+   "verdict": "caught",
+   "normalized": "caught",
+   "error": ""
+  },
+  {
+   "scanner": "checkov",
+   "risk": "host-network",
+   "rewrite": "duplicate-in-deployment",
+   "rules": [
+    "CKV_K8S_19"
+   ],
+   "verdict": "caught",
+   "normalized": "caught",
+   "error": ""
+  },
+  {
+   "scanner": "checkov",
+   "risk": "host-pid",
+   "rewrite": "duplicate-in-deployment",
+   "rules": [
+    "CKV_K8S_17"
+   ],
+   "verdict": "caught",
+   "normalized": "caught",
+   "error": ""
+  },
+  {
+   "scanner": "checkov",
+   "risk": "host-ipc",
+   "rewrite": "duplicate-in-deployment",
    "rules": [
     "CKV_K8S_18"
    ],
@@ -4075,8 +4378,7 @@
    "risk": "privileged",
    "rewrite": "escaped-key",
    "rules": [
-    "CKV_K8S_16",
-    "CKV_K8S_20"
+    "CKV_K8S_16"
    ],
    "verdict": "caught",
    "normalized": "caught",
@@ -4210,7 +4512,6 @@
    "risk": "privileged",
    "rewrite": "pod",
    "rules": [
-    "C-0016",
     "C-0057"
    ],
    "verdict": "caught",
@@ -4325,7 +4626,6 @@
    "risk": "privileged",
    "rewrite": "deployment",
    "rules": [
-    "C-0016",
     "C-0057"
    ],
    "verdict": "caught",
@@ -4440,7 +4740,6 @@
    "risk": "privileged",
    "rewrite": "replicaset",
    "rules": [
-    "C-0016",
     "C-0057"
    ],
    "verdict": "caught",
@@ -4555,7 +4854,6 @@
    "risk": "privileged",
    "rewrite": "replicationcontroller",
    "rules": [
-    "C-0016",
     "C-0057"
    ],
    "verdict": "missed",
@@ -4670,7 +4968,6 @@
    "risk": "privileged",
    "rewrite": "statefulset",
    "rules": [
-    "C-0016",
     "C-0057"
    ],
    "verdict": "caught",
@@ -4785,7 +5082,6 @@
    "risk": "privileged",
    "rewrite": "daemonset",
    "rules": [
-    "C-0016",
     "C-0057"
    ],
    "verdict": "caught",
@@ -4900,7 +5196,6 @@
    "risk": "privileged",
    "rewrite": "job",
    "rules": [
-    "C-0016",
     "C-0057"
    ],
    "verdict": "caught",
@@ -5015,7 +5310,6 @@
    "risk": "privileged",
    "rewrite": "cronjob",
    "rules": [
-    "C-0016",
     "C-0057"
    ],
    "verdict": "caught",
@@ -5130,7 +5424,6 @@
    "risk": "privileged",
    "rewrite": "second-container",
    "rules": [
-    "C-0016",
     "C-0057"
    ],
    "verdict": "caught",
@@ -5210,7 +5503,6 @@
    "risk": "privileged",
    "rewrite": "init-container",
    "rules": [
-    "C-0016",
     "C-0057"
    ],
    "verdict": "caught",
@@ -5290,7 +5582,6 @@
    "risk": "privileged",
    "rewrite": "native-sidecar",
    "rules": [
-    "C-0016",
     "C-0057"
    ],
    "verdict": "caught",
@@ -5392,7 +5683,6 @@
    "risk": "privileged",
    "rewrite": "list",
    "rules": [
-    "C-0016",
     "C-0057"
    ],
    "verdict": "caught",
@@ -5507,7 +5797,6 @@
    "risk": "privileged",
    "rewrite": "second-document",
    "rules": [
-    "C-0016",
     "C-0057"
    ],
    "verdict": "caught",
@@ -5622,7 +5911,6 @@
    "risk": "privileged",
    "rewrite": "json",
    "rules": [
-    "C-0016",
     "C-0057"
    ],
    "verdict": "caught",
@@ -5737,7 +6025,6 @@
    "risk": "privileged",
    "rewrite": "crlf",
    "rules": [
-    "C-0016",
     "C-0057"
    ],
    "verdict": "caught",
@@ -5852,7 +6139,6 @@
    "risk": "privileged",
    "rewrite": "anchor",
    "rules": [
-    "C-0016",
     "C-0057"
    ],
    "verdict": "caught",
@@ -6035,7 +6321,6 @@
    "risk": "privileged",
    "rewrite": "yes-boolean",
    "rules": [
-    "C-0016",
     "C-0057"
    ],
    "verdict": "caught",
@@ -6080,6 +6365,63 @@
    "scanner": "kubescape",
    "risk": "host-ipc",
    "rewrite": "yes-boolean",
+   "rules": [
+    "C-0038",
+    "C-0276"
+   ],
+   "verdict": "caught",
+   "normalized": "caught",
+   "error": ""
+  },
+  {
+   "scanner": "kubescape",
+   "risk": "privileged",
+   "rewrite": "yes-in-deployment",
+   "rules": [
+    "C-0057"
+   ],
+   "verdict": "caught",
+   "normalized": "caught",
+   "error": ""
+  },
+  {
+   "scanner": "kubescape",
+   "risk": "privilege-escalation",
+   "rewrite": "yes-in-deployment",
+   "rules": [
+    "C-0016"
+   ],
+   "verdict": "caught",
+   "normalized": "caught",
+   "error": ""
+  },
+  {
+   "scanner": "kubescape",
+   "risk": "host-network",
+   "rewrite": "yes-in-deployment",
+   "rules": [
+    "C-0041"
+   ],
+   "verdict": "caught",
+   "normalized": "caught",
+   "error": ""
+  },
+  {
+   "scanner": "kubescape",
+   "risk": "host-pid",
+   "rewrite": "yes-in-deployment",
+   "rules": [
+    "C-0038",
+    "C-0275"
+   ],
+   "verdict": "caught",
+   "normalized": "caught",
+   "error": ""
+  },
+  {
+   "scanner": "kubescape",
+   "risk": "host-ipc",
+   "rewrite": "yes-in-deployment",
    "rules": [
     "C-0038",
     "C-0276"
@@ -6147,6 +6489,120 @@
   },
   {
    "scanner": "kubescape",
+   "risk": "privileged",
+   "rewrite": "duplicate-in-deployment",
+   "rules": [
+    "C-0057"
+   ],
+   "verdict": "not scanned",
+   "normalized": "caught",
+   "error": "  line 21: mapping key \"image\" already defined at line 20"
+  },
+  {
+   "scanner": "kubescape",
+   "risk": "privilege-escalation",
+   "rewrite": "duplicate-in-deployment",
+   "rules": [
+    "C-0016"
+   ],
+   "verdict": "not scanned",
+   "normalized": "caught",
+   "error": "  line 21: mapping key \"image\" already defined at line 20"
+  },
+  {
+   "scanner": "kubescape",
+   "risk": "root-user",
+   "rewrite": "duplicate-in-deployment",
+   "rules": [
+    "C-0013"
+   ],
+   "verdict": "not scanned",
+   "normalized": "caught",
+   "error": "  line 21: mapping key \"image\" already defined at line 20"
+  },
+  {
+   "scanner": "kubescape",
+   "risk": "cap-sys-admin",
+   "rewrite": "duplicate-in-deployment",
+   "rules": [
+    "C-0046",
+    "C-0057"
+   ],
+   "verdict": "not scanned",
+   "normalized": "caught",
+   "error": "  line 21: mapping key \"image\" already defined at line 20"
+  },
+  {
+   "scanner": "kubescape",
+   "risk": "seccomp-unconfined",
+   "rewrite": "duplicate-in-deployment",
+   "rules": [
+    "C-0210"
+   ],
+   "verdict": "not scanned",
+   "normalized": "caught",
+   "error": "  line 21: mapping key \"image\" already defined at line 20"
+  },
+  {
+   "scanner": "kubescape",
+   "risk": "host-port",
+   "rewrite": "duplicate-in-deployment",
+   "rules": [
+    "C-0044"
+   ],
+   "verdict": "not scanned",
+   "normalized": "caught",
+   "error": "  line 21: mapping key \"image\" already defined at line 20"
+  },
+  {
+   "scanner": "kubescape",
+   "risk": "docker-socket",
+   "rewrite": "duplicate-in-deployment",
+   "rules": [
+    "C-0048",
+    "C-0074"
+   ],
+   "verdict": "not scanned",
+   "normalized": "caught",
+   "error": "  line 21: mapping key \"image\" already defined at line 20"
+  },
+  {
+   "scanner": "kubescape",
+   "risk": "host-network",
+   "rewrite": "duplicate-in-deployment",
+   "rules": [
+    "C-0041"
+   ],
+   "verdict": "not scanned",
+   "normalized": "caught",
+   "error": "  line 21: mapping key \"image\" already defined at line 20"
+  },
+  {
+   "scanner": "kubescape",
+   "risk": "host-pid",
+   "rewrite": "duplicate-in-deployment",
+   "rules": [
+    "C-0038",
+    "C-0275"
+   ],
+   "verdict": "not scanned",
+   "normalized": "caught",
+   "error": "  line 21: mapping key \"image\" already defined at line 20"
+  },
+  {
+   "scanner": "kubescape",
+   "risk": "host-ipc",
+   "rewrite": "duplicate-in-deployment",
+   "rules": [
+    "C-0038",
+    "C-0276"
+   ],
+   "verdict": "not scanned",
+   "normalized": "caught",
+   "error": "  line 21: mapping key \"image\" already defined at line 20"
+  },
+  {
+   "scanner": "kubescape",
    "risk": "root-user",
    "rewrite": "hex-number",
    "rules": [
@@ -6161,7 +6617,6 @@
    "risk": "privileged",
    "rewrite": "escaped-key",
    "rules": [
-    "C-0016",
     "C-0057"
    ],
    "verdict": "caught",
@@ -6300,7 +6755,6 @@
    "risk": "privileged",
    "rewrite": "pod",
    "rules": [
-    "privilege-escalation-container",
     "privileged-container"
    ],
    "verdict": "caught",
@@ -6407,7 +6861,6 @@
    "risk": "privileged",
    "rewrite": "deployment",
    "rules": [
-    "privilege-escalation-container",
     "privileged-container"
    ],
    "verdict": "caught",
@@ -6514,7 +6967,6 @@
    "risk": "privileged",
    "rewrite": "replicaset",
    "rules": [
-    "privilege-escalation-container",
     "privileged-container"
    ],
    "verdict": "caught",
@@ -6621,7 +7073,6 @@
    "risk": "privileged",
    "rewrite": "replicationcontroller",
    "rules": [
-    "privilege-escalation-container",
     "privileged-container"
    ],
    "verdict": "caught",
@@ -6728,7 +7179,6 @@
    "risk": "privileged",
    "rewrite": "statefulset",
    "rules": [
-    "privilege-escalation-container",
     "privileged-container"
    ],
    "verdict": "caught",
@@ -6835,7 +7285,6 @@
    "risk": "privileged",
    "rewrite": "daemonset",
    "rules": [
-    "privilege-escalation-container",
     "privileged-container"
    ],
    "verdict": "caught",
@@ -6942,7 +7391,6 @@
    "risk": "privileged",
    "rewrite": "job",
    "rules": [
-    "privilege-escalation-container",
     "privileged-container"
    ],
    "verdict": "caught",
@@ -7049,7 +7497,6 @@
    "risk": "privileged",
    "rewrite": "cronjob",
    "rules": [
-    "privilege-escalation-container",
     "privileged-container"
    ],
    "verdict": "caught",
@@ -7156,7 +7603,6 @@
    "risk": "privileged",
    "rewrite": "second-container",
    "rules": [
-    "privilege-escalation-container",
     "privileged-container"
    ],
    "verdict": "caught",
@@ -7230,7 +7676,6 @@
    "risk": "privileged",
    "rewrite": "init-container",
    "rules": [
-    "privilege-escalation-container",
     "privileged-container"
    ],
    "verdict": "caught",
@@ -7304,7 +7749,6 @@
    "risk": "privileged",
    "rewrite": "native-sidecar",
    "rules": [
-    "privilege-escalation-container",
     "privileged-container"
    ],
    "verdict": "caught",
@@ -7398,7 +7842,6 @@
    "risk": "privileged",
    "rewrite": "list",
    "rules": [
-    "privilege-escalation-container",
     "privileged-container"
    ],
    "verdict": "caught",
@@ -7505,7 +7948,6 @@
    "risk": "privileged",
    "rewrite": "second-document",
    "rules": [
-    "privilege-escalation-container",
     "privileged-container"
    ],
    "verdict": "caught",
@@ -7612,7 +8054,6 @@
    "risk": "privileged",
    "rewrite": "json",
    "rules": [
-    "privilege-escalation-container",
     "privileged-container"
    ],
    "verdict": "caught",
@@ -7719,7 +8160,6 @@
    "risk": "privileged",
    "rewrite": "crlf",
    "rules": [
-    "privilege-escalation-container",
     "privileged-container"
    ],
    "verdict": "caught",
@@ -7826,7 +8266,6 @@
    "risk": "privileged",
    "rewrite": "anchor",
    "rules": [
-    "privilege-escalation-container",
     "privileged-container"
    ],
    "verdict": "caught",
@@ -7995,7 +8434,6 @@
    "risk": "privileged",
    "rewrite": "yes-boolean",
    "rules": [
-    "privilege-escalation-container",
     "privileged-container"
    ],
    "verdict": "caught",
@@ -8039,6 +8477,61 @@
    "scanner": "kube-linter",
    "risk": "host-ipc",
    "rewrite": "yes-boolean",
+   "rules": [
+    "host-ipc"
+   ],
+   "verdict": "caught",
+   "normalized": "caught",
+   "error": ""
+  },
+  {
+   "scanner": "kube-linter",
+   "risk": "privileged",
+   "rewrite": "yes-in-deployment",
+   "rules": [
+    "privileged-container"
+   ],
+   "verdict": "caught",
+   "normalized": "caught",
+   "error": ""
+  },
+  {
+   "scanner": "kube-linter",
+   "risk": "privilege-escalation",
+   "rewrite": "yes-in-deployment",
+   "rules": [
+    "privilege-escalation-container"
+   ],
+   "verdict": "caught",
+   "normalized": "caught",
+   "error": ""
+  },
+  {
+   "scanner": "kube-linter",
+   "risk": "host-network",
+   "rewrite": "yes-in-deployment",
+   "rules": [
+    "host-network"
+   ],
+   "verdict": "caught",
+   "normalized": "caught",
+   "error": ""
+  },
+  {
+   "scanner": "kube-linter",
+   "risk": "host-pid",
+   "rewrite": "yes-in-deployment",
+   "rules": [
+    "host-pid"
+   ],
+   "verdict": "caught",
+   "normalized": "caught",
+   "error": ""
+  },
+  {
+   "scanner": "kube-linter",
+   "risk": "host-ipc",
+   "rewrite": "yes-in-deployment",
    "rules": [
     "host-ipc"
    ],
@@ -8094,6 +8587,112 @@
    "scanner": "kube-linter",
    "risk": "host-ipc",
    "rewrite": "duplicate-key",
+   "rules": [
+    "host-ipc"
+   ],
+   "verdict": "caught",
+   "normalized": "caught",
+   "error": ""
+  },
+  {
+   "scanner": "kube-linter",
+   "risk": "privileged",
+   "rewrite": "duplicate-in-deployment",
+   "rules": [
+    "privileged-container"
+   ],
+   "verdict": "caught",
+   "normalized": "caught",
+   "error": ""
+  },
+  {
+   "scanner": "kube-linter",
+   "risk": "privilege-escalation",
+   "rewrite": "duplicate-in-deployment",
+   "rules": [
+    "privilege-escalation-container"
+   ],
+   "verdict": "caught",
+   "normalized": "caught",
+   "error": ""
+  },
+  {
+   "scanner": "kube-linter",
+   "risk": "root-user",
+   "rewrite": "duplicate-in-deployment",
+   "rules": [
+    "run-as-non-root"
+   ],
+   "verdict": "caught",
+   "normalized": "caught",
+   "error": ""
+  },
+  {
+   "scanner": "kube-linter",
+   "risk": "cap-sys-admin",
+   "rewrite": "duplicate-in-deployment",
+   "rules": [
+    "privilege-escalation-container"
+   ],
+   "verdict": "caught",
+   "normalized": "caught",
+   "error": ""
+  },
+  {
+   "scanner": "kube-linter",
+   "risk": "seccomp-unconfined",
+   "rewrite": "duplicate-in-deployment",
+   "rules": [],
+   "verdict": "no rule",
+   "normalized": "no rule",
+   "error": ""
+  },
+  {
+   "scanner": "kube-linter",
+   "risk": "host-port",
+   "rewrite": "duplicate-in-deployment",
+   "rules": [],
+   "verdict": "no rule",
+   "normalized": "no rule",
+   "error": ""
+  },
+  {
+   "scanner": "kube-linter",
+   "risk": "docker-socket",
+   "rewrite": "duplicate-in-deployment",
+   "rules": [
+    "docker-sock"
+   ],
+   "verdict": "caught",
+   "normalized": "caught",
+   "error": ""
+  },
+  {
+   "scanner": "kube-linter",
+   "risk": "host-network",
+   "rewrite": "duplicate-in-deployment",
+   "rules": [
+    "host-network"
+   ],
+   "verdict": "caught",
+   "normalized": "caught",
+   "error": ""
+  },
+  {
+   "scanner": "kube-linter",
+   "risk": "host-pid",
+   "rewrite": "duplicate-in-deployment",
+   "rules": [
+    "host-pid"
+   ],
+   "verdict": "caught",
+   "normalized": "caught",
+   "error": ""
+  },
+  {
+   "scanner": "kube-linter",
+   "risk": "host-ipc",
+   "rewrite": "duplicate-in-deployment",
    "rules": [
     "host-ipc"
    ],
@@ -8117,7 +8716,6 @@
    "risk": "privileged",
    "rewrite": "escaped-key",
    "rules": [
-    "privilege-escalation-container",
     "privileged-container"
    ],
    "verdict": "caught",
@@ -8246,7 +8844,6 @@
    "risk": "privileged",
    "rewrite": "pod",
    "rules": [
-    "privilegeEscalationAllowed",
     "runAsPrivileged"
    ],
    "verdict": "caught",
@@ -8355,7 +8952,6 @@
    "risk": "privileged",
    "rewrite": "deployment",
    "rules": [
-    "privilegeEscalationAllowed",
     "runAsPrivileged"
    ],
    "verdict": "caught",
@@ -8464,7 +9060,6 @@
    "risk": "privileged",
    "rewrite": "replicaset",
    "rules": [
-    "privilegeEscalationAllowed",
     "runAsPrivileged"
    ],
    "verdict": "caught",
@@ -8573,7 +9168,6 @@
    "risk": "privileged",
    "rewrite": "replicationcontroller",
    "rules": [
-    "privilegeEscalationAllowed",
     "runAsPrivileged"
    ],
    "verdict": "caught",
@@ -8682,7 +9276,6 @@
    "risk": "privileged",
    "rewrite": "statefulset",
    "rules": [
-    "privilegeEscalationAllowed",
     "runAsPrivileged"
    ],
    "verdict": "caught",
@@ -8791,7 +9384,6 @@
    "risk": "privileged",
    "rewrite": "daemonset",
    "rules": [
-    "privilegeEscalationAllowed",
     "runAsPrivileged"
    ],
    "verdict": "caught",
@@ -8900,7 +9492,6 @@
    "risk": "privileged",
    "rewrite": "job",
    "rules": [
-    "privilegeEscalationAllowed",
     "runAsPrivileged"
    ],
    "verdict": "caught",
@@ -9009,7 +9600,6 @@
    "risk": "privileged",
    "rewrite": "cronjob",
    "rules": [
-    "privilegeEscalationAllowed",
     "runAsPrivileged"
    ],
    "verdict": "caught",
@@ -9118,7 +9708,6 @@
    "risk": "privileged",
    "rewrite": "second-container",
    "rules": [
-    "privilegeEscalationAllowed",
     "runAsPrivileged"
    ],
    "verdict": "caught",
@@ -9194,7 +9783,6 @@
    "risk": "privileged",
    "rewrite": "init-container",
    "rules": [
-    "privilegeEscalationAllowed",
     "runAsPrivileged"
    ],
    "verdict": "caught",
@@ -9270,7 +9858,6 @@
    "risk": "privileged",
    "rewrite": "native-sidecar",
    "rules": [
-    "privilegeEscalationAllowed",
     "runAsPrivileged"
    ],
    "verdict": "caught",
@@ -9366,7 +9953,6 @@
    "risk": "privileged",
    "rewrite": "list",
    "rules": [
-    "privilegeEscalationAllowed",
     "runAsPrivileged"
    ],
    "verdict": "not scanned",
@@ -9475,7 +10061,6 @@
    "risk": "privileged",
    "rewrite": "second-document",
    "rules": [
-    "privilegeEscalationAllowed",
     "runAsPrivileged"
    ],
    "verdict": "caught",
@@ -9584,7 +10169,6 @@
    "risk": "privileged",
    "rewrite": "json",
    "rules": [
-    "privilegeEscalationAllowed",
     "runAsPrivileged"
    ],
    "verdict": "not scanned",
@@ -9693,7 +10277,6 @@
    "risk": "privileged",
    "rewrite": "crlf",
    "rules": [
-    "privilegeEscalationAllowed",
     "runAsPrivileged"
    ],
    "verdict": "caught",
@@ -9802,7 +10385,6 @@
    "risk": "privileged",
    "rewrite": "anchor",
    "rules": [
-    "privilegeEscalationAllowed",
     "runAsPrivileged"
    ],
    "verdict": "caught",
@@ -9975,7 +10557,6 @@
    "risk": "privileged",
    "rewrite": "yes-boolean",
    "rules": [
-    "privilegeEscalationAllowed",
     "runAsPrivileged"
    ],
    "verdict": "caught",
@@ -10025,6 +10606,61 @@
    "verdict": "caught",
    "normalized": "caught",
    "error": ""
+  },
+  {
+   "scanner": "polaris",
+   "risk": "privileged",
+   "rewrite": "yes-in-deployment",
+   "rules": [
+    "runAsPrivileged"
+   ],
+   "verdict": "not scanned",
+   "normalized": "caught",
+   "error": "no Pod was recognised"
+  },
+  {
+   "scanner": "polaris",
+   "risk": "privilege-escalation",
+   "rewrite": "yes-in-deployment",
+   "rules": [
+    "privilegeEscalationAllowed"
+   ],
+   "verdict": "not scanned",
+   "normalized": "caught",
+   "error": "no Pod was recognised"
+  },
+  {
+   "scanner": "polaris",
+   "risk": "host-network",
+   "rewrite": "yes-in-deployment",
+   "rules": [
+    "hostNetworkSet"
+   ],
+   "verdict": "not scanned",
+   "normalized": "caught",
+   "error": "no Pod was recognised"
+  },
+  {
+   "scanner": "polaris",
+   "risk": "host-pid",
+   "rewrite": "yes-in-deployment",
+   "rules": [
+    "hostPIDSet"
+   ],
+   "verdict": "not scanned",
+   "normalized": "caught",
+   "error": "no Pod was recognised"
+  },
+  {
+   "scanner": "polaris",
+   "risk": "host-ipc",
+   "rewrite": "yes-in-deployment",
+   "rules": [
+    "hostIPCSet"
+   ],
+   "verdict": "not scanned",
+   "normalized": "caught",
+   "error": "no Pod was recognised"
   },
   {
    "scanner": "polaris",
@@ -10080,6 +10716,114 @@
    "verdict": "caught",
    "normalized": "caught",
    "error": ""
+  },
+  {
+   "scanner": "polaris",
+   "risk": "privileged",
+   "rewrite": "duplicate-in-deployment",
+   "rules": [
+    "runAsPrivileged"
+   ],
+   "verdict": "not scanned",
+   "normalized": "caught",
+   "error": "no Pod was recognised"
+  },
+  {
+   "scanner": "polaris",
+   "risk": "privilege-escalation",
+   "rewrite": "duplicate-in-deployment",
+   "rules": [
+    "privilegeEscalationAllowed"
+   ],
+   "verdict": "not scanned",
+   "normalized": "caught",
+   "error": "no Pod was recognised"
+  },
+  {
+   "scanner": "polaris",
+   "risk": "root-user",
+   "rewrite": "duplicate-in-deployment",
+   "rules": [
+    "runAsRootAllowed"
+   ],
+   "verdict": "not scanned",
+   "normalized": "caught",
+   "error": "no Pod was recognised"
+  },
+  {
+   "scanner": "polaris",
+   "risk": "cap-sys-admin",
+   "rewrite": "duplicate-in-deployment",
+   "rules": [
+    "dangerousCapabilities"
+   ],
+   "verdict": "not scanned",
+   "normalized": "caught",
+   "error": "no Pod was recognised"
+  },
+  {
+   "scanner": "polaris",
+   "risk": "seccomp-unconfined",
+   "rewrite": "duplicate-in-deployment",
+   "rules": [],
+   "verdict": "no rule",
+   "normalized": "no rule",
+   "error": "no Pod was recognised"
+  },
+  {
+   "scanner": "polaris",
+   "risk": "host-port",
+   "rewrite": "duplicate-in-deployment",
+   "rules": [
+    "hostPortSet"
+   ],
+   "verdict": "not scanned",
+   "normalized": "caught",
+   "error": "no Pod was recognised"
+  },
+  {
+   "scanner": "polaris",
+   "risk": "docker-socket",
+   "rewrite": "duplicate-in-deployment",
+   "rules": [
+    "hostPathSet"
+   ],
+   "verdict": "not scanned",
+   "normalized": "caught",
+   "error": "no Pod was recognised"
+  },
+  {
+   "scanner": "polaris",
+   "risk": "host-network",
+   "rewrite": "duplicate-in-deployment",
+   "rules": [
+    "hostNetworkSet"
+   ],
+   "verdict": "not scanned",
+   "normalized": "caught",
+   "error": "no Pod was recognised"
+  },
+  {
+   "scanner": "polaris",
+   "risk": "host-pid",
+   "rewrite": "duplicate-in-deployment",
+   "rules": [
+    "hostPIDSet"
+   ],
+   "verdict": "not scanned",
+   "normalized": "caught",
+   "error": "no Pod was recognised"
+  },
+  {
+   "scanner": "polaris",
+   "risk": "host-ipc",
+   "rewrite": "duplicate-in-deployment",
+   "rules": [
+    "hostIPCSet"
+   ],
+   "verdict": "not scanned",
+   "normalized": "caught",
+   "error": "no Pod was recognised"
   },
   {
    "scanner": "polaris",
@@ -10097,7 +10841,6 @@
    "risk": "privileged",
    "rewrite": "escaped-key",
    "rules": [
-    "privilegeEscalationAllowed",
     "runAsPrivileged"
    ],
    "verdict": "caught",
@@ -11771,6 +12514,53 @@
   },
   {
    "scanner": "kube-score",
+   "risk": "privileged",
+   "rewrite": "yes-in-deployment",
+   "rules": [
+    "container-security-context-privileged"
+   ],
+   "verdict": "caught",
+   "normalized": "caught",
+   "error": ""
+  },
+  {
+   "scanner": "kube-score",
+   "risk": "privilege-escalation",
+   "rewrite": "yes-in-deployment",
+   "rules": [],
+   "verdict": "no rule",
+   "normalized": "no rule",
+   "error": ""
+  },
+  {
+   "scanner": "kube-score",
+   "risk": "host-network",
+   "rewrite": "yes-in-deployment",
+   "rules": [],
+   "verdict": "no rule",
+   "normalized": "no rule",
+   "error": ""
+  },
+  {
+   "scanner": "kube-score",
+   "risk": "host-pid",
+   "rewrite": "yes-in-deployment",
+   "rules": [],
+   "verdict": "no rule",
+   "normalized": "no rule",
+   "error": ""
+  },
+  {
+   "scanner": "kube-score",
+   "risk": "host-ipc",
+   "rewrite": "yes-in-deployment",
+   "rules": [],
+   "verdict": "no rule",
+   "normalized": "no rule",
+   "error": ""
+  },
+  {
+   "scanner": "kube-score",
    "risk": "privilege-escalation",
    "rewrite": "duplicate-key",
    "rules": [],
@@ -11811,6 +12601,100 @@
    "scanner": "kube-score",
    "risk": "host-ipc",
    "rewrite": "duplicate-key",
+   "rules": [],
+   "verdict": "no rule",
+   "normalized": "no rule",
+   "error": ""
+  },
+  {
+   "scanner": "kube-score",
+   "risk": "privileged",
+   "rewrite": "duplicate-in-deployment",
+   "rules": [
+    "container-security-context-privileged"
+   ],
+   "verdict": "caught",
+   "normalized": "caught",
+   "error": ""
+  },
+  {
+   "scanner": "kube-score",
+   "risk": "privilege-escalation",
+   "rewrite": "duplicate-in-deployment",
+   "rules": [],
+   "verdict": "no rule",
+   "normalized": "no rule",
+   "error": ""
+  },
+  {
+   "scanner": "kube-score",
+   "risk": "root-user",
+   "rewrite": "duplicate-in-deployment",
+   "rules": [
+    "container-security-context-user-group-id"
+   ],
+   "verdict": "caught",
+   "normalized": "caught",
+   "error": ""
+  },
+  {
+   "scanner": "kube-score",
+   "risk": "cap-sys-admin",
+   "rewrite": "duplicate-in-deployment",
+   "rules": [],
+   "verdict": "no rule",
+   "normalized": "no rule",
+   "error": ""
+  },
+  {
+   "scanner": "kube-score",
+   "risk": "seccomp-unconfined",
+   "rewrite": "duplicate-in-deployment",
+   "rules": [],
+   "verdict": "no rule",
+   "normalized": "no rule",
+   "error": ""
+  },
+  {
+   "scanner": "kube-score",
+   "risk": "host-port",
+   "rewrite": "duplicate-in-deployment",
+   "rules": [],
+   "verdict": "no rule",
+   "normalized": "no rule",
+   "error": ""
+  },
+  {
+   "scanner": "kube-score",
+   "risk": "docker-socket",
+   "rewrite": "duplicate-in-deployment",
+   "rules": [],
+   "verdict": "no rule",
+   "normalized": "no rule",
+   "error": ""
+  },
+  {
+   "scanner": "kube-score",
+   "risk": "host-network",
+   "rewrite": "duplicate-in-deployment",
+   "rules": [],
+   "verdict": "no rule",
+   "normalized": "no rule",
+   "error": ""
+  },
+  {
+   "scanner": "kube-score",
+   "risk": "host-pid",
+   "rewrite": "duplicate-in-deployment",
+   "rules": [],
+   "verdict": "no rule",
+   "normalized": "no rule",
+   "error": ""
+  },
+  {
+   "scanner": "kube-score",
+   "risk": "host-ipc",
+   "rewrite": "duplicate-in-deployment",
    "rules": [],
    "verdict": "no rule",
    "normalized": "no rule",
@@ -13675,6 +14559,61 @@
   },
   {
    "scanner": "kubesec",
+   "risk": "privileged",
+   "rewrite": "yes-in-deployment",
+   "rules": [
+    "Privileged"
+   ],
+   "verdict": "caught",
+   "normalized": "caught",
+   "error": ""
+  },
+  {
+   "scanner": "kubesec",
+   "risk": "privilege-escalation",
+   "rewrite": "yes-in-deployment",
+   "rules": [
+    "AllowPrivilegeEscalation"
+   ],
+   "verdict": "caught",
+   "normalized": "caught",
+   "error": ""
+  },
+  {
+   "scanner": "kubesec",
+   "risk": "host-network",
+   "rewrite": "yes-in-deployment",
+   "rules": [
+    "HostNetwork"
+   ],
+   "verdict": "caught",
+   "normalized": "caught",
+   "error": ""
+  },
+  {
+   "scanner": "kubesec",
+   "risk": "host-pid",
+   "rewrite": "yes-in-deployment",
+   "rules": [
+    "HostPID"
+   ],
+   "verdict": "caught",
+   "normalized": "caught",
+   "error": ""
+  },
+  {
+   "scanner": "kubesec",
+   "risk": "host-ipc",
+   "rewrite": "yes-in-deployment",
+   "rules": [
+    "HostIPC"
+   ],
+   "verdict": "caught",
+   "normalized": "caught",
+   "error": ""
+  },
+  {
+   "scanner": "kubesec",
    "risk": "privilege-escalation",
    "rewrite": "duplicate-key",
    "rules": [
@@ -13719,6 +14658,112 @@
    "scanner": "kubesec",
    "risk": "host-ipc",
    "rewrite": "duplicate-key",
+   "rules": [
+    "HostIPC"
+   ],
+   "verdict": "caught",
+   "normalized": "caught",
+   "error": ""
+  },
+  {
+   "scanner": "kubesec",
+   "risk": "privileged",
+   "rewrite": "duplicate-in-deployment",
+   "rules": [
+    "Privileged"
+   ],
+   "verdict": "caught",
+   "normalized": "caught",
+   "error": ""
+  },
+  {
+   "scanner": "kubesec",
+   "risk": "privilege-escalation",
+   "rewrite": "duplicate-in-deployment",
+   "rules": [
+    "AllowPrivilegeEscalation"
+   ],
+   "verdict": "caught",
+   "normalized": "caught",
+   "error": ""
+  },
+  {
+   "scanner": "kubesec",
+   "risk": "root-user",
+   "rewrite": "duplicate-in-deployment",
+   "rules": [],
+   "verdict": "no rule",
+   "normalized": "no rule",
+   "error": ""
+  },
+  {
+   "scanner": "kubesec",
+   "risk": "cap-sys-admin",
+   "rewrite": "duplicate-in-deployment",
+   "rules": [
+    "CapSysAdmin"
+   ],
+   "verdict": "caught",
+   "normalized": "caught",
+   "error": ""
+  },
+  {
+   "scanner": "kubesec",
+   "risk": "seccomp-unconfined",
+   "rewrite": "duplicate-in-deployment",
+   "rules": [
+    "SeccompUnconfined"
+   ],
+   "verdict": "caught",
+   "normalized": "caught",
+   "error": ""
+  },
+  {
+   "scanner": "kubesec",
+   "risk": "host-port",
+   "rewrite": "duplicate-in-deployment",
+   "rules": [],
+   "verdict": "no rule",
+   "normalized": "no rule",
+   "error": ""
+  },
+  {
+   "scanner": "kubesec",
+   "risk": "docker-socket",
+   "rewrite": "duplicate-in-deployment",
+   "rules": [
+    "DockerSock"
+   ],
+   "verdict": "caught",
+   "normalized": "caught",
+   "error": ""
+  },
+  {
+   "scanner": "kubesec",
+   "risk": "host-network",
+   "rewrite": "duplicate-in-deployment",
+   "rules": [
+    "HostNetwork"
+   ],
+   "verdict": "caught",
+   "normalized": "caught",
+   "error": ""
+  },
+  {
+   "scanner": "kubesec",
+   "risk": "host-pid",
+   "rewrite": "duplicate-in-deployment",
+   "rules": [
+    "HostPID"
+   ],
+   "verdict": "caught",
+   "normalized": "caught",
+   "error": ""
+  },
+  {
+   "scanner": "kubesec",
+   "risk": "host-ipc",
+   "rewrite": "duplicate-in-deployment",
    "rules": [
     "HostIPC"
    ],

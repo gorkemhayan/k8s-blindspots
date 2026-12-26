@@ -87,17 +87,25 @@ def split(text):
 
     An item of a list keeps a list around it, because some scanners do not read lists.
     """
+    return [
+        (obj, _wrap(text, *parent, node) if parent else text[node.start_mark.index : node.end_mark.index])
+        for obj, node, parent in read(text)
+    ]
+
+
+def read(text):
+    """[(object, YAML node, parent)]: `parent` is None or the list (document, items node) around the object."""
     try:
         nodes = list(yaml.compose_all(text, Loader=_KubectlLoader))
         docs = list(yaml.load_all(text, Loader=_KubectlLoader))
     except (yaml.YAMLError, RecursionError, ValueError) as error:
         raise ManifestError(str(error)) from error
-    pieces = []
+    found = []
     for node, doc in zip(nodes, docs, strict=True):
         if not isinstance(doc, dict) or not doc.get("kind"):
             continue
         if "items" not in doc:
-            pieces.append((doc, text[node.start_mark.index : node.end_mark.index]))
+            found.append((doc, node, None))
             continue
         # kubectl takes any object with items for a list, whatever its kind says.
         items = next(value for key, value in node.value if key.value == "items")
@@ -107,8 +115,8 @@ def split(text):
             if doc["kind"].endswith("List") and doc["kind"] != "List":
                 item = {"apiVersion": doc.get("apiVersion"), "kind": doc["kind"][:-4], **item}
             if item.get("kind"):
-                pieces.append((item, _wrap(text, doc, items, item_node)))
-    return pieces
+                found.append((item, item_node, (doc, items)))
+    return found
 
 
 def _wrap(text, doc, items, node):

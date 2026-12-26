@@ -10,6 +10,7 @@ from collections import Counter
 from pathlib import Path
 
 from . import audit, measure, report
+from .explain import explain
 from .judge import Judge
 from .normalize import ManifestError, normalize
 from .scanners import SCANNERS
@@ -42,6 +43,27 @@ def run_normalize(parser, args):
             print(f"{path}: {error}", file=sys.stderr)
             failed = True
     return 1 if failed else 0
+
+
+def run_explain(parser, args):
+    hidden = total = 0
+    for path in audit.manifests(args.paths):
+        try:
+            rows = explain(path.read_bytes().decode(), path.suffix)
+        except (ManifestError, UnicodeDecodeError, AttributeError, TypeError) as error:
+            print(f"skipped {path}: {str(error).splitlines()[0]}", file=sys.stderr)
+            continue
+        total += len(rows)
+        for row in rows:
+            blind = {name: s["reason"] for name, s in row["scanners"].items() if s["result"] == "hidden"}
+            hidden += bool(blind)
+            if blind:
+                print(f"{path}:{row['line']}: {row['risk']} in {row['object']}")
+            for reason in dict.fromkeys(blind.values()):
+                names = ", ".join(name for name in blind if blind[name] == reason)
+                print(f"    {names}: {reason[0].lower()}{reason[1:]}")
+    print(f"{total} {'risk' if total == 1 else 'risks'}, {hidden} hidden from at least one scanner")
+    return 1 if hidden else 0
 
 
 def run_audit(parser, args):
@@ -85,8 +107,14 @@ def run_test(parser, args):
     (args.out / "results.json").write_text(json.dumps({"versions": versions, "rows": rows}, indent=1) + "\n")
     (args.out / "results.md").write_text(report.markdown(rows, versions))
     (args.out / "results.svg").write_text(report.svg(rows))
-    (args.out / "index.html").write_text(report.page(rows, versions, files))
-    (args.out / "rules.json").write_text(json.dumps(report.rules(rows), indent=1) + "\n")
+    if args.update:
+        # What `audit`, `explain` and the web page know about the scanners.
+        code = Path(__file__).parent
+        (code / "rules.json").write_text(json.dumps(report.rules(rows), indent=1) + "\n")
+        (code / "gaps.json").write_text(json.dumps(report.gaps(rows), indent=1) + "\n")
+        page = report.page(rows, versions, files, code.parent / "examples")
+        (code.parent / "docs" / "index.html").write_text(page)
+        (code.parent / "docs" / "eyes.svg").write_text(report.animation(code.parent / "examples"))
     gaps = (measure.MISSED, measure.NOT_SCANNED)
     for name in found:
         mine = [r for r in rows if r["scanner"] == name]
@@ -108,6 +136,10 @@ def main(argv=None):
     normal.add_argument("files", nargs="+", metavar="FILE", help="manifest, or - for standard input")
     normal.set_defaults(run=run_normalize)
 
+    tell = commands.add_parser("explain", help="say which scanners would miss a risk in your manifests, and why")
+    tell.add_argument("paths", nargs="+", type=Path, metavar="PATH", help="manifest or folder")
+    tell.set_defaults(run=run_explain)
+
     own = commands.add_parser("audit", help="list the risks in your manifests that a scanner does not report")
     own.add_argument("paths", nargs="+", metavar="PATH", help="manifest or folder")
     own.add_argument("--scanner", required=True, choices=SCANNERS)
@@ -119,6 +151,7 @@ def main(argv=None):
     test.add_argument("--scanner", action="append", choices=SCANNERS, help="default: every scanner on PATH")
     test.add_argument("--out", type=Path, default=Path("results"))
     test.add_argument("--jobs", type=int, default=4)
+    test.add_argument("--update", action="store_true", help="also update the knowledge of explain and audit, and the web page")
     test.set_defaults(run=run_test)
 
     args = parser.parse_args(argv)

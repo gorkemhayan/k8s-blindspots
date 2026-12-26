@@ -1,4 +1,5 @@
 import json
+from pathlib import Path
 
 import pytest
 
@@ -9,6 +10,8 @@ from blindspots.normalize import load
 from blindspots.rewrites import REWRITES
 from blindspots.risks import RISKS
 from blindspots.scanners import Report
+
+ROOT = Path(__file__).parent.parent
 
 
 @pytest.fixture(scope="module")
@@ -104,7 +107,7 @@ def test_measure_finds_the_gaps_of_a_toy_scanner_and_normalizing_closes_them(fil
 def test_reports_cover_every_rewrite(files):
     rows = measure.measure(files, {"toy": pod_only_scanner})
     versions = {"toy": "1.0.0"}
-    text, chart, page = report.markdown(rows, versions), report.svg(rows), report.page(rows, versions, files)
+    text, chart, page = report.markdown(rows, versions), report.svg(rows), report.page(rows, versions, files, ROOT / "examples")
     for rewrite in REWRITES:
         assert f"`{rewrite}`" in text
         assert f">{rewrite}<" in chart
@@ -219,3 +222,16 @@ def test_a_stored_error_does_not_name_the_folders_of_this_computer():
     error = 'loading\nError: cannot load "/home/me/work/a.yaml": bad file /tmp/x/a.yaml'
     assert measure.short(error) == 'Error: cannot load "a.yaml": bad file a.yaml'
     assert measure.short("") == ""
+
+
+def test_a_rule_about_the_missing_escalation_field_is_no_proof_of_privileged(files):
+    def scan(path):
+        with open(path) as file:
+            contexts = [c["securityContext"] for obj in load(file.read()) if obj["kind"] == "Pod"
+                        for c in obj["spec"]["containers"]]
+        noise = any(c.get("allowPrivilegeEscalation") is not False for c in contexts)
+        return Report({"NOISE"} if noise else set())
+
+    rows = measure.measure(files, {"toy": scan})
+    assert {r["verdict"] for r in rows if r["risk"] == "privileged"} == {measure.NO_RULE}
+    assert report.rules(rows)["toy"]["privilege-escalation"] == ["NOISE"]
