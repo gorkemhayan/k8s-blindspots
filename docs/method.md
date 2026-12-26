@@ -52,7 +52,11 @@ the single forms did not show: Polaris reads `yes` in a Pod, but not in a Deploy
 scanners missed those forms.
 
 `audit --scanner NAME` runs a scanner on each object twice, as written and normalized, and lists the risks
-that only show up in the normalized form. It is slower than `explain`, but it asks the scanner itself.
+that only show up in the normalized form. It is slower than `explain`, but it asks the scanner itself. It covers the
+ten risks only, on purpose: other rules can fire on the normalized Pod just because it is a Pod now.
+
+Manifests can come from strangers, so the tool never runs or applies them. It reads YAML with the safe loader, refuses
+files whose aliases stand for more than a million values, and gives a scanner 180 seconds per object.
 
 `normalize` unpacks lists, reads values as kubectl does, and turns Deployments, ReplicaSets,
 ReplicationControllers, StatefulSets, DaemonSets, Jobs and CronJobs into their Pods. Init containers become

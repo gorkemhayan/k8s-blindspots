@@ -126,3 +126,10 @@ def test_false_is_not_taken_for_user_zero():
     root = next(r for r in RISKS if r.name == "root-user")
     assert root.present({"securityContext": {"runAsUser": 0}, "containers": [{}]})
     assert not root.present({"securityContext": {"runAsUser": False}, "containers": [{}]})
+
+
+def test_aliases_of_aliases_are_refused():
+    levels = ["x0: &a0 [z, z, z, z, z, z, z, z, z]"]
+    levels += [f"x{i}: &a{i} [{', '.join([f'*a{i - 1}'] * 9)}]" for i in range(1, 9)]
+    with pytest.raises(ManifestError, match="too many values"):
+        normalize("\n".join(levels) + "\nkind: Pod\n")

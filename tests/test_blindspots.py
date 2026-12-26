@@ -1,4 +1,5 @@
 import json
+import re
 from pathlib import Path
 
 import pytest
@@ -110,7 +111,7 @@ def test_reports_cover_every_rewrite(files):
     text, chart, page = report.markdown(rows, versions), report.svg(rows), report.page(rows, versions, files, ROOT / "examples")
     for rewrite in REWRITES:
         assert f"`{rewrite}`" in text
-        assert f">{rewrite}<" in chart
+        assert REWRITES[rewrite]["about"].split(";")[0].replace("<", "&lt;") in chart
         assert f'"{rewrite}--hardened"' in page
     assert report.rules(rows) == {"toy": {"privileged": ["PRIV"]}}
 
@@ -123,6 +124,7 @@ def run_audit(tmp_path, monkeypatch, capsys):
         monkeypatch.setattr(audit, "known_rules", lambda: {"kubesec": {"privileged": ["PRIV"]}})
         monkeypatch.setitem(cli.SCANNERS, "kubesec", lambda binary, path: scan(path))
         monkeypatch.setattr(cli.shutil, "which", lambda name: name)
+        monkeypatch.setattr(cli, "version", lambda name, binary: audit.measured_versions()[name])
         for name, text in texts.items():
             (tmp_path / f"{name}.yaml").write_text(text)
         code = cli.main(["audit", "--scanner", "kubesec", str(tmp_path)])
@@ -141,7 +143,7 @@ def risky(rewrite, name="demo", risk=PRIVILEGED):
 def test_audit_finds_a_hidden_risk(run_audit):
     code, out, _ = run_audit(pod_only_scanner, safe=risky("cronjob", risk=None), pod=risky("pod"), cron=risky("cronjob"))
     assert code == 1
-    assert "cron.yaml: CronJob/demo: kubesec does not see privileged, but it does after normalizing" in out
+    assert re.search(r"cron.yaml:\d+: privileged in CronJob/demo\n    kubesec does not see it, but it does after normalizing", out)
     assert "3 files with Pods, 2 risks, 1 hidden from kubesec" in out
 
 
@@ -177,13 +179,13 @@ def test_audit_tells_an_unreadable_form_from_a_silent_rule(run_audit):
 
     code, out, _ = run_audit(no_lists, items=risky("list"))
     assert code == 1
-    assert "cannot read this file, but it finds privileged after normalizing" in out
+    assert "cannot read this file, but it finds the risk after normalizing" in out
 
 
 def test_audit_does_not_blame_the_form_for_an_exemption(run_audit):
     code, out, _ = run_audit(lambda path: Report(), pod=risky("pod"))
     assert code == 0
-    assert "does not report privileged in any form" in out
+    assert "does not report it in any form" in out
 
 
 def test_audit_says_when_the_scanner_itself_failed(run_audit):
@@ -193,9 +195,35 @@ def test_audit_says_when_the_scanner_itself_failed(run_audit):
 
 
 def test_audit_counts_risks_without_a_rule(run_audit):
-    code, out, _ = run_audit(lambda path: Report(), pod=risky("pod", risk=RISKS[-1]))
+    code, _, err = run_audit(lambda path: Report(), pod=risky("pod", risk=RISKS[-1]))
     assert code == 0
-    assert "kubesec has no rule for 1 of the risks" in out
+    assert "kubesec has no rule for 1 of the risks" in err
+
+
+def test_audit_does_not_take_an_unknown_answer_for_a_clean_one(run_audit):
+    code, out, _ = run_audit(lambda path: {}["results"], pod=risky("pod"))
+    assert code == 2
+    assert "unexpected output" in out
+
+
+def test_audit_points_to_the_line_of_each_risk(run_audit):
+    both = risky("cronjob", "a") + "---\n" + risky("cronjob", "b")
+    _, out, _ = run_audit(pod_only_scanner, both=both)
+    lines = [int(n) for n in re.findall(r"both.yaml:(\d+): privileged", out)]
+    assert [both.splitlines()[n - 1].strip() for n in lines] == ["privileged: true"] * 2
+    assert lines[0] != lines[1]
+
+
+def test_audit_warns_about_a_version_that_was_not_measured(run_audit, monkeypatch, tmp_path, capsys):
+    run_audit(pod_only_scanner, pod=risky("pod"))
+    monkeypatch.setattr(cli, "version", lambda name, binary: "1.0.0")
+    cli.main(["audit", "--scanner", "kubesec", str(tmp_path)])
+    assert "kubesec 1.0.0 is installed, but its rules were measured with" in capsys.readouterr().err
+
+
+def test_a_scanner_that_hangs_is_an_error(monkeypatch):
+    monkeypatch.setattr(scanners, "TIMEOUT", 0.1)
+    assert "no answer" in scanners._json(scanners._run(["sleep", "5"]))[1]
 
 
 def test_normalize_command_reports_a_broken_file(tmp_path, capsys):

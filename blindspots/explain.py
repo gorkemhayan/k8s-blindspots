@@ -111,11 +111,22 @@ def _file_forms(nodes):
     return forms
 
 
+def _may_be_root(spec):
+    """Does an ordinary container leave open that it runs as root?"""
+    pod = spec.get("securityContext") or {}
+    for container in spec.get("containers") or []:
+        own = {**pod, **(container.get("securityContext") or {})}
+        if not own.get("runAsNonRoot") and not own.get("runAsUser"):
+            return True
+    return False
+
+
 def _risk_forms(risk, spec, places):
     """Forms that hide this one risk."""
     forms = set()
     only_main = {**copy.deepcopy(spec), "initContainers": []}
-    if not risk.present(only_main):
+    # Rules about root also fire when an ordinary container does not name a user.
+    if not risk.present(only_main) and not (risk.name == "root-user" and _may_be_root(only_main)):
         forms.add("init-container")
     if KEYS[risk.name][1] == TRUE and places and all(p.value.lower() != "true" for p in places):
         forms.add("yes-boolean")

@@ -1,0 +1,5 @@
+- id: blindspots
+  name: risks that a Kubernetes scanner would miss
+  entry: blindspots explain
+  language: python
+  files: \.(ya?ml|json)$

@@ -1,51 +1,61 @@
 # k8s-blindspots
 
-**One risk, 26 ways to write it. Which Kubernetes scanner stops seeing it?**
+An eye test for seven Kubernetes security scanners.
 
-[![Seven eyes, one for each scanner. They close when the scanner misses a privileged container.](docs/eyes.svg)](https://gorkemhayan.github.io/k8s-blindspots/)
+[![An eye chart. The largest word is true, reported by all seven scanners. The smaller words are missed by one, two and three of them.](docs/chart.svg)](https://gorkemhayan.github.io/k8s-blindspots/)
 
-**[Try it in your browser](https://gorkemhayan.github.io/k8s-blindspots/)**: type a manifest and watch the eyes close.
+Each label is a risky manifest that Kubernetes accepts. Smaller text means that more scanners missed the risk, and
+the red names say which. [On the web page](https://gorkemhayan.github.io/k8s-blindspots/) you can open each manifest
+and try your own. Three examples:
 
-Every line above belongs to a file with a privileged container, and Kubernetes accepts every one of them.
-Yet the scanners do not agree:
-
-- `privileged: yes` is `true` for kubectl. Trivy reads the word as text, and its rule stays silent.
+- `privileged: yes` is `true` for kubectl. Trivy reads the word as text, and its rule does not fire.
 - `automountServiceAccountToken: no` makes a Deployment *safer*. Polaris then skips the file and scores it 100.
 - kubesec calls a privileged CronJob "Passed".
 
-I tested seven scanners against ten risks. In **149 of 1,118** comparisons a scanner lost a risk that it finds in a
-plain Pod. After `blindspots normalize`, it lost **none** of them.
+I tested ten risky settings in up to 26 forms. In **149 of 1,118** comparisons, a scanner missed a risk that it
+reports in a plain Pod.
 
 ## Check your manifests
 
-No cluster and no scanner needed. Python 3.10 or newer.
+Python 3.10 or newer, no cluster.
 
 ```console
 $ pip install git+https://github.com/gorkemhayan/k8s-blindspots
-$ blindspots explain k8s/
-k8s/backup.yaml:16: privileged in CronJob/backup
-    kubesec: this kind of object is not checked
+$ blindspots audit --scanner trivy k8s/
 k8s/web.yaml:10: privileged in Pod/web
-    trivy: the word is taken for text, but kubectl reads it as true
+    trivy does not see it, but it does after normalizing
+12 files with Pods, 9 risks, 1 hidden from trivy
 ```
 
-In a GitHub workflow, this fails when a scanner would miss a risk:
+`audit` runs the scanner that you have installed, on each object as you wrote it and rewritten as a plain Pod. It
+lists the risks that show up only in the second run, at their line in your file.
+
+`explain` needs no scanner. It looks up the form of each risk in my measurements and also says why it is missed:
+
+```console
+$ blindspots explain --scanner trivy --scanner kubesec k8s/
+k8s/backup.yaml:16: privileged in CronJob/backup
+    kubesec: this kind of object is not checked
+```
+
+Both exit with 1 when a scanner misses a risk and with 2 when a scanner fails or a named file cannot be read.
+`--strict` also fails for unreadable files in a folder, and `--format github` or `--format sarif` puts the findings
+into a pull request or into code scanning. As a GitHub Action, `explain` marks the lines in the pull request:
 
 ```yaml
 - uses: gorkemhayan/k8s-blindspots@v1
   with:
     path: k8s
+    scanner: trivy
 ```
 
-To close the gaps, scan the normalized files as well. They hold every workload as a plain Pod:
+`normalize` prints the rewritten manifests, so that you can give them to a scanner yourself. They are only for
+scanning, so do not deploy them, and keep scanning the originals too: rules about the workload itself need them.
 
 ```bash
 blindspots normalize k8s/*.yaml > view.yaml
 trivy config --exit-code 1 view.yaml
 ```
-
-The view is only for scanners, so do not deploy it. Keep scanning the original files too, because rules
-about the workload itself need them.
 
 ## Results
 
@@ -62,7 +72,7 @@ Measured on 26 December 2026.
 | kubesec 2.15.0 | 156 | 26 | 16 | 0 |
 | **Total** | **1,118** | **56** | **93** | **0** |
 
-This is not a ranking. Each scanner is compared with itself: *Compared* counts the files with a risk that
+This is not a ranking, and a gap is not always a bug: some scanners leave out a kind of object on purpose. Each scanner is compared with itself: *Compared* counts the files with a risk that
 it finds in a plain Pod, and kube-score has a rule for only two of the ten. *Missed* means that the rule
 stayed silent, *Not scanned* that the scanner could not read the file or its kind.
 
@@ -96,6 +106,9 @@ somebody else wrote or a program generated.
 - `explain` does not run the scanners. It looks up the measured forms, so I tested it on 200 random
   mixtures that were not part of the measurement: 1132 of 1139 answers matched the real scanners.
   The other 7 are a Checkov rule that fires on every CronJob and ReplicationController, safe or not.
+- I also compared `explain` with the scanners on the 214 real files. They missed a risk in 18 cases, and `explain`
+  named 17 of them. The other one is in a Kustomize patch, not a complete manifest. The first run also gave 11 false
+  alarms, all about one Checkov rule. I fixed that with the same files, so they no longer count as an independent test.
 
 [docs/causes.md](docs/causes.md) shows the lines of code behind each gap, and [docs/method.md](docs/method.md) describes the test, its limits, and how to run it yourself. The idea is
 [metamorphic testing](https://en.wikipedia.org/wiki/Metamorphic_testing): change the input in a way that

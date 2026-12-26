@@ -7,14 +7,20 @@ inputs:
   path:
     description: Manifest or folder
     default: .
+  scanner:
+    description: The scanner that you use, such as trivy. Several names are separated by spaces. Empty means all seven.
+    default: ""
 runs:
   using: composite
   steps:
     - shell: bash
       env:
         TARGET: ${{ inputs.path }}
+        NAMES: ${{ inputs.scanner }}
         ACTION: ${{ github.action_path }}
       run: |
         python3 -m venv "$RUNNER_TEMP/blindspots"
         "$RUNNER_TEMP/blindspots/bin/pip" install --quiet "$ACTION"
-        "$RUNNER_TEMP/blindspots/bin/blindspots" explain "$TARGET"
+        options=(--format github)
+        for name in $NAMES; do options+=(--scanner "$name"); done
+        "$RUNNER_TEMP/blindspots/bin/blindspots" explain "${options[@]}" "$TARGET"

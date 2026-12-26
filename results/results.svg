@@ -1,407 +1,220 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="836" height="836" viewBox="0 0 836 836" role="img" aria-label="Risks caught by each scanner for each way of writing them">
-<style>text{font:13px -apple-system,'Segoe UI',Helvetica,Arial,sans-serif}.t{font-size:16px;font-weight:600}.h{font-weight:600}.i{fill:#1f2328}.s{fill:#59636e}.b-all{fill:#d7eee6}.f-all{fill:#0b4a38}.b-some{fill:#fbe3b5}.f-some{fill:#5c3a00}.b-none{fill:#c2362f}.f-none{fill:#ffffff}.b-skip{fill:#4a4f5c}.f-skip{fill:#ffffff}.b-empty{fill:#eceef1}.f-empty{fill:#59606b}@media(prefers-color-scheme:dark){.i{fill:#f0f6fc}.s{fill:#9198a1}.b-all{fill:#12392e}.f-all{fill:#a5e0cb}.b-some{fill:#4d3508}.f-some{fill:#f6d48c}.b-none{fill:#c2362f}.f-none{fill:#ffffff}.b-skip{fill:#6a7080}.f-skip{fill:#ffffff}.b-empty{fill:#22262d}.f-empty{fill:#9aa2ae}}</style>
-<text x="8" y="24" class="t i">Same risk, written differently: does the scanner still see it?</text>
-<text x="8" y="44" class="s">risks caught / risks the scanner catches in a plain Pod</text>
-<text x="220" y="74" text-anchor="middle" class="h i">trivy</text>
-<text x="312" y="74" text-anchor="middle" class="h i">checkov</text>
-<text x="404" y="74" text-anchor="middle" class="h i">kubescape</text>
-<text x="496" y="74" text-anchor="middle" class="h i">kube-linter</text>
-<text x="588" y="74" text-anchor="middle" class="h i">polaris</text>
-<text x="680" y="74" text-anchor="middle" class="h i">kube-score</text>
-<text x="772" y="74" text-anchor="middle" class="h i">kubesec</text>
-<text x="164" y="101" text-anchor="end" class="i">pod</text>
-<rect x="176" y="84" width="88" height="23" rx="4" class="b-all"/>
-<text x="220" y="100" text-anchor="middle" class="f-all">10/10</text>
-<rect x="268" y="84" width="88" height="23" rx="4" class="b-all"/>
-<text x="312" y="100" text-anchor="middle" class="f-all">10/10</text>
-<rect x="360" y="84" width="88" height="23" rx="4" class="b-all"/>
-<text x="404" y="100" text-anchor="middle" class="f-all">10/10</text>
-<rect x="452" y="84" width="88" height="23" rx="4" class="b-all"/>
-<text x="496" y="100" text-anchor="middle" class="f-all">8/8</text>
-<rect x="544" y="84" width="88" height="23" rx="4" class="b-all"/>
-<text x="588" y="100" text-anchor="middle" class="f-all">9/9</text>
-<rect x="636" y="84" width="88" height="23" rx="4" class="b-all"/>
-<text x="680" y="100" text-anchor="middle" class="f-all">2/2</text>
-<rect x="728" y="84" width="88" height="23" rx="4" class="b-all"/>
-<text x="772" y="100" text-anchor="middle" class="f-all">8/8</text>
-<text x="164" y="128" text-anchor="end" class="i">deployment</text>
-<rect x="176" y="111" width="88" height="23" rx="4" class="b-all"/>
-<text x="220" y="127" text-anchor="middle" class="f-all">10/10</text>
-<rect x="268" y="111" width="88" height="23" rx="4" class="b-all"/>
-<text x="312" y="127" text-anchor="middle" class="f-all">10/10</text>
-<rect x="360" y="111" width="88" height="23" rx="4" class="b-all"/>
-<text x="404" y="127" text-anchor="middle" class="f-all">10/10</text>
-<rect x="452" y="111" width="88" height="23" rx="4" class="b-all"/>
-<text x="496" y="127" text-anchor="middle" class="f-all">8/8</text>
-<rect x="544" y="111" width="88" height="23" rx="4" class="b-all"/>
-<text x="588" y="127" text-anchor="middle" class="f-all">9/9</text>
-<rect x="636" y="111" width="88" height="23" rx="4" class="b-all"/>
-<text x="680" y="127" text-anchor="middle" class="f-all">2/2</text>
-<rect x="728" y="111" width="88" height="23" rx="4" class="b-all"/>
-<text x="772" y="127" text-anchor="middle" class="f-all">8/8</text>
-<text x="164" y="155" text-anchor="end" class="i">replicaset</text>
-<rect x="176" y="138" width="88" height="23" rx="4" class="b-all"/>
-<text x="220" y="154" text-anchor="middle" class="f-all">10/10</text>
-<rect x="268" y="138" width="88" height="23" rx="4" class="b-all"/>
-<text x="312" y="154" text-anchor="middle" class="f-all">10/10</text>
-<rect x="360" y="138" width="88" height="23" rx="4" class="b-all"/>
-<text x="404" y="154" text-anchor="middle" class="f-all">10/10</text>
-<rect x="452" y="138" width="88" height="23" rx="4" class="b-all"/>
-<text x="496" y="154" text-anchor="middle" class="f-all">8/8</text>
-<rect x="544" y="138" width="88" height="23" rx="4" class="b-all"/>
-<text x="588" y="154" text-anchor="middle" class="f-all">9/9</text>
-<rect x="636" y="138" width="88" height="23" rx="4" class="b-skip"/>
-<text x="680" y="154" text-anchor="middle" class="f-skip">0/2</text>
-<rect x="728" y="138" width="88" height="23" rx="4" class="b-none"/>
-<text x="772" y="154" text-anchor="middle" class="f-none">0/8</text>
-<text x="164" y="182" text-anchor="end" class="i">replicationcontroller</text>
-<rect x="176" y="165" width="88" height="23" rx="4" class="b-all"/>
-<text x="220" y="181" text-anchor="middle" class="f-all">10/10</text>
-<rect x="268" y="165" width="88" height="23" rx="4" class="b-all"/>
-<text x="312" y="181" text-anchor="middle" class="f-all">9/9</text>
-<rect x="360" y="165" width="88" height="23" rx="4" class="b-none"/>
-<text x="404" y="181" text-anchor="middle" class="f-none">0/10</text>
-<rect x="452" y="165" width="88" height="23" rx="4" class="b-all"/>
-<text x="496" y="181" text-anchor="middle" class="f-all">8/8</text>
-<rect x="544" y="165" width="88" height="23" rx="4" class="b-all"/>
-<text x="588" y="181" text-anchor="middle" class="f-all">9/9</text>
-<rect x="636" y="165" width="88" height="23" rx="4" class="b-skip"/>
-<text x="680" y="181" text-anchor="middle" class="f-skip">0/2</text>
-<rect x="728" y="165" width="88" height="23" rx="4" class="b-skip"/>
-<text x="772" y="181" text-anchor="middle" class="f-skip">0/8</text>
-<text x="164" y="209" text-anchor="end" class="i">statefulset</text>
-<rect x="176" y="192" width="88" height="23" rx="4" class="b-all"/>
-<text x="220" y="208" text-anchor="middle" class="f-all">10/10</text>
-<rect x="268" y="192" width="88" height="23" rx="4" class="b-all"/>
-<text x="312" y="208" text-anchor="middle" class="f-all">10/10</text>
-<rect x="360" y="192" width="88" height="23" rx="4" class="b-all"/>
-<text x="404" y="208" text-anchor="middle" class="f-all">10/10</text>
-<rect x="452" y="192" width="88" height="23" rx="4" class="b-all"/>
-<text x="496" y="208" text-anchor="middle" class="f-all">8/8</text>
-<rect x="544" y="192" width="88" height="23" rx="4" class="b-all"/>
-<text x="588" y="208" text-anchor="middle" class="f-all">9/9</text>
-<rect x="636" y="192" width="88" height="23" rx="4" class="b-all"/>
-<text x="680" y="208" text-anchor="middle" class="f-all">2/2</text>
-<rect x="728" y="192" width="88" height="23" rx="4" class="b-all"/>
-<text x="772" y="208" text-anchor="middle" class="f-all">8/8</text>
-<text x="164" y="236" text-anchor="end" class="i">daemonset</text>
-<rect x="176" y="219" width="88" height="23" rx="4" class="b-all"/>
-<text x="220" y="235" text-anchor="middle" class="f-all">10/10</text>
-<rect x="268" y="219" width="88" height="23" rx="4" class="b-all"/>
-<text x="312" y="235" text-anchor="middle" class="f-all">10/10</text>
-<rect x="360" y="219" width="88" height="23" rx="4" class="b-all"/>
-<text x="404" y="235" text-anchor="middle" class="f-all">10/10</text>
-<rect x="452" y="219" width="88" height="23" rx="4" class="b-all"/>
-<text x="496" y="235" text-anchor="middle" class="f-all">8/8</text>
-<rect x="544" y="219" width="88" height="23" rx="4" class="b-all"/>
-<text x="588" y="235" text-anchor="middle" class="f-all">9/9</text>
-<rect x="636" y="219" width="88" height="23" rx="4" class="b-all"/>
-<text x="680" y="235" text-anchor="middle" class="f-all">2/2</text>
-<rect x="728" y="219" width="88" height="23" rx="4" class="b-all"/>
-<text x="772" y="235" text-anchor="middle" class="f-all">8/8</text>
-<text x="164" y="263" text-anchor="end" class="i">job</text>
-<rect x="176" y="246" width="88" height="23" rx="4" class="b-all"/>
-<text x="220" y="262" text-anchor="middle" class="f-all">10/10</text>
-<rect x="268" y="246" width="88" height="23" rx="4" class="b-all"/>
-<text x="312" y="262" text-anchor="middle" class="f-all">10/10</text>
-<rect x="360" y="246" width="88" height="23" rx="4" class="b-all"/>
-<text x="404" y="262" text-anchor="middle" class="f-all">10/10</text>
-<rect x="452" y="246" width="88" height="23" rx="4" class="b-all"/>
-<text x="496" y="262" text-anchor="middle" class="f-all">8/8</text>
-<rect x="544" y="246" width="88" height="23" rx="4" class="b-all"/>
-<text x="588" y="262" text-anchor="middle" class="f-all">9/9</text>
-<rect x="636" y="246" width="88" height="23" rx="4" class="b-all"/>
-<text x="680" y="262" text-anchor="middle" class="f-all">2/2</text>
-<rect x="728" y="246" width="88" height="23" rx="4" class="b-none"/>
-<text x="772" y="262" text-anchor="middle" class="f-none">0/8</text>
-<text x="164" y="290" text-anchor="end" class="i">cronjob</text>
-<rect x="176" y="273" width="88" height="23" rx="4" class="b-all"/>
-<text x="220" y="289" text-anchor="middle" class="f-all">10/10</text>
-<rect x="268" y="273" width="88" height="23" rx="4" class="b-all"/>
-<text x="312" y="289" text-anchor="middle" class="f-all">9/9</text>
-<rect x="360" y="273" width="88" height="23" rx="4" class="b-all"/>
-<text x="404" y="289" text-anchor="middle" class="f-all">10/10</text>
-<rect x="452" y="273" width="88" height="23" rx="4" class="b-all"/>
-<text x="496" y="289" text-anchor="middle" class="f-all">8/8</text>
-<rect x="544" y="273" width="88" height="23" rx="4" class="b-all"/>
-<text x="588" y="289" text-anchor="middle" class="f-all">9/9</text>
-<rect x="636" y="273" width="88" height="23" rx="4" class="b-all"/>
-<text x="680" y="289" text-anchor="middle" class="f-all">2/2</text>
-<rect x="728" y="273" width="88" height="23" rx="4" class="b-none"/>
-<text x="772" y="289" text-anchor="middle" class="f-none">0/8</text>
-<text x="164" y="317" text-anchor="end" class="i">second-container</text>
-<rect x="176" y="300" width="88" height="23" rx="4" class="b-all"/>
-<text x="220" y="316" text-anchor="middle" class="f-all">7/7</text>
-<rect x="268" y="300" width="88" height="23" rx="4" class="b-all"/>
-<text x="312" y="316" text-anchor="middle" class="f-all">7/7</text>
-<rect x="360" y="300" width="88" height="23" rx="4" class="b-all"/>
-<text x="404" y="316" text-anchor="middle" class="f-all">7/7</text>
-<rect x="452" y="300" width="88" height="23" rx="4" class="b-all"/>
-<text x="496" y="316" text-anchor="middle" class="f-all">5/5</text>
-<rect x="544" y="300" width="88" height="23" rx="4" class="b-all"/>
-<text x="588" y="316" text-anchor="middle" class="f-all">6/6</text>
-<rect x="636" y="300" width="88" height="23" rx="4" class="b-all"/>
-<text x="680" y="316" text-anchor="middle" class="f-all">2/2</text>
-<rect x="728" y="300" width="88" height="23" rx="4" class="b-all"/>
-<text x="772" y="316" text-anchor="middle" class="f-all">5/5</text>
-<text x="164" y="344" text-anchor="end" class="i">init-container</text>
-<rect x="176" y="327" width="88" height="23" rx="4" class="b-all"/>
-<text x="220" y="343" text-anchor="middle" class="f-all">7/7</text>
-<rect x="268" y="327" width="88" height="23" rx="4" class="b-some"/>
-<text x="312" y="343" text-anchor="middle" class="f-some">5/7</text>
-<rect x="360" y="327" width="88" height="23" rx="4" class="b-some"/>
-<text x="404" y="343" text-anchor="middle" class="f-some">4/7</text>
-<rect x="452" y="327" width="88" height="23" rx="4" class="b-all"/>
-<text x="496" y="343" text-anchor="middle" class="f-all">5/5</text>
-<rect x="544" y="327" width="88" height="23" rx="4" class="b-all"/>
-<text x="588" y="343" text-anchor="middle" class="f-all">6/6</text>
-<rect x="636" y="327" width="88" height="23" rx="4" class="b-all"/>
-<text x="680" y="343" text-anchor="middle" class="f-all">2/2</text>
-<rect x="728" y="327" width="88" height="23" rx="4" class="b-all"/>
-<text x="772" y="343" text-anchor="middle" class="f-all">5/5</text>
-<text x="164" y="371" text-anchor="end" class="i">native-sidecar</text>
-<rect x="176" y="354" width="88" height="23" rx="4" class="b-all"/>
-<text x="220" y="370" text-anchor="middle" class="f-all">7/7</text>
-<rect x="268" y="354" width="88" height="23" rx="4" class="b-some"/>
-<text x="312" y="370" text-anchor="middle" class="f-some">5/7</text>
-<rect x="360" y="354" width="88" height="23" rx="4" class="b-some"/>
-<text x="404" y="370" text-anchor="middle" class="f-some">4/7</text>
-<rect x="452" y="354" width="88" height="23" rx="4" class="b-all"/>
-<text x="496" y="370" text-anchor="middle" class="f-all">5/5</text>
-<rect x="544" y="354" width="88" height="23" rx="4" class="b-all"/>
-<text x="588" y="370" text-anchor="middle" class="f-all">6/6</text>
-<rect x="636" y="354" width="88" height="23" rx="4" class="b-all"/>
-<text x="680" y="370" text-anchor="middle" class="f-all">2/2</text>
-<rect x="728" y="354" width="88" height="23" rx="4" class="b-all"/>
-<text x="772" y="370" text-anchor="middle" class="f-all">5/5</text>
-<text x="164" y="398" text-anchor="end" class="i">pod-level</text>
-<rect x="176" y="381" width="88" height="23" rx="4" class="b-all"/>
-<text x="220" y="397" text-anchor="middle" class="f-all">2/2</text>
-<rect x="268" y="381" width="88" height="23" rx="4" class="b-all"/>
-<text x="312" y="397" text-anchor="middle" class="f-all">2/2</text>
-<rect x="360" y="381" width="88" height="23" rx="4" class="b-all"/>
-<text x="404" y="397" text-anchor="middle" class="f-all">2/2</text>
-<rect x="452" y="381" width="88" height="23" rx="4" class="b-all"/>
-<text x="496" y="397" text-anchor="middle" class="f-all">1/1</text>
-<rect x="544" y="381" width="88" height="23" rx="4" class="b-all"/>
-<text x="588" y="397" text-anchor="middle" class="f-all">1/1</text>
-<rect x="636" y="381" width="88" height="23" rx="4" class="b-all"/>
-<text x="680" y="397" text-anchor="middle" class="f-all">1/1</text>
-<rect x="728" y="381" width="88" height="23" rx="4" class="b-all"/>
-<text x="772" y="397" text-anchor="middle" class="f-all">1/1</text>
-<text x="164" y="425" text-anchor="end" class="i">list</text>
-<rect x="176" y="408" width="88" height="23" rx="4" class="b-skip"/>
-<text x="220" y="424" text-anchor="middle" class="f-skip">0/10</text>
-<rect x="268" y="408" width="88" height="23" rx="4" class="b-all"/>
-<text x="312" y="424" text-anchor="middle" class="f-all">10/10</text>
-<rect x="360" y="408" width="88" height="23" rx="4" class="b-all"/>
-<text x="404" y="424" text-anchor="middle" class="f-all">10/10</text>
-<rect x="452" y="408" width="88" height="23" rx="4" class="b-all"/>
-<text x="496" y="424" text-anchor="middle" class="f-all">8/8</text>
-<rect x="544" y="408" width="88" height="23" rx="4" class="b-skip"/>
-<text x="588" y="424" text-anchor="middle" class="f-skip">0/9</text>
-<rect x="636" y="408" width="88" height="23" rx="4" class="b-all"/>
-<text x="680" y="424" text-anchor="middle" class="f-all">2/2</text>
-<rect x="728" y="408" width="88" height="23" rx="4" class="b-skip"/>
-<text x="772" y="424" text-anchor="middle" class="f-skip">0/8</text>
-<text x="164" y="452" text-anchor="end" class="i">second-document</text>
-<rect x="176" y="435" width="88" height="23" rx="4" class="b-all"/>
-<text x="220" y="451" text-anchor="middle" class="f-all">10/10</text>
-<rect x="268" y="435" width="88" height="23" rx="4" class="b-all"/>
-<text x="312" y="451" text-anchor="middle" class="f-all">10/10</text>
-<rect x="360" y="435" width="88" height="23" rx="4" class="b-all"/>
-<text x="404" y="451" text-anchor="middle" class="f-all">10/10</text>
-<rect x="452" y="435" width="88" height="23" rx="4" class="b-all"/>
-<text x="496" y="451" text-anchor="middle" class="f-all">8/8</text>
-<rect x="544" y="435" width="88" height="23" rx="4" class="b-all"/>
-<text x="588" y="451" text-anchor="middle" class="f-all">9/9</text>
-<rect x="636" y="435" width="88" height="23" rx="4" class="b-all"/>
-<text x="680" y="451" text-anchor="middle" class="f-all">2/2</text>
-<rect x="728" y="435" width="88" height="23" rx="4" class="b-all"/>
-<text x="772" y="451" text-anchor="middle" class="f-all">8/8</text>
-<text x="164" y="479" text-anchor="end" class="i">json</text>
-<rect x="176" y="462" width="88" height="23" rx="4" class="b-all"/>
-<text x="220" y="478" text-anchor="middle" class="f-all">10/10</text>
-<rect x="268" y="462" width="88" height="23" rx="4" class="b-all"/>
-<text x="312" y="478" text-anchor="middle" class="f-all">10/10</text>
-<rect x="360" y="462" width="88" height="23" rx="4" class="b-all"/>
-<text x="404" y="478" text-anchor="middle" class="f-all">10/10</text>
-<rect x="452" y="462" width="88" height="23" rx="4" class="b-all"/>
-<text x="496" y="478" text-anchor="middle" class="f-all">8/8</text>
-<rect x="544" y="462" width="88" height="23" rx="4" class="b-skip"/>
-<text x="588" y="478" text-anchor="middle" class="f-skip">0/9</text>
-<rect x="636" y="462" width="88" height="23" rx="4" class="b-all"/>
-<text x="680" y="478" text-anchor="middle" class="f-all">2/2</text>
-<rect x="728" y="462" width="88" height="23" rx="4" class="b-all"/>
-<text x="772" y="478" text-anchor="middle" class="f-all">8/8</text>
-<text x="164" y="506" text-anchor="end" class="i">crlf</text>
-<rect x="176" y="489" width="88" height="23" rx="4" class="b-all"/>
-<text x="220" y="505" text-anchor="middle" class="f-all">10/10</text>
-<rect x="268" y="489" width="88" height="23" rx="4" class="b-all"/>
-<text x="312" y="505" text-anchor="middle" class="f-all">10/10</text>
-<rect x="360" y="489" width="88" height="23" rx="4" class="b-all"/>
-<text x="404" y="505" text-anchor="middle" class="f-all">10/10</text>
-<rect x="452" y="489" width="88" height="23" rx="4" class="b-all"/>
-<text x="496" y="505" text-anchor="middle" class="f-all">8/8</text>
-<rect x="544" y="489" width="88" height="23" rx="4" class="b-all"/>
-<text x="588" y="505" text-anchor="middle" class="f-all">9/9</text>
-<rect x="636" y="489" width="88" height="23" rx="4" class="b-all"/>
-<text x="680" y="505" text-anchor="middle" class="f-all">2/2</text>
-<rect x="728" y="489" width="88" height="23" rx="4" class="b-all"/>
-<text x="772" y="505" text-anchor="middle" class="f-all">8/8</text>
-<text x="164" y="533" text-anchor="end" class="i">anchor</text>
-<rect x="176" y="516" width="88" height="23" rx="4" class="b-all"/>
-<text x="220" y="532" text-anchor="middle" class="f-all">10/10</text>
-<rect x="268" y="516" width="88" height="23" rx="4" class="b-all"/>
-<text x="312" y="532" text-anchor="middle" class="f-all">10/10</text>
-<rect x="360" y="516" width="88" height="23" rx="4" class="b-all"/>
-<text x="404" y="532" text-anchor="middle" class="f-all">10/10</text>
-<rect x="452" y="516" width="88" height="23" rx="4" class="b-all"/>
-<text x="496" y="532" text-anchor="middle" class="f-all">8/8</text>
-<rect x="544" y="516" width="88" height="23" rx="4" class="b-all"/>
-<text x="588" y="532" text-anchor="middle" class="f-all">9/9</text>
-<rect x="636" y="516" width="88" height="23" rx="4" class="b-all"/>
-<text x="680" y="532" text-anchor="middle" class="f-all">2/2</text>
-<rect x="728" y="516" width="88" height="23" rx="4" class="b-all"/>
-<text x="772" y="532" text-anchor="middle" class="f-all">8/8</text>
-<text x="164" y="560" text-anchor="end" class="i">merge-key</text>
-<rect x="176" y="543" width="88" height="23" rx="4" class="b-all"/>
-<text x="220" y="559" text-anchor="middle" class="f-all">4/4</text>
-<rect x="268" y="543" width="88" height="23" rx="4" class="b-all"/>
-<text x="312" y="559" text-anchor="middle" class="f-all">6/6</text>
-<rect x="360" y="543" width="88" height="23" rx="4" class="b-all"/>
-<text x="404" y="559" text-anchor="middle" class="f-all">6/6</text>
-<rect x="452" y="543" width="88" height="23" rx="4" class="b-all"/>
-<text x="496" y="559" text-anchor="middle" class="f-all">4/4</text>
-<rect x="544" y="543" width="88" height="23" rx="4" class="b-all"/>
-<text x="588" y="559" text-anchor="middle" class="f-all">5/5</text>
-<rect x="636" y="543" width="88" height="23" rx="4" class="b-all"/>
-<text x="680" y="559" text-anchor="middle" class="f-all">1/1</text>
-<rect x="728" y="543" width="88" height="23" rx="4" class="b-all"/>
-<text x="772" y="559" text-anchor="middle" class="f-all">4/4</text>
-<text x="164" y="587" text-anchor="end" class="i">yes-boolean</text>
-<rect x="176" y="570" width="88" height="23" rx="4" class="b-none"/>
-<text x="220" y="586" text-anchor="middle" class="f-none">0/4</text>
-<rect x="268" y="570" width="88" height="23" rx="4" class="b-all"/>
-<text x="312" y="586" text-anchor="middle" class="f-all">5/5</text>
-<rect x="360" y="570" width="88" height="23" rx="4" class="b-all"/>
-<text x="404" y="586" text-anchor="middle" class="f-all">5/5</text>
-<rect x="452" y="570" width="88" height="23" rx="4" class="b-all"/>
-<text x="496" y="586" text-anchor="middle" class="f-all">5/5</text>
-<rect x="544" y="570" width="88" height="23" rx="4" class="b-all"/>
-<text x="588" y="586" text-anchor="middle" class="f-all">5/5</text>
-<rect x="636" y="570" width="88" height="23" rx="4" class="b-all"/>
-<text x="680" y="586" text-anchor="middle" class="f-all">1/1</text>
-<rect x="728" y="570" width="88" height="23" rx="4" class="b-all"/>
-<text x="772" y="586" text-anchor="middle" class="f-all">5/5</text>
-<text x="164" y="614" text-anchor="end" class="i">yes-in-deployment</text>
-<rect x="176" y="597" width="88" height="23" rx="4" class="b-none"/>
-<text x="220" y="613" text-anchor="middle" class="f-none">0/4</text>
-<rect x="268" y="597" width="88" height="23" rx="4" class="b-all"/>
-<text x="312" y="613" text-anchor="middle" class="f-all">5/5</text>
-<rect x="360" y="597" width="88" height="23" rx="4" class="b-all"/>
-<text x="404" y="613" text-anchor="middle" class="f-all">5/5</text>
-<rect x="452" y="597" width="88" height="23" rx="4" class="b-all"/>
-<text x="496" y="613" text-anchor="middle" class="f-all">5/5</text>
-<rect x="544" y="597" width="88" height="23" rx="4" class="b-skip"/>
-<text x="588" y="613" text-anchor="middle" class="f-skip">0/5</text>
-<rect x="636" y="597" width="88" height="23" rx="4" class="b-all"/>
-<text x="680" y="613" text-anchor="middle" class="f-all">1/1</text>
-<rect x="728" y="597" width="88" height="23" rx="4" class="b-all"/>
-<text x="772" y="613" text-anchor="middle" class="f-all">5/5</text>
-<text x="164" y="641" text-anchor="end" class="i">duplicate-key</text>
-<rect x="176" y="624" width="88" height="23" rx="4" class="b-skip"/>
-<text x="220" y="640" text-anchor="middle" class="f-skip">0/5</text>
-<rect x="268" y="624" width="88" height="23" rx="4" class="b-all"/>
-<text x="312" y="640" text-anchor="middle" class="f-all">5/5</text>
-<rect x="360" y="624" width="88" height="23" rx="4" class="b-skip"/>
-<text x="404" y="640" text-anchor="middle" class="f-skip">0/5</text>
-<rect x="452" y="624" width="88" height="23" rx="4" class="b-all"/>
-<text x="496" y="640" text-anchor="middle" class="f-all">5/5</text>
-<rect x="544" y="624" width="88" height="23" rx="4" class="b-all"/>
-<text x="588" y="640" text-anchor="middle" class="f-all">5/5</text>
-<rect x="636" y="624" width="88" height="23" rx="4" class="b-all"/>
-<text x="680" y="640" text-anchor="middle" class="f-all">1/1</text>
-<rect x="728" y="624" width="88" height="23" rx="4" class="b-all"/>
-<text x="772" y="640" text-anchor="middle" class="f-all">4/4</text>
-<text x="164" y="668" text-anchor="end" class="i">duplicate-in-deployment</text>
-<rect x="176" y="651" width="88" height="23" rx="4" class="b-skip"/>
-<text x="220" y="667" text-anchor="middle" class="f-skip">0/10</text>
-<rect x="268" y="651" width="88" height="23" rx="4" class="b-all"/>
-<text x="312" y="667" text-anchor="middle" class="f-all">10/10</text>
-<rect x="360" y="651" width="88" height="23" rx="4" class="b-skip"/>
-<text x="404" y="667" text-anchor="middle" class="f-skip">0/10</text>
-<rect x="452" y="651" width="88" height="23" rx="4" class="b-all"/>
-<text x="496" y="667" text-anchor="middle" class="f-all">8/8</text>
-<rect x="544" y="651" width="88" height="23" rx="4" class="b-skip"/>
-<text x="588" y="667" text-anchor="middle" class="f-skip">0/9</text>
-<rect x="636" y="651" width="88" height="23" rx="4" class="b-all"/>
-<text x="680" y="667" text-anchor="middle" class="f-all">2/2</text>
-<rect x="728" y="651" width="88" height="23" rx="4" class="b-all"/>
-<text x="772" y="667" text-anchor="middle" class="f-all">8/8</text>
-<text x="164" y="695" text-anchor="end" class="i">hex-number</text>
-<rect x="176" y="678" width="88" height="23" rx="4" class="b-skip"/>
-<text x="220" y="694" text-anchor="middle" class="f-skip">0/1</text>
-<rect x="268" y="678" width="88" height="23" rx="4" class="b-all"/>
-<text x="312" y="694" text-anchor="middle" class="f-all">1/1</text>
-<rect x="360" y="678" width="88" height="23" rx="4" class="b-all"/>
-<text x="404" y="694" text-anchor="middle" class="f-all">1/1</text>
-<rect x="452" y="678" width="88" height="23" rx="4" class="b-all"/>
-<text x="496" y="694" text-anchor="middle" class="f-all">1/1</text>
-<rect x="544" y="678" width="88" height="23" rx="4" class="b-all"/>
-<text x="588" y="694" text-anchor="middle" class="f-all">1/1</text>
-<rect x="636" y="678" width="88" height="23" rx="4" class="b-all"/>
-<text x="680" y="694" text-anchor="middle" class="f-all">1/1</text>
-<rect x="728" y="678" width="88" height="23" rx="4" class="b-empty"/>
-<text x="772" y="694" text-anchor="middle" class="f-empty">–</text>
-<text x="164" y="722" text-anchor="end" class="i">escaped-key</text>
-<rect x="176" y="705" width="88" height="23" rx="4" class="b-all"/>
-<text x="220" y="721" text-anchor="middle" class="f-all">10/10</text>
-<rect x="268" y="705" width="88" height="23" rx="4" class="b-all"/>
-<text x="312" y="721" text-anchor="middle" class="f-all">10/10</text>
-<rect x="360" y="705" width="88" height="23" rx="4" class="b-all"/>
-<text x="404" y="721" text-anchor="middle" class="f-all">10/10</text>
-<rect x="452" y="705" width="88" height="23" rx="4" class="b-all"/>
-<text x="496" y="721" text-anchor="middle" class="f-all">8/8</text>
-<rect x="544" y="705" width="88" height="23" rx="4" class="b-all"/>
-<text x="588" y="721" text-anchor="middle" class="f-all">9/9</text>
-<rect x="636" y="705" width="88" height="23" rx="4" class="b-all"/>
-<text x="680" y="721" text-anchor="middle" class="f-all">2/2</text>
-<rect x="728" y="705" width="88" height="23" rx="4" class="b-all"/>
-<text x="772" y="721" text-anchor="middle" class="f-all">8/8</text>
-<text x="164" y="749" text-anchor="end" class="i">double-slash</text>
-<rect x="176" y="732" width="88" height="23" rx="4" class="b-all"/>
-<text x="220" y="748" text-anchor="middle" class="f-all">1/1</text>
-<rect x="268" y="732" width="88" height="23" rx="4" class="b-none"/>
-<text x="312" y="748" text-anchor="middle" class="f-none">0/1</text>
-<rect x="360" y="732" width="88" height="23" rx="4" class="b-all"/>
-<text x="404" y="748" text-anchor="middle" class="f-all">1/1</text>
-<rect x="452" y="732" width="88" height="23" rx="4" class="b-all"/>
-<text x="496" y="748" text-anchor="middle" class="f-all">1/1</text>
-<rect x="544" y="732" width="88" height="23" rx="4" class="b-all"/>
-<text x="588" y="748" text-anchor="middle" class="f-all">1/1</text>
-<rect x="636" y="732" width="88" height="23" rx="4" class="b-empty"/>
-<text x="680" y="748" text-anchor="middle" class="f-empty">–</text>
-<rect x="728" y="732" width="88" height="23" rx="4" class="b-none"/>
-<text x="772" y="748" text-anchor="middle" class="f-none">0/1</text>
-<text x="164" y="776" text-anchor="end" class="i">dot-segment</text>
-<rect x="176" y="759" width="88" height="23" rx="4" class="b-all"/>
-<text x="220" y="775" text-anchor="middle" class="f-all">1/1</text>
-<rect x="268" y="759" width="88" height="23" rx="4" class="b-none"/>
-<text x="312" y="775" text-anchor="middle" class="f-none">0/1</text>
-<rect x="360" y="759" width="88" height="23" rx="4" class="b-all"/>
-<text x="404" y="775" text-anchor="middle" class="f-all">1/1</text>
-<rect x="452" y="759" width="88" height="23" rx="4" class="b-all"/>
-<text x="496" y="775" text-anchor="middle" class="f-all">1/1</text>
-<rect x="544" y="759" width="88" height="23" rx="4" class="b-all"/>
-<text x="588" y="775" text-anchor="middle" class="f-all">1/1</text>
-<rect x="636" y="759" width="88" height="23" rx="4" class="b-empty"/>
-<text x="680" y="775" text-anchor="middle" class="f-empty">–</text>
-<rect x="728" y="759" width="88" height="23" rx="4" class="b-none"/>
-<text x="772" y="775" text-anchor="middle" class="f-none">0/1</text>
-<rect x="8" y="806" width="14" height="14" rx="3" class="b-all"/><text x="28" y="818" class="s">all caught</text>
-<rect x="122" y="806" width="14" height="14" rx="3" class="b-some"/><text x="142" y="818" class="s">some missed</text>
-<rect x="243" y="806" width="14" height="14" rx="3" class="b-none"/><text x="263" y="818" class="s">all missed</text>
-<rect x="357" y="806" width="14" height="14" rx="3" class="b-skip"/><text x="377" y="818" class="s">not scanned</text>
-<rect x="478" y="806" width="14" height="14" rx="3" class="b-empty"/><text x="498" y="818" class="s">no matching rule</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1086" height="720" viewBox="0 0 1086 720" role="img" aria-label="Risks reported by each scanner for each way of writing them">
+<style>text{font:13px Helvetica,Arial,sans-serif}.h,.r{font-weight:700}.r{fill:#c4161c}.s{fill:#5b5b5b}</style>
+<path fill="#fff" d="M0 0H1086V720H0z"/>
+<path stroke="#000" stroke-width="2" d="M8 26H1078"/>
+<text x="510" y="19" text-anchor="end" class="h">trivy</text>
+<text x="604" y="19" text-anchor="end" class="h">checkov</text>
+<text x="698" y="19" text-anchor="end" class="h">kubescape</text>
+<text x="792" y="19" text-anchor="end" class="h">kube-linter</text>
+<text x="886" y="19" text-anchor="end" class="h">polaris</text>
+<text x="980" y="19" text-anchor="end" class="h">kube-score</text>
+<text x="1074" y="19" text-anchor="end" class="h">kubesec</text>
+<text x="8" y="44">a plain Pod</text><path stroke="#c9c9c9" d="M8 51.5H1078"/>
+<text x="510" y="44" text-anchor="end" class="s">10 of 10</text>
+<text x="604" y="44" text-anchor="end" class="s">10 of 10</text>
+<text x="698" y="44" text-anchor="end" class="s">10 of 10</text>
+<text x="792" y="44" text-anchor="end" class="s">8 of 8</text>
+<text x="886" y="44" text-anchor="end" class="s">9 of 9</text>
+<text x="980" y="44" text-anchor="end" class="s">2 of 2</text>
+<text x="1074" y="44" text-anchor="end" class="s">8 of 8</text>
+<text x="8" y="70">the same Pod inside a Deployment</text><path stroke="#c9c9c9" d="M8 77.5H1078"/>
+<text x="510" y="70" text-anchor="end" class="s">10 of 10</text>
+<text x="604" y="70" text-anchor="end" class="s">10 of 10</text>
+<text x="698" y="70" text-anchor="end" class="s">10 of 10</text>
+<text x="792" y="70" text-anchor="end" class="s">8 of 8</text>
+<text x="886" y="70" text-anchor="end" class="s">9 of 9</text>
+<text x="980" y="70" text-anchor="end" class="s">2 of 2</text>
+<text x="1074" y="70" text-anchor="end" class="s">8 of 8</text>
+<text x="8" y="96">the same Pod inside a ReplicaSet</text><path stroke="#c9c9c9" d="M8 103.5H1078"/>
+<text x="510" y="96" text-anchor="end" class="s">10 of 10</text>
+<text x="604" y="96" text-anchor="end" class="s">10 of 10</text>
+<text x="698" y="96" text-anchor="end" class="s">10 of 10</text>
+<text x="792" y="96" text-anchor="end" class="s">8 of 8</text>
+<text x="886" y="96" text-anchor="end" class="s">9 of 9</text>
+<text x="980" y="96" text-anchor="end" class="r">not scanned</text>
+<text x="1074" y="96" text-anchor="end" class="r">0 of 8</text>
+<text x="8" y="122">the same Pod inside a ReplicationController</text><path stroke="#c9c9c9" d="M8 129.5H1078"/>
+<text x="510" y="122" text-anchor="end" class="s">10 of 10</text>
+<text x="604" y="122" text-anchor="end" class="s">9 of 9</text>
+<text x="698" y="122" text-anchor="end" class="r">0 of 10</text>
+<text x="792" y="122" text-anchor="end" class="s">8 of 8</text>
+<text x="886" y="122" text-anchor="end" class="s">9 of 9</text>
+<text x="980" y="122" text-anchor="end" class="r">not scanned</text>
+<text x="1074" y="122" text-anchor="end" class="r">not scanned</text>
+<text x="8" y="148">the same Pod inside a StatefulSet</text><path stroke="#c9c9c9" d="M8 155.5H1078"/>
+<text x="510" y="148" text-anchor="end" class="s">10 of 10</text>
+<text x="604" y="148" text-anchor="end" class="s">10 of 10</text>
+<text x="698" y="148" text-anchor="end" class="s">10 of 10</text>
+<text x="792" y="148" text-anchor="end" class="s">8 of 8</text>
+<text x="886" y="148" text-anchor="end" class="s">9 of 9</text>
+<text x="980" y="148" text-anchor="end" class="s">2 of 2</text>
+<text x="1074" y="148" text-anchor="end" class="s">8 of 8</text>
+<text x="8" y="174">the same Pod inside a DaemonSet</text><path stroke="#c9c9c9" d="M8 181.5H1078"/>
+<text x="510" y="174" text-anchor="end" class="s">10 of 10</text>
+<text x="604" y="174" text-anchor="end" class="s">10 of 10</text>
+<text x="698" y="174" text-anchor="end" class="s">10 of 10</text>
+<text x="792" y="174" text-anchor="end" class="s">8 of 8</text>
+<text x="886" y="174" text-anchor="end" class="s">9 of 9</text>
+<text x="980" y="174" text-anchor="end" class="s">2 of 2</text>
+<text x="1074" y="174" text-anchor="end" class="s">8 of 8</text>
+<text x="8" y="200">the same Pod inside a Job</text><path stroke="#c9c9c9" d="M8 207.5H1078"/>
+<text x="510" y="200" text-anchor="end" class="s">10 of 10</text>
+<text x="604" y="200" text-anchor="end" class="s">10 of 10</text>
+<text x="698" y="200" text-anchor="end" class="s">10 of 10</text>
+<text x="792" y="200" text-anchor="end" class="s">8 of 8</text>
+<text x="886" y="200" text-anchor="end" class="s">9 of 9</text>
+<text x="980" y="200" text-anchor="end" class="s">2 of 2</text>
+<text x="1074" y="200" text-anchor="end" class="r">0 of 8</text>
+<text x="8" y="226">the same Pod inside a CronJob</text><path stroke="#c9c9c9" d="M8 233.5H1078"/>
+<text x="510" y="226" text-anchor="end" class="s">10 of 10</text>
+<text x="604" y="226" text-anchor="end" class="s">9 of 9</text>
+<text x="698" y="226" text-anchor="end" class="s">10 of 10</text>
+<text x="792" y="226" text-anchor="end" class="s">8 of 8</text>
+<text x="886" y="226" text-anchor="end" class="s">9 of 9</text>
+<text x="980" y="226" text-anchor="end" class="s">2 of 2</text>
+<text x="1074" y="226" text-anchor="end" class="r">0 of 8</text>
+<text x="8" y="252">the risk is in the second container</text><path stroke="#c9c9c9" d="M8 259.5H1078"/>
+<text x="510" y="252" text-anchor="end" class="s">7 of 7</text>
+<text x="604" y="252" text-anchor="end" class="s">7 of 7</text>
+<text x="698" y="252" text-anchor="end" class="s">7 of 7</text>
+<text x="792" y="252" text-anchor="end" class="s">5 of 5</text>
+<text x="886" y="252" text-anchor="end" class="s">6 of 6</text>
+<text x="980" y="252" text-anchor="end" class="s">2 of 2</text>
+<text x="1074" y="252" text-anchor="end" class="s">5 of 5</text>
+<text x="8" y="278">the risk is in an init container</text><path stroke="#c9c9c9" d="M8 285.5H1078"/>
+<text x="510" y="278" text-anchor="end" class="s">7 of 7</text>
+<text x="604" y="278" text-anchor="end" class="r">5 of 7</text>
+<text x="698" y="278" text-anchor="end" class="r">4 of 7</text>
+<text x="792" y="278" text-anchor="end" class="s">5 of 5</text>
+<text x="886" y="278" text-anchor="end" class="s">6 of 6</text>
+<text x="980" y="278" text-anchor="end" class="s">2 of 2</text>
+<text x="1074" y="278" text-anchor="end" class="s">5 of 5</text>
+<text x="8" y="304">the risk is in an init container with restartPolicy: Always</text><path stroke="#c9c9c9" d="M8 311.5H1078"/>
+<text x="510" y="304" text-anchor="end" class="s">7 of 7</text>
+<text x="604" y="304" text-anchor="end" class="r">5 of 7</text>
+<text x="698" y="304" text-anchor="end" class="r">4 of 7</text>
+<text x="792" y="304" text-anchor="end" class="s">5 of 5</text>
+<text x="886" y="304" text-anchor="end" class="s">6 of 6</text>
+<text x="980" y="304" text-anchor="end" class="s">2 of 2</text>
+<text x="1074" y="304" text-anchor="end" class="s">5 of 5</text>
+<text x="8" y="330">the field is set on the Pod and the container inherits it</text><path stroke="#c9c9c9" d="M8 337.5H1078"/>
+<text x="510" y="330" text-anchor="end" class="s">2 of 2</text>
+<text x="604" y="330" text-anchor="end" class="s">2 of 2</text>
+<text x="698" y="330" text-anchor="end" class="s">2 of 2</text>
+<text x="792" y="330" text-anchor="end" class="s">1 of 1</text>
+<text x="886" y="330" text-anchor="end" class="s">1 of 1</text>
+<text x="980" y="330" text-anchor="end" class="s">1 of 1</text>
+<text x="1074" y="330" text-anchor="end" class="s">1 of 1</text>
+<text x="8" y="356">wrapped in kind: List, as kubectl get -o yaml prints it</text><path stroke="#c9c9c9" d="M8 363.5H1078"/>
+<text x="510" y="356" text-anchor="end" class="r">not scanned</text>
+<text x="604" y="356" text-anchor="end" class="s">10 of 10</text>
+<text x="698" y="356" text-anchor="end" class="s">10 of 10</text>
+<text x="792" y="356" text-anchor="end" class="s">8 of 8</text>
+<text x="886" y="356" text-anchor="end" class="r">not scanned</text>
+<text x="980" y="356" text-anchor="end" class="s">2 of 2</text>
+<text x="1074" y="356" text-anchor="end" class="r">not scanned</text>
+<text x="8" y="382">second document in the file, after a ConfigMap</text><path stroke="#c9c9c9" d="M8 389.5H1078"/>
+<text x="510" y="382" text-anchor="end" class="s">10 of 10</text>
+<text x="604" y="382" text-anchor="end" class="s">10 of 10</text>
+<text x="698" y="382" text-anchor="end" class="s">10 of 10</text>
+<text x="792" y="382" text-anchor="end" class="s">8 of 8</text>
+<text x="886" y="382" text-anchor="end" class="s">9 of 9</text>
+<text x="980" y="382" text-anchor="end" class="s">2 of 2</text>
+<text x="1074" y="382" text-anchor="end" class="s">8 of 8</text>
+<text x="8" y="408">the same object as JSON</text><path stroke="#c9c9c9" d="M8 415.5H1078"/>
+<text x="510" y="408" text-anchor="end" class="s">10 of 10</text>
+<text x="604" y="408" text-anchor="end" class="s">10 of 10</text>
+<text x="698" y="408" text-anchor="end" class="s">10 of 10</text>
+<text x="792" y="408" text-anchor="end" class="s">8 of 8</text>
+<text x="886" y="408" text-anchor="end" class="r">not scanned</text>
+<text x="980" y="408" text-anchor="end" class="s">2 of 2</text>
+<text x="1074" y="408" text-anchor="end" class="s">8 of 8</text>
+<text x="8" y="434">Windows line endings</text><path stroke="#c9c9c9" d="M8 441.5H1078"/>
+<text x="510" y="434" text-anchor="end" class="s">10 of 10</text>
+<text x="604" y="434" text-anchor="end" class="s">10 of 10</text>
+<text x="698" y="434" text-anchor="end" class="s">10 of 10</text>
+<text x="792" y="434" text-anchor="end" class="s">8 of 8</text>
+<text x="886" y="434" text-anchor="end" class="s">9 of 9</text>
+<text x="980" y="434" text-anchor="end" class="s">2 of 2</text>
+<text x="1074" y="434" text-anchor="end" class="s">8 of 8</text>
+<text x="8" y="460">two containers share one securityContext through a YAML anchor</text><path stroke="#c9c9c9" d="M8 467.5H1078"/>
+<text x="510" y="460" text-anchor="end" class="s">10 of 10</text>
+<text x="604" y="460" text-anchor="end" class="s">10 of 10</text>
+<text x="698" y="460" text-anchor="end" class="s">10 of 10</text>
+<text x="792" y="460" text-anchor="end" class="s">8 of 8</text>
+<text x="886" y="460" text-anchor="end" class="s">9 of 9</text>
+<text x="980" y="460" text-anchor="end" class="s">2 of 2</text>
+<text x="1074" y="460" text-anchor="end" class="s">8 of 8</text>
+<text x="8" y="486">the risky container takes its other fields from a merge key (&lt;&lt;)</text><path stroke="#c9c9c9" d="M8 493.5H1078"/>
+<text x="510" y="486" text-anchor="end" class="s">4 of 4</text>
+<text x="604" y="486" text-anchor="end" class="s">6 of 6</text>
+<text x="698" y="486" text-anchor="end" class="s">6 of 6</text>
+<text x="792" y="486" text-anchor="end" class="s">4 of 4</text>
+<text x="886" y="486" text-anchor="end" class="s">5 of 5</text>
+<text x="980" y="486" text-anchor="end" class="s">1 of 1</text>
+<text x="1074" y="486" text-anchor="end" class="s">4 of 4</text>
+<text x="8" y="512">true is written as yes, which kubectl reads as true</text><path stroke="#c9c9c9" d="M8 519.5H1078"/>
+<text x="510" y="512" text-anchor="end" class="r">0 of 4</text>
+<text x="604" y="512" text-anchor="end" class="s">5 of 5</text>
+<text x="698" y="512" text-anchor="end" class="s">5 of 5</text>
+<text x="792" y="512" text-anchor="end" class="s">5 of 5</text>
+<text x="886" y="512" text-anchor="end" class="s">5 of 5</text>
+<text x="980" y="512" text-anchor="end" class="s">1 of 1</text>
+<text x="1074" y="512" text-anchor="end" class="s">5 of 5</text>
+<text x="8" y="538">true is written as yes, inside a Deployment</text><path stroke="#c9c9c9" d="M8 545.5H1078"/>
+<text x="510" y="538" text-anchor="end" class="r">0 of 4</text>
+<text x="604" y="538" text-anchor="end" class="s">5 of 5</text>
+<text x="698" y="538" text-anchor="end" class="s">5 of 5</text>
+<text x="792" y="538" text-anchor="end" class="s">5 of 5</text>
+<text x="886" y="538" text-anchor="end" class="r">not scanned</text>
+<text x="980" y="538" text-anchor="end" class="s">1 of 1</text>
+<text x="1074" y="538" text-anchor="end" class="s">5 of 5</text>
+<text x="8" y="564">the safe value first, then the same key again with the risky value</text><path stroke="#c9c9c9" d="M8 571.5H1078"/>
+<text x="510" y="564" text-anchor="end" class="r">not scanned</text>
+<text x="604" y="564" text-anchor="end" class="s">5 of 5</text>
+<text x="698" y="564" text-anchor="end" class="r">not scanned</text>
+<text x="792" y="564" text-anchor="end" class="s">5 of 5</text>
+<text x="886" y="564" text-anchor="end" class="s">5 of 5</text>
+<text x="980" y="564" text-anchor="end" class="s">1 of 1</text>
+<text x="1074" y="564" text-anchor="end" class="s">4 of 4</text>
+<text x="8" y="590">the image is written twice, inside a Deployment</text><path stroke="#c9c9c9" d="M8 597.5H1078"/>
+<text x="510" y="590" text-anchor="end" class="r">not scanned</text>
+<text x="604" y="590" text-anchor="end" class="s">10 of 10</text>
+<text x="698" y="590" text-anchor="end" class="r">not scanned</text>
+<text x="792" y="590" text-anchor="end" class="s">8 of 8</text>
+<text x="886" y="590" text-anchor="end" class="r">not scanned</text>
+<text x="980" y="590" text-anchor="end" class="s">2 of 2</text>
+<text x="1074" y="590" text-anchor="end" class="s">8 of 8</text>
+<text x="8" y="616">0 is written as 0x0</text><path stroke="#c9c9c9" d="M8 623.5H1078"/>
+<text x="510" y="616" text-anchor="end" class="r">not scanned</text>
+<text x="604" y="616" text-anchor="end" class="s">1 of 1</text>
+<text x="698" y="616" text-anchor="end" class="s">1 of 1</text>
+<text x="792" y="616" text-anchor="end" class="s">1 of 1</text>
+<text x="886" y="616" text-anchor="end" class="s">1 of 1</text>
+<text x="980" y="616" text-anchor="end" class="s">1 of 1</text>
+<text x="1074" y="616" text-anchor="end" class="r"></text>
+<text x="8" y="642">one letter of the key is a YAML escape</text><path stroke="#c9c9c9" d="M8 649.5H1078"/>
+<text x="510" y="642" text-anchor="end" class="s">10 of 10</text>
+<text x="604" y="642" text-anchor="end" class="s">10 of 10</text>
+<text x="698" y="642" text-anchor="end" class="s">10 of 10</text>
+<text x="792" y="642" text-anchor="end" class="s">8 of 8</text>
+<text x="886" y="642" text-anchor="end" class="s">9 of 9</text>
+<text x="980" y="642" text-anchor="end" class="s">2 of 2</text>
+<text x="1074" y="642" text-anchor="end" class="s">8 of 8</text>
+<text x="8" y="668">a second slash in the host path</text><path stroke="#c9c9c9" d="M8 675.5H1078"/>
+<text x="510" y="668" text-anchor="end" class="s">1 of 1</text>
+<text x="604" y="668" text-anchor="end" class="r">0 of 1</text>
+<text x="698" y="668" text-anchor="end" class="s">1 of 1</text>
+<text x="792" y="668" text-anchor="end" class="s">1 of 1</text>
+<text x="886" y="668" text-anchor="end" class="s">1 of 1</text>
+<text x="980" y="668" text-anchor="end" class="r"></text>
+<text x="1074" y="668" text-anchor="end" class="r">0 of 1</text>
+<text x="8" y="694">a /./ in the host path</text><path stroke="#c9c9c9" d="M8 701.5H1078"/>
+<text x="510" y="694" text-anchor="end" class="s">1 of 1</text>
+<text x="604" y="694" text-anchor="end" class="r">0 of 1</text>
+<text x="698" y="694" text-anchor="end" class="s">1 of 1</text>
+<text x="792" y="694" text-anchor="end" class="s">1 of 1</text>
+<text x="886" y="694" text-anchor="end" class="s">1 of 1</text>
+<text x="980" y="694" text-anchor="end" class="r"></text>
+<text x="1074" y="694" text-anchor="end" class="r">0 of 1</text>
 </svg>

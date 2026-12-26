@@ -1,15 +1,17 @@
 import argparse
 import functools
 import json
+import os
 import re
 import shlex
 import shutil
 import subprocess
 import sys
 from collections import Counter
+from importlib import metadata
 from pathlib import Path
 
-from . import audit, measure, report
+from . import audit, measure, output, report
 from .explain import explain
 from .judge import Judge
 from .normalize import ManifestError, normalize
@@ -45,51 +47,77 @@ def run_normalize(parser, args):
     return 1 if failed else 0
 
 
+def own_version():
+    try:
+        return metadata.version("k8s-blindspots")
+    except metadata.PackageNotFoundError:
+        return "0"
+
+
+def show(findings, summary, args):
+    """Print the findings. SARIF is one JSON document, so its summary goes to standard error."""
+    if args.format == "sarif":
+        print(output.sarif(findings, own_version()))
+        print(summary, file=sys.stderr)
+        return
+    for line in getattr(output, args.format)(findings):
+        print(line)
+    print(summary)
+
+
+def skipped(unreadable, args):
+    """Name the files that could not be read. The exit code is 2 if such a file must not pass."""
+    for path, error in unreadable:
+        print(f"not checked: {path}: {error}", file=sys.stderr)
+    # A folder often holds templates that are not YAML yet. A file that was named must be readable.
+    named = {Path(path) for path in args.paths}
+    return 2 if any(args.strict or path in named for path, _ in unreadable) else 0
+
+
 def run_explain(parser, args):
-    hidden = total = 0
+    findings, total, unreadable = [], 0, []
     for path in audit.manifests(args.paths):
         try:
             rows = explain(path.read_bytes().decode(), path.suffix)
         except (ManifestError, UnicodeDecodeError, AttributeError, TypeError) as error:
-            print(f"skipped {path}: {str(error).splitlines()[0]}", file=sys.stderr)
+            unreadable.append((path, str(error).splitlines()[0]))
             continue
         total += len(rows)
         for row in rows:
-            blind = {name: s["reason"] for name, s in row["scanners"].items() if s["result"] == "hidden"}
-            hidden += bool(blind)
-            if blind:
-                print(f"{path}:{row['line']}: {row['risk']} in {row['object']}")
-            for reason in dict.fromkeys(blind.values()):
-                names = ", ".join(name for name in blind if blind[name] == reason)
-                print(f"    {names}: {reason[0].lower()}{reason[1:]}")
-    print(f"{total} {'risk' if total == 1 else 'risks'}, {hidden} hidden from at least one scanner")
-    return 1 if hidden else 0
+            blind = {name: s["reason"] for name, s in row["scanners"].items()
+                     if s["result"] == "hidden" and name in (args.scanner or SCANNERS)}
+            notes = [f"{', '.join(n for n in blind if blind[n] == reason)}: {reason[0].lower()}{reason[1:]}"
+                     for reason in dict.fromkeys(blind.values())]
+            if notes:
+                findings.append({"file": path, "line": row["line"], "risk": row["risk"], "object": row["object"], "notes": notes})
+    who = " or ".join(args.scanner) if args.scanner else "at least one scanner"
+    show(findings, f"{total} {'risk' if total == 1 else 'risks'}, {len(findings)} hidden from {who}", args)
+    return max(1 if findings else 0, skipped(unreadable, args))
 
 
 def run_audit(parser, args):
     ((name, binary),) = find_scanners(parser, [args.scanner]).items()
+    measured, installed = audit.measured_versions().get(name), version(name, binary)
+    if installed != measured:
+        print(f"{name} {installed} is installed, but its rules were measured with {measured}", file=sys.stderr)
     scan = functools.partial(SCANNERS[name], binary)
     rows, files, unreadable = audit.audit(args.paths, name, scan, args.jobs)
-    for path, error in unreadable:
-        print(f"skipped {path}: {error}", file=sys.stderr)
     say = {
-        audit.HIDDEN: "{scanner} does not see {risk}, but it does after normalizing",
-        audit.UNREAD: "{scanner} cannot read this file, but it finds {risk} after normalizing",
-        audit.SILENT: "{scanner} does not report {risk} in any form, check its exemptions",
+        audit.HIDDEN: "{scanner} does not see it, but it does after normalizing",
+        audit.UNREAD: "{scanner} cannot read this file, but it finds the risk after normalizing",
+        audit.SILENT: "{scanner} does not report it in any form, check its exemptions",
         audit.FAILED: "{scanner} failed: {error}",
     }
-    for row in rows:
-        if row["result"] in say:
-            text = say[row["result"]].format(scanner=name, **{**row, "error": " ".join(row["error"].split())[-200:]})
-            print(f"{row['file']}: {row['object']}: {text}")
+    findings = [
+        {**row, "notes": [say[row["result"]].format(scanner=name, error=" ".join(row["error"].split())[-200:])]}
+        for row in rows if row["result"] in say
+    ]
     count = Counter(row["result"] for row in rows)
     hidden = count[audit.HIDDEN] + count[audit.UNREAD]
-    print(f"{files} files with Pods, {len(rows)} risks, {hidden} hidden from {name}")
+    show(findings, f"{files} files with Pods, {len(rows)} risks, {hidden} hidden from {name}", args)
     if count[audit.NO_RULE]:
-        print(f"{name} has no rule for {count[audit.NO_RULE]} of the risks")
-    if count[audit.FAILED]:
-        return 2
-    return 1 if hidden else 0
+        print(f"{name} has no rule for {count[audit.NO_RULE]} of the risks", file=sys.stderr)
+    return max(1 if hidden else 0, 2 if count[audit.FAILED] else 0, skipped(unreadable, args))
 
 
 def run_test(parser, args):
@@ -111,10 +139,11 @@ def run_test(parser, args):
         # What `audit`, `explain` and the web page know about the scanners.
         code = Path(__file__).parent
         (code / "rules.json").write_text(json.dumps(report.rules(rows), indent=1) + "\n")
+        (code / "versions.json").write_text(json.dumps(versions, indent=1) + "\n")
         (code / "gaps.json").write_text(json.dumps(report.gaps(rows), indent=1) + "\n")
         page = report.page(rows, versions, files, code.parent / "examples")
         (code.parent / "docs" / "index.html").write_text(page)
-        (code.parent / "docs" / "eyes.svg").write_text(report.animation(code.parent / "examples"))
+        (code.parent / "docs" / "chart.svg").write_text(report.chart(code.parent / "examples"))
     gaps = (measure.MISSED, measure.NOT_SCANNED)
     for name in found:
         mine = [r for r in rows if r["scanner"] == name]
@@ -138,11 +167,16 @@ def main(argv=None):
 
     tell = commands.add_parser("explain", help="say which scanners would miss a risk in your manifests, and why")
     tell.add_argument("paths", nargs="+", type=Path, metavar="PATH", help="manifest or folder")
+    tell.add_argument("--scanner", action="append", choices=SCANNERS, help="only this scanner; can be repeated")
+    tell.add_argument("--strict", action="store_true", help="also fail when a file in a folder cannot be read")
+    tell.add_argument("--format", choices=output.FORMATS, default="text")
     tell.set_defaults(run=run_explain)
 
     own = commands.add_parser("audit", help="list the risks in your manifests that a scanner does not report")
     own.add_argument("paths", nargs="+", metavar="PATH", help="manifest or folder")
     own.add_argument("--scanner", required=True, choices=SCANNERS)
+    own.add_argument("--strict", action="store_true", help="also fail when a file in a folder cannot be read")
+    own.add_argument("--format", choices=output.FORMATS, default="text")
     own.add_argument("--jobs", type=int, default=4)
     own.set_defaults(run=run_audit)
 
@@ -155,7 +189,12 @@ def main(argv=None):
     test.set_defaults(run=run_test)
 
     args = parser.parse_args(argv)
-    return args.run(parser, args)
+    try:
+        return args.run(parser, args)
+    except BrokenPipeError:
+        # The reader, such as `head`, has seen enough.
+        os.dup2(os.open(os.devnull, os.O_WRONLY), sys.stdout.fileno())
+        return 1
 
 
 if __name__ == "__main__":

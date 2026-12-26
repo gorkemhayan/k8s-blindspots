@@ -15,8 +15,14 @@ class Report:
     error: str = ""
 
 
+TIMEOUT = 180
+
+
 def _run(args):
-    return subprocess.run(args, capture_output=True, text=True, timeout=180, check=False)
+    try:
+        return subprocess.run(args, capture_output=True, text=True, timeout=TIMEOUT, check=False)
+    except subprocess.TimeoutExpired:
+        return subprocess.CompletedProcess(args, 124, "", f"no answer after {TIMEOUT} seconds")
 
 
 def _json(run):

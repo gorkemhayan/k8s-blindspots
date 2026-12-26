@@ -12,6 +12,8 @@ import re
 import yaml
 
 ORIGIN = "blindspots/origin"
+# A few aliases of aliases can stand for billions of values. No real manifest comes near this limit.
+MAX_VALUES = 1_000_000
 
 # Kubernetes refuses these kinds in any older API version, such as extensions/v1beta1.
 API_VERSIONS = {
@@ -77,6 +79,16 @@ _KubectlLoader.add_constructor(
 )
 
 
+def _count(node, known):
+    """How many values a YAML node stands for once its aliases are written out."""
+    if id(node) not in known:
+        known[id(node)] = 1  # a node inside itself is refused by the loader
+        parts = [part for child in node.value for part in (child if isinstance(child, tuple) else [child])] \
+            if isinstance(node.value, list) else []
+        known[id(node)] = 1 + sum(_count(part, known) for part in parts)
+    return known[id(node)]
+
+
 def load(text):
     """Every object in a YAML or JSON file, with lists unpacked."""
     return [obj for obj, _ in split(text)]
@@ -97,6 +109,8 @@ def read(text):
     """[(object, YAML node, parent)]: `parent` is None or the list (document, items node) around the object."""
     try:
         nodes = list(yaml.compose_all(text, Loader=_KubectlLoader))
+        if sum(_count(node, {}) for node in nodes if node) > MAX_VALUES:
+            raise ManifestError("the aliases stand for too many values")
         docs = list(yaml.load_all(text, Loader=_KubectlLoader))
     except (yaml.YAMLError, RecursionError, ValueError) as error:
         raise ManifestError(str(error)) from error

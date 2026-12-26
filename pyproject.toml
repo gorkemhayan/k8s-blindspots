@@ -22,7 +22,7 @@ blindspots = "blindspots.__main__:main"
 packages = ["blindspots"]
 
 [tool.setuptools.package-data]
-blindspots = ["page.html", "rules.json", "gaps.json"]
+blindspots = ["page.html", "optotypes.json", "rules.json", "gaps.json", "versions.json"]
 
 [tool.ruff]
 line-length = 120
