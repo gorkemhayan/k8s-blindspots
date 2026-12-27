@@ -132,7 +132,7 @@ def run_policy(parser, args):
     if not shutil.which(command[0]):
         parser.error(f"not on PATH: {command[0]}")
     try:
-        re.compile(args.rules)
+        re.compile(args.rules or "")
     except re.error as error:
         parser.error(f"--rules is not a regular expression: {error}")
     unknown = set(args.skip) - set(REWRITES)
@@ -143,7 +143,7 @@ def run_policy(parser, args):
     rows = policy.test(args.out, command, args.rules, args.jobs, args.skip)
     if not rows:
         example = args.out / "written" / "pod--privileged.yaml"
-        print(f"No rule reported a risk in a plain Pod. Compare --rules with what the command prints for {example}", file=sys.stderr)
+        print(f"The output of the command says nothing about a risk in a plain Pod. Look at what it prints for {example}", file=sys.stderr)
         return 2
     print("\n".join(policy.text(rows)))
     lost = sum(row["verdict"] in policy.GAPS for row in rows)
@@ -223,10 +223,10 @@ def main(argv=None):
 
     mine = commands.add_parser(
         "policy", help="test your own policy or any other scanner with every form of the ten risks",
-        usage="blindspots policy --rules REGEX [--skip FORM] [--baseline FILE | --write-baseline FILE] [--out DIR] [--jobs N] -- COMMAND {}",
-        description="Example: blindspots policy --rules 'privileged container' -- conftest test --policy policy/ {}",
+        usage="blindspots policy [--rules REGEX] [--skip FORM] [--baseline FILE | --write-baseline FILE] [--out DIR] [--jobs N] -- COMMAND {}",
+        description="Example: blindspots policy -- conftest test --policy policy/ {}",
     )
-    mine.add_argument("--rules", required=True, metavar="REGEX", help="finds the names or messages of the rules in the output")
+    mine.add_argument("--rules", metavar="REGEX", help="count only what this pattern finds in the output of the command")
     mine.add_argument("--out", type=Path, default=Path("blindspots-cases"), help="folder for the test manifests")
     mine.add_argument("--skip", action="append", default=[], metavar="FORM", help="a form that the policy leaves out on purpose")
     known = mine.add_mutually_exclusive_group()

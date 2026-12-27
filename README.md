@@ -18,7 +18,7 @@ pip install git+https://github.com/gorkemhayan/k8s-blindspots    # Python 3.10 o
 privileged containers and mounts of the Docker socket. Here is what it lets through:
 
 ```console
-$ blindspots policy --rules 'privileged container|docker socket' -- conftest test -p examples/policy {}
+$ blindspots policy -- conftest test -p examples/policy {}
 In a plain Pod, the policy reports 2 of the 10 risks: privileged, docker-socket.
 
 It does not report them in these forms:
@@ -39,21 +39,25 @@ It does not report them in these forms:
 26 of 41 manifests reported. The files are in blindspots-cases/written/
 ```
 
-`blindspots policy` writes ten risks in up to 26 forms, runs your command on each file, and compares the output with a
-harmless twin. `--rules` is a regular expression that finds your rule names or messages in the output.
+[This version](examples/policy-complete) catches all 41. Its small library finds the Pods in every kind of workload, and
+you can copy it into your own policy.
 
-It works with other tools too, because `{}` can go into any command. The official Kyverno rules, for comparison, report
-all ten risks in 25 of the 26 forms. On a `kind: List`, the Kyverno 1.19.2 command line crashes:
+`blindspots policy` writes ten risks in up to 26 forms and runs your command on each file, with the name of the file in
+place of `{}`. A form counts as reported if the same words show up as for the plain Pod, and not for a harmless twin of
+the file. If your output is unusual, `--rules REGEX` says what to look for.
+
+So it works with other tools as well. The official Kyverno rules, for comparison, report all ten risks in 25 of the 26
+forms. On a `kind: List`, the Kyverno 1.19.2 command line crashes:
 
 ```bash
-blindspots policy --rules 'policy (\S+) ->' -- kyverno apply policies/ --resource {}
+blindspots policy -- kyverno apply policies/ --resource {}
 ```
 
 **In CI**, write down what your policy reports today, and fail only when it gets worse:
 
 ```bash
-blindspots policy --write-baseline policy.json --rules ... -- ...   # once, then commit the file
-blindspots policy --baseline policy.json --rules ... -- ...         # exit code 1 for a new gap
+blindspots policy --write-baseline policy.json -- conftest test {}  # once, then commit the file
+blindspots policy --baseline policy.json -- conftest test {}        # exit code 1 for a new gap
 ```
 
 `--skip cronjob` leaves out a form that you do not want to cover.

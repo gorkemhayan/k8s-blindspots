@@ -24,7 +24,7 @@ def run(tmp_path, capsys):
     script.write_text(POLICY)
 
     def run(*options, rules="privileged container"):
-        code = cli.main(["policy", "--rules", rules, "--out", str(tmp_path / "cases"), *options,
+        code = cli.main(["policy", *(["--rules", rules] if rules else []), "--out", str(tmp_path / "cases"), *options,
                          "--", sys.executable, str(script), "{}"])
         return code, *capsys.readouterr()
 
@@ -37,6 +37,13 @@ def test_the_gaps_of_a_policy(run):
     assert "reports 1 of the 10 risks: privileged." in out
     forms = {line.split()[0] for line in out.splitlines() if line.startswith("  ")}
     assert forms == {"cronjob", "init-container", "native-sidecar", "list"}
+
+
+def test_the_words_of_the_output_are_enough(run, tmp_path):
+    with_rules = run()[1]
+    # Noise that every run prints must not hide or fake a finding.
+    (tmp_path / "policy.py").write_text("import time\nprint('checked', time.time_ns(), 'rules')\n" + POLICY)
+    assert run(rules=None)[1] == with_rules
 
 
 def test_a_form_can_be_left_out(run):
@@ -72,7 +79,7 @@ def test_the_name_of_the_file_is_not_a_finding(run):
     # Every file with this risk is called ...--privileged.yaml, and the policy prints that name.
     code, _, err = run(rules="[-]-privileged")
     assert code == 2
-    assert "No rule reported a risk" in err
+    assert "says nothing about a risk" in err
 
 
 def test_a_crash_is_not_a_missed_risk(run, tmp_path):
@@ -80,6 +87,13 @@ def test_a_crash_is_not_a_missed_risk(run, tmp_path):
     _, out, _ = run()
     assert "It fails on these forms:\n  cronjob" in out
     assert "AssertionError: no CronJob" in out
+
+
+def test_a_logged_traceback_is_not_a_crash(run, tmp_path):
+    expected = run()[1]
+    (tmp_path / "policy.py").write_text(
+        "import sys\nprint('Traceback (most recent call last):\\nOSError: offline', file=sys.stderr)\nprint('done')\n" + POLICY)
+    assert run(rules=None)[1] == expected
 
 
 def test_the_cause_of_a_go_crash_is_its_first_line():

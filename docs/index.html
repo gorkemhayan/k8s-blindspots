@@ -89,7 +89,7 @@ select{min-height:40px;padding:4px 8px;border:1px solid #000;border-radius:0;bac
 <section>
 <h2>Test your own policy</h2>
 <p>Many teams write their own rules for manifests. <a href="https://github.com/gorkemhayan/k8s-blindspots/blob/main/examples/policy/containers.rego">This Rego policy</a> denies privileged containers and mounts of the Docker socket, and it handles Pod templates too. The command line tool writes the risks in all forms, runs the policy on them, and shows what gets through.</p>
-<pre class="cmd" tabindex="0"><b>blindspots policy --rules 'privileged container|docker socket' -- conftest test -p policy {}</b>
+<pre class="cmd" tabindex="0"><b>blindspots policy -- conftest test -p policy {}</b>
 In a plain Pod, the policy reports 2 of the 10 risks: privileged, docker-socket.
 
 It does not report them in these forms:
@@ -108,7 +108,7 @@ It does not report them in these forms:
   dot-segment             a /./ in the host path (docker-socket)
 
 26 of 41 manifests reported. The files are in blindspots-cases/written/</pre>
-<p>It runs any command, so it works with Conftest, Kyverno or a script of your own. The official Kyverno rules, for comparison, report all ten risks in 25 of the 26 forms.</p>
+<p>It runs any command, so it works with Conftest, Kyverno or a script of your own. <a href="https://github.com/gorkemhayan/k8s-blindspots/tree/main/examples/policy-complete">A corrected version of this policy</a> catches all 41. The official Kyverno rules, for comparison, report all ten risks in 25 of the 26 forms.</p>
 </section>
 
 <section>

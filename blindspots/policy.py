@@ -18,23 +18,30 @@ def _cause(run):
     return next((line for line in lines if line.startswith("panic:")), lines[-1] if lines else f"exit code {run.returncode}")
 
 
-def scanner(command, rules):
+# Without --rules, every word of the output counts. A word can only show a risk if it appears for the
+# risky file and not for its harmless twin, so the usual words around the findings do not matter.
+WORD = r"[A-Za-z][\w.-]*"
+
+
+def scanner(command, rules=None):
     """A scanner made of a command line, where {} is the file, and a pattern that finds rule names in its output."""
 
     def scan(path):
         run = _run([part.replace("{}", path) for part in command])
-        text = run.stdout + run.stderr
+        text = re.sub(r"\x1b\[[\d;]*m", "", run.stdout + run.stderr)
         # The name of the file says which risk it holds, so it must not count as a finding.
         text = text.replace(path, "")
-        found = {match.group(match.lastindex or 0) for match in re.finditer(rules, text)}
+        found = {match.group(match.lastindex or 0) for match in re.finditer(rules or WORD, text)}
         # Policy tools also exit with an error code when they do find something.
-        failed = run.returncode != 0 and not found
+        # Checkov logs a traceback when it is offline, and still prints its findings.
+        crashed = "panic:" in run.stderr or not run.stdout.strip()
+        failed = run.returncode != 0 and (crashed or not found)
         return Report(found, _cause(run) if failed else "")
 
     return scan
 
 
-def test(folder, command, rules, jobs=4, skip=()):
+def test(folder, command, rules=None, jobs=4, skip=()):
     """The verdicts on the risks that the policy finds in a plain Pod."""
     rows = measure.measure(measure.build(folder), {"policy": scanner(command, rules)}, jobs)
     known = (measure.CAUGHT, *GAPS)
