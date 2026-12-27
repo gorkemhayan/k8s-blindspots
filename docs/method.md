@@ -61,8 +61,9 @@ files whose aliases stand for more than a million values, and gives a scanner 18
 `policy` builds the same files as the test and runs any command on them. It has no API server, so it relies on the
 confirmation of `blindspots test`, which runs for every change of this project. The rules of a policy are the words
 of its output, or the matches of `--rules`, that appear for the plain Pod with the risk and not for the hardened one.
-To check the first way, I ran it on scanners whose answers are known from the test: 900 of 901
-verdicts were the same for six of them. The rest were gaps that it did not notice.
+To check the first way, I ran it on six scanners whose answers are known from the test. Where both gave a verdict,
+900 of 901 were the same, and the other one is a gap that the words did not show. For Polaris, the words did not
+recognize the host port at all.
 
 `normalize` unpacks lists, reads values as kubectl does, and turns Deployments, ReplicaSets,
 ReplicationControllers, StatefulSets, DaemonSets, Jobs and CronJobs into their Pods. Init containers become
