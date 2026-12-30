@@ -75,6 +75,12 @@ workload itself still need the original file.
 A risk, a rewrite and a scanner are each one function, in [risks.py](../blindspots/risks.py),
 [rewrites.py](../blindspots/rewrites.py) and [scanners.py](../blindspots/scanners.py).
 
+The web page is [page.html](../blindspots/page.html). After a change, rebuild it from the saved results with
+`scripts/build-page.py`, which needs no scanner and takes a second.
+
+`scripts/install-scanners.sh` checks every download against [checksums.txt](../scripts/checksums.txt). If you test another
+version, add its checksum there.
+
 ## Limits
 
 - Ten settings of Pods are covered. RBAC, network policies and all other settings are not.

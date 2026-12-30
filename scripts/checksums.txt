@@ -1,0 +1,8 @@
+c9504e6ff8184b91e8e7266c84ad8538f76347f1e5488e07cb083855883cd9a6  aquasecurity/trivy/releases/download/v0.77.0/trivy_0.77.0_Linux-64bit.tar.gz
+4b390827894f0543d83dc9bd1744907074eb034c7c40d4b803784a44b1c03563  kubescape/kubescape/releases/download/v4.0.23/kubescape_4.0.23_linux_amd64.tar.gz
+248025699ce65972235f64976589198bd5d0f4b0ea02664d8f652d5f1ac6e746  kubescape/regolibrary/releases/download/v2.0.39/allcontrols
+1a6d8419b11971372971fdbc22682b684ebfb7cf1c39591662d1b6ca736c41df  stackrox/kube-linter/releases/download/v0.8.3/kube-linter-linux.tar.gz
+640b40ab485fd4bf139ab7f3b0cecaa2ac678955d6dd165f09d2eacac1b9f666  FairwindsOps/polaris/releases/download/v10.2.9/polaris_10.2.9_linux_amd64.tar.gz
+69a03d83c53112499971755de4741d149d9ed0ab5cdea4682efb5cf95c6ef8e7  controlplaneio/kubesec/releases/download/v2.15.0/kubesec_linux_amd64.tar.gz
+a1dbb75fa02707ece54c4bb01bc2ff1c7425b4503fc52c808f149745b587308a  zegl/kube-score/releases/download/v1.20.0/kube-score_1.20.0_linux_amd64
+5716719def14a3fec3ed285e5e8c4280e6268854039b5073a96e8c0adafb1c02  kubernetes-sigs/controller-tools/releases/download/envtest-v1.35.0/envtest-v1.35.0-linux-amd64.tar.gz

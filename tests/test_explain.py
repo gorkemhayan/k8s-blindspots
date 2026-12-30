@@ -135,7 +135,9 @@ def test_the_chart_shows_what_explain_says():
 
 def test_the_published_page_is_up_to_date():
     page = (ROOT / "docs" / "index.html").read_text()
-    data = json.loads(page.split("const DATA = ", 1)[1].split(";\nconst PYODIDE", 1)[0])
+    text = page.split("const DATA = ", 1)[1].split(";\nconst PYODIDE", 1)[0]
+    assert page == (ROOT / "blindspots" / "page.html").read_text().replace("/*DATA*/null", text), "run scripts/build-page.py"
+    data = json.loads(text)
     for name, text in data["python"].items():
         assert text == (ROOT / "blindspots" / name).read_text(), name
     assert (ROOT / "docs" / "chart.svg").read_text() == report.chart(ROOT / "examples")

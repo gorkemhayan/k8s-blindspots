@@ -17,7 +17,7 @@ dir=$(cd "$dir" && pwd)
 
 if [ ! -x "$dir/bin/kube-apiserver" ]; then
   mkdir -p "$dir/bin"
-  curl -sSfL "https://github.com/kubernetes-sigs/controller-tools/releases/download/envtest-v$version/envtest-v$version-linux-amd64.tar.gz" |
+  "$(dirname "$0")/fetch.sh" "kubernetes-sigs/controller-tools/releases/download/envtest-v$version/envtest-v$version-linux-amd64.tar.gz" |
     tar xz -C "$dir/bin" --strip-components=2
 fi
 

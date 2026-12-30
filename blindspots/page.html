@@ -125,7 +125,7 @@ kubectl get deploy -A -o yaml | blindspots audit --scanner trivy -</pre>
 <section>
 <h2>Does it happen in real projects?</h2>
 <p>Not often in my sample. I went through the manifests of 35 well-known projects, and 4 of the 214 files with one of these risks hid it from a scanner: a Job in Calico, a ReplicationController in a Cilium example and two lists in Weave (<a href="https://github.com/gorkemhayan/k8s-blindspots/blob/main/results/real-projects.md">files and commits</a>). A scanner that has to judge files from strangers or generators will meet other forms than mine.</p>
-<p>I proposed two fixes so far. On 26 December 2026 both were waiting for a review.</p>
+<p>I proposed two fixes so far. On 30 December 2026 both were waiting for a review.</p>
 <ul class="fixes">
 <li><a href="https://github.com/FairwindsOps/polaris/pull/1299">Polaris #1299</a>: read the objects inside <code>kind: List</code>. Today such a file gets a score of 100.</li>
 <li><a href="https://github.com/controlplaneio/kubesec/pull/748">kubesec #748</a>: apply the Pod rules to Job, CronJob and ReplicaSet. Today a privileged one is &ldquo;Passed&rdquo;.</li>

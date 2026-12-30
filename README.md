@@ -138,7 +138,7 @@ ReplicationController in a Cilium example, and two lists in Weave.
 So the gaps matter little for an average file. They matter when a scanner is the gate for manifests that
 somebody else wrote or a program generated.
 
-**Proposed fixes** (status on 26 December 2026):
+**Proposed fixes** (status on 30 December 2026):
 
 | Gap | Pull request | Status |
 | --- | --- | --- |
