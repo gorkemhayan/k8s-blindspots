@@ -185,6 +185,7 @@ def run_test(parser, args):
         page = report.page(rows, versions, files, code.parent / "examples")
         (code.parent / "docs" / "index.html").write_text(page)
         (code.parent / "docs" / "chart.svg").write_text(report.chart(code.parent / "examples"))
+        (code.parent / "docs" / "chart-dark.svg").write_text(report.chart(code.parent / "examples", report.DARK))
     gaps = (measure.MISSED, measure.NOT_SCANNED)
     for name in found:
         mine = [r for r in rows if r["scanner"] == name]

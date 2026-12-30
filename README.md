@@ -2,7 +2,10 @@
 
 Does your Kubernetes policy still catch the same risk when the manifest is written differently?
 
-[![An eye chart. The largest word is true, reported by all seven scanners. The smaller words are missed by one, two and three of them.](docs/chart.svg)](https://gorkemhayan.github.io/k8s-blindspots/)
+<a href="https://gorkemhayan.github.io/k8s-blindspots/"><picture>
+<source media="(prefers-color-scheme: dark)" srcset="docs/chart-dark.svg">
+<img src="docs/chart.svg" alt="An eye chart. The largest word is true, reported by all seven scanners. The smaller words are missed by one, two and three of them.">
+</picture></a>
 
 Each label is a risky manifest that Kubernetes accepts. Smaller text means that more of seven popular scanners missed
 the risk, and the red names say which. [Open the chart](https://gorkemhayan.github.io/k8s-blindspots/) to read the
