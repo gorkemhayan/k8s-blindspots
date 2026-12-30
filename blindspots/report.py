@@ -127,8 +127,14 @@ def _lost(example):
             if any(row["scanners"][name]["result"] == "hidden" for row in example["rows"])]
 
 
-def chart(folder, width=1000):
+# Paper, letters, notes, missed and reported.
+LIGHT = ("#fff", "#000", "#5b5b5b", "#c4161c", "#00813a")
+DARK = ("#0d1117", "#f0f6fc", "#9198a1", "#ff7b72", "#3fb950")
+
+
+def chart(folder, colors=LIGHT, width=1000):
     """The eye chart as an SVG. The letters are outlines, because GitHub does not load fonts."""
+    paper, ink, note, red, green = colors
     glyphs = json.loads((Path(__file__).parent / "optotypes.json").read_text())
     lines = {}
     for example in _examples(folder):
@@ -150,20 +156,20 @@ def chart(folder, width=1000):
                 letters.append(f'<path transform="translate({at})" d="{glyphs[c][1]}"/>')
                 at += glyphs[c][0] + 140
             left = x + (cell - wide) / 2
-            body.append(f'<g transform="translate({left:.1f} {y:.1f}) scale({scale:g} -{scale:g})">{"".join(letters)}</g>')
+            body.append(f'<g transform="translate({left:.1f} {y:.1f}) scale({scale:g} -{scale:g})" fill="{ink}">{"".join(letters)}</g>')
             body.append(f'<text x="{x + cell / 2:.1f}" y="{y + 24:.1f}" class="{"r" if lost else "g"}" text-anchor="middle">{name}</text>')
             x += cell + gap
         y += 30
         if not lost:
             y += 12
-            body.append(f'<path d="M8 {y:g}H{width - 8}" stroke="#00813a" stroke-width="3"/>')
+            body.append(f'<path d="M8 {y:g}H{width - 8}" stroke="{green}" stroke-width="3"/>')
     label = "An eye chart. The smaller the print, the more scanners stop reporting the risk. " + "; ".join(
         f"{e['word']}: {'not reported by ' + ', '.join(_lost(e)) if _lost(e) else 'reported by all'}"
         for examples in lines.values() for e in examples)
     height = round(y + 18)
     return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" '
-            f'aria-label="{label}">\n<style>text{{font:13px Helvetica,Arial,sans-serif}}.s{{fill:#5b5b5b}}.r{{fill:#c4161c}}.g{{fill:#00813a}}</style>\n'
-            f'<path fill="#fff" d="M0 0H{width}V{height}H0z"/>\n' + "\n".join(body) + "\n</svg>\n")
+            f'aria-label="{label}">\n<style>text{{font:13px Helvetica,Arial,sans-serif}}.s{{fill:{note}}}.r{{fill:{red}}}.g{{fill:{green}}}</style>\n'
+            f'<path fill="{paper}" d="M0 0H{width}V{height}H0z"/>\n' + "\n".join(body) + "\n</svg>\n")
 
 
 def page(rows, versions, files, examples):

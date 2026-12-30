@@ -141,6 +141,24 @@ def test_the_published_page_is_up_to_date():
     for name, text in data["python"].items():
         assert text == (ROOT / "blindspots" / name).read_text(), name
     assert (ROOT / "docs" / "chart.svg").read_text() == report.chart(ROOT / "examples")
+    assert (ROOT / "docs" / "chart-dark.svg").read_text() == report.chart(ROOT / "examples", report.DARK)
+
+
+def _contrast(one, two):
+    def light(color):
+        digits = color[1:] if len(color) == 7 else "".join(c * 2 for c in color[1:])
+        parts = [int(digits[i:i + 2], 16) / 255 for i in (0, 2, 4)]
+        parts = [p / 12.92 if p <= 0.04045 else ((p + 0.055) / 1.055) ** 2.4 for p in parts]
+        return 0.2126 * parts[0] + 0.7152 * parts[1] + 0.0722 * parts[2]
+
+    low, high = sorted((light(one), light(two)))
+    return (high + 0.05) / (low + 0.05)
+
+
+@pytest.mark.parametrize("colors", [report.LIGHT, report.DARK])
+def test_the_chart_can_be_read_in_both_modes(colors):
+    paper, *inks = colors
+    assert min(_contrast(paper, ink) for ink in inks) >= 4.5
 
 
 def test_standard_input(monkeypatch, capsys):
